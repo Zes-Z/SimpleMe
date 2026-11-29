@@ -1,0 +1,156 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  toc.length > 0 && (
+    <details class="toc-box" open>
+      <summary class="toc-summary">
+        <span>目录</span>
+        <small>{toc.length} 节</small>
+      </summary>
+      <nav aria-label="文章目录">
+        <ul class="toc-list">
+          {toc.map((heading) => (
+            <li class:list={['toc-item', `toc-depth-${heading.depth}`]}>
+              <a href={`#${heading.slug}`} class="toc-link" data-toc-link={heading.slug}>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  )
+}
+
+<style>
+  .toc-box {
+    margin: 0 0 2rem;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--bg-muted) 42%, transparent);
+  }
+
+  .toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-summary small {
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .toc-depth-3 {
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
+    margin-left: 0.25rem;
+  }
+
+  .toc-link {
+    display: inline-block;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    transition: color 0.16s ease;
+  }
+
+  .toc-link:hover,
+  .toc-link.is-active {
+    color: var(--accent);
+  }
+
+  .toc-link.is-active {
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const bindTocHighlight = () => {
+    if (!document.querySelector('[data-toc-link]')) return;
+
+    const pane = document.querySelector<HTMLElement>('[data-scroll-pane]');
+    const isDesktopPane = () =>
+      Boolean(pane && window.innerWidth > 860 && pane.scrollHeight > pane.clientHeight);
+
+    let ticking = false;
+
+    const update = () => {
+      const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
+      const container = document.querySelector<HTMLElement>(`[data-content-lang="${lang}"]`);
+      const links = [...(container?.querySelectorAll<HTMLAnchorElement>('[data-toc-link]') ?? [])];
+      const headings = [...(container?.querySelectorAll<HTMLElement>('.markdown-body h2[id], .markdown-body h3[id]') ?? [])];
+      if (!links.length || !headings.length) return;
+      const desktop = isDesktopPane();
+      const baseTop = desktop && pane ? pane.getBoundingClientRect().top : 0;
+      const threshold = baseTop + 110;
+      let activeId = headings[0].id;
+
+      const atBottom =
+        desktop && pane
+          ? pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 16
+          : window.innerHeight + Math.round(window.scrollY) >= document.body.offsetHeight - 16;
+
+      if (atBottom) {
+        activeId = headings[headings.length - 1].id;
+      } else {
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= threshold) activeId = h.id;
+          else break;
+        }
+      }
+
+      for (const link of links) {
+        link.classList.toggle('is-active', link.dataset.tocLink === activeId);
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    };
+
+    document.addEventListener('simpleme:language-change', update);
+    pane?.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  };
+
+  document.addEventListener('astro:page-load', bindTocHighlight);
+</script>

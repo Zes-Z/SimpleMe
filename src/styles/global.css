@@ -1,0 +1,233 @@
+:root {
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  background-image: var(--bg-canvas-gradient);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Desktop WeChat-style single-page app card */
+.site-frame {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.site-card {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: min(100%, 1040px);
+  height: min(760px, calc(100dvh - clamp(2rem, 5vw, 4rem)));
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-shell);
+  overflow: hidden;
+}
+
+.site-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.site-content::-webkit-scrollbar {
+  display: none;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3.8vw, 2.75rem) clamp(1.5rem, 4vw, 3rem) 2rem;
+}
+
+/* Tactile link highlight */
+.hover-ink {
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.hover-ink:hover {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+/* Shared micro badge / chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.52rem;
+  border-radius: 999px;
+  background-color: var(--bg-muted);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chip--accent {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.chip--brand {
+  background-color: var(--brand-soft);
+  color: var(--brand-foreground);
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .chip--brand {
+  color: var(--brand);
+}
+
+/* Page header block */
+.page-head {
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text-title);
+}
+
+.page-subtitle {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 860px) {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    scroll-behavior: smooth;
+  }
+
+  .site-frame {
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+
+  .site-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .site-content {
+    height: auto;
+    overflow: visible;
+  }
+
+  .site-main {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .site-content {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the app shell stable during client-side navigation. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+
+/* Translations are pre-rendered and switched without navigation. */
+[data-content-lang] { display: none; }
+html[lang="zh-CN"] [data-content-lang="zh"],
+html[lang="en"] [data-content-lang="en"],
+html[lang="ja"] [data-content-lang="ja"] { display: block; }

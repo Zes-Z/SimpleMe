@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/markdown.css';
+import { Content as EnContent } from '../i18n/en/pages/friends.md';
+import { Content as JaContent } from '../i18n/ja/pages/friends.md';
+
+const page = await getEntry('pages', 'friends');
+if (!page) throw new Error('Missing src/content/pages/friends.md');
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title ?? 'Friends'} description={page.data.description}>
+  <header class="page-head">
+    <p class="page-eyebrow">FRIENDS · 友链</p>
+    <h1 class="page-title" data-content>{page.data.title ?? 'Friends'}</h1>
+    {page.data.description && <p class="page-subtitle" data-content>{page.data.description}</p>}
+  </header>
+  <article class="markdown-body" data-content-lang="zh"><Content /></article>
+  <article class="markdown-body" data-content-lang="en"><EnContent /></article>
+  <article class="markdown-body" data-content-lang="ja"><JaContent /></article>
+</BaseLayout>

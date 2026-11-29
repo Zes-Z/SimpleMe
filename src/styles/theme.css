@@ -1,0 +1,76 @@
+/*
+ * Color scheme inspired by https://imiles.me/
+ * Pure neutral monochrome surfaces + warm amber-gold (--brand) + emerald-green (--brand-secondary)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces — pale blue tint (imiles.me aurora canvas) */
+  --bg-canvas: oklch(95.8% 0.012 240);
+  --bg-canvas-gradient: linear-gradient(135deg, oklch(99% 0.003 240) 0%, oklch(95.8% 0.012 240) 52%, oklch(93.5% 0.025 265) 100%);
+  --bg-surface: oklch(99.2% 0.004 240);
+  --bg-sidebar: oklch(97.8% 0.008 240);
+  --bg-muted: oklch(94.5% 0.014 240);
+
+  /* Ink */
+  --text-title: oklch(14.5% 0 0);
+  --text-body: oklch(24% 0 0);
+  --text-muted: oklch(52% 0 0);
+  --text-faint: oklch(64% 0 0);
+
+  /* Borders */
+  --border: oklch(91.5% 0 0);
+  --border-strong: oklch(84% 0 0);
+
+  /* Accents (imiles.me brand + brand-secondary) */
+  --brand: oklch(84% 0.18 87);
+  --brand-foreground: oklch(20% 0.04 87);
+  --brand-soft: oklch(84% 0.18 87 / 18%);
+
+  --accent: #40b501;
+  --accent-hover: #40563a;
+  --accent-soft: #63c6001b;
+
+  /* Selection & Shadows */
+  --selection-bg: oklch(84% 0.18 87 / 28%);
+  --selection-text: oklch(14.5% 0 0);
+  --shadow-shell: 0 20px 60px -18px oklch(14.5% 0 0 / 10%), 0 2px 10px oklch(14.5% 0 0 / 4%);
+  --shadow-dialog: 0 24px 64px -16px oklch(14.5% 0 0 / 22%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces (imiles.me dark: #0a0a0a canvas, oklch(14.5%) card, oklch(18.5%) sidebar) */
+  --bg-canvas: oklch(11% 0 0);
+  --bg-canvas-gradient: linear-gradient(135deg, oklch(15% 0.005 240) 0%, oklch(12% 0.012 240) 52%, oklch(12% 0.022 265) 100%);
+  --bg-surface: oklch(14.5% 0 0);
+  --bg-sidebar: oklch(18.5% 0 0);
+  --bg-muted: oklch(23.5% 0 0);
+
+  /* Ink */
+  --text-title: oklch(98.5% 0 0);
+  --text-body: oklch(86% 0 0);
+  --text-muted: oklch(70.8% 0 0);
+  --text-faint: oklch(55.6% 0 0);
+
+  /* Borders */
+  --border: oklch(100% 0 0 / 10%);
+  --border-strong: oklch(100% 0 0 / 18%);
+
+  /* Accents */
+  --brand: oklch(86% 0.18 87);
+  --brand-foreground: oklch(15% 0.04 87);
+  --brand-soft: oklch(86% 0.18 87 / 18%);
+
+  --accent: #a2d889;
+  --accent-hover: #c9dbc1;
+  --accent-soft: #303c30;
+
+  /* Selection & Shadows */
+  --selection-bg: oklch(86% 0.18 87 / 26%);
+  --selection-text: oklch(98.5% 0 0);
+  --shadow-shell: 0 28px 80px -18px oklch(0% 0 0 / 65%);
+  --shadow-dialog: 0 28px 72px -16px oklch(0% 0 0 / 78%);
+}

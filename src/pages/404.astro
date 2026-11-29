@@ -1,0 +1,37 @@
+---
+import { withBase } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404">
+  <section class="not-found">
+    <p class="page-eyebrow">404 · NOT FOUND</p>
+    <h1 class="page-title">这一页没有找到。</h1>
+    <p class="page-subtitle">可能是链接已经变化，或者这篇文章还没有写完。</p>
+    <a class="back-home" href={withBase('/')}>← 回到首页</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 3rem 0;
+  }
+
+  .back-home {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-title);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .back-home:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>

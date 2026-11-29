@@ -1,0 +1,50 @@
+---
+import { withBase } from '../utils/url';
+import { ClientRouter } from 'astro:transitions';
+import { siteConfig } from '../../SiteConfig';
+import Sidebar from '../components/Sidebar.astro';
+import Footer from '../components/Footer.astro';
+import ThemeInit from '../components/ThemeInit.astro';
+import Language from '../components/Language.astro';
+import SearchPalette from '../components/SearchPalette.astro';
+import '../styles/theme.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+const pageTitle = title && title !== siteConfig.name ? `${title} · ${siteConfig.name}` : siteConfig.name;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f7" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={withBase('/avatar.jpg')} type="image/jpeg" />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href={withBase('/rss.xml')} />
+    <title>{pageTitle}</title>
+    <ThemeInit />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <div class="site-frame">
+      <div class="site-card">
+        <Sidebar />
+        <div class="site-content" data-scroll-pane>
+          <main id="main" class="site-main">
+            <slot />
+          </main>
+          <Footer />
+        </div>
+      </div>
+    </div>
+    <SearchPalette />
+    <Language />
+  </body>
+</html>

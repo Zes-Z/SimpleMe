@@ -1,0 +1,93 @@
+---
+import { withBase } from '../utils/url';
+import type { PostEntry } from '../utils/posts';
+
+interface Props {
+  prev?: PostEntry;
+  next?: PostEntry;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="adjacent-nav" aria-label="相邻文章">
+      <div class="adjacent-slot">
+        {prev && (
+          <a class="adjacent-card" href={withBase(`/posts/${prev.id}/`)}>
+            <span class="adjacent-dir">← 上一篇</span>
+            <strong class="adjacent-title">{prev.data.title}</strong>
+          </a>
+        )}
+      </div>
+
+      <div class="adjacent-slot adjacent-slot--right">
+        {next && (
+          <a class="adjacent-card" href={withBase(`/posts/${next.id}/`)}>
+            <span class="adjacent-dir">下一篇 →</span>
+            <strong class="adjacent-title">{next.data.title}</strong>
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}
+
+<style>
+  .adjacent-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .adjacent-slot--right {
+    text-align: right;
+  }
+
+  .adjacent-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--bg-muted) 26%, transparent);
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .adjacent-card:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+
+  .adjacent-dir {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  .adjacent-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-title);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 600px) {
+    .adjacent-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .adjacent-slot--right {
+      text-align: left;
+    }
+  }
+</style>

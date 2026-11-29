@@ -1,0 +1,60 @@
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface LinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export const siteConfig = {
+  /** 站点名称 */
+  name: 'SimpleMe',
+
+  /** 站点副标题 / 侧边栏简短签名 */
+  tagline: '只写文字，慢慢记录。',
+
+  /** 站点描述（用于 SEO meta） */
+  description: '一个只保留 Markdown 文字与安静阅读体验的极简个人博客。',
+
+  /** 作者 */
+  author: 'Zes',
+
+  /** 建站年份 */
+  since: '2026',
+
+  /** 首页欢迎区文案 */
+  hero: {
+    eyebrow: 'PERSONAL NOTES · TEXT ONLY',
+    title: '写给自己的纯文字角落。',
+    description:
+      '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。',
+  },
+
+  /** 首页展示的最新文章数量 */
+  recentCount: 6,
+
+  /** 多少天内的文章显示 NEW 标记（0 表示关闭） */
+  newPostDays: 14,
+
+  /** 左侧主导航 */
+  nav: [
+    { label: '首页', href: '/' },
+    { label: '归档', href: '/archive/' },
+    { label: '分类', href: '/categories/' },
+    { label: '关于', href: '/about/' },
+    { label: '友联', href: '/friends/' },
+  ] satisfies NavItem[],
+
+  /** 侧边栏底部文字/图标链接 */
+  links: [
+    { label: 'GitHub', href: 'https://github.com/Zes-Z', external: true },
+    { label: 'Email', href: 'mailto:zzs234@yeah.net' },
+    { label: 'RSS', href: '/rss.xml' },
+  ] satisfies LinkItem[],
+
+  /** 页脚文案 */
+  footer: 'Only Markdown, nothing extra.',
+};

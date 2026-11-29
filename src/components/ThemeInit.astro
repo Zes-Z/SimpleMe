@@ -1,0 +1,35 @@
+---
+// Sync theme before first paint and across Astro View Transitions
+---
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'simpleme-theme';
+
+    const getPreferredTheme = () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch {}
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+
+    const applyTheme = (doc = document) => {
+      const theme = getPreferredTheme();
+      const root = doc.documentElement;
+      root.dataset.theme = theme;
+      root.classList.toggle('dark', theme === 'dark');
+      root.style.colorScheme = theme;
+      const meta = doc.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f7f7f7');
+      }
+    };
+
+    applyTheme(document);
+
+    document.addEventListener('astro:before-swap', (event) => {
+      applyTheme(event.newDocument);
+    });
+  })();
+</script>

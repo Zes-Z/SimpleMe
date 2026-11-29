@@ -1,0 +1,253 @@
+---
+import { withBase } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getCategories, getPublishedPosts, groupPostsByYear, postDate } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+const categories = getCategories(posts);
+const timeline = groupPostsByYear(posts);
+---
+
+<BaseLayout title="归档" description="按年份与分类整理的全部文章归档。">
+  <header class="page-head">
+    <p class="page-eyebrow">ARCHIVE · {posts.length} POSTS</p>
+    <h1 class="page-title">文章归档</h1>
+    <p class="page-subtitle">按时间与分类整理的所有文字。</p>
+  </header>
+
+  <div class="archive-panel" data-archive-panel>
+    {
+      categories.length > 0 && (
+        <div class="filter-bar" role="group" aria-label="按分类筛选">
+          <button type="button" class="filter-pill is-active" data-filter="">
+            <span>全部</span> <span>{posts.length}</span>
+          </button>
+          {categories.map(([cat, count]) => (
+            <button type="button" class="filter-pill" data-filter={cat}>
+              {cat} <span>{count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="timeline">
+      {
+        timeline.map(({ year, posts: yearPosts }) => (
+          <section class="year-group" data-year-group>
+            <h2 class="year-heading">{year}</h2>
+            <ul class="year-list">
+              {yearPosts.map((post) => {
+                const d = postDate(post);
+                const cat = post.data.category || '随笔';
+                return (
+                  <li class="timeline-item" data-item-category={cat}>
+                    <time class="timeline-date" datetime={d.toISOString()}>
+                      {formatDate(d, 'short')}
+                    </time>
+                    <a class="timeline-title hover-ink" href={withBase(`/posts/${post.id}/`)}>
+                      {post.data.title}
+                    </a>
+                    <a class="chip timeline-cat" href={withBase(`/categories/${encodeURIComponent(cat)}/`)}>
+                      {cat}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <p class="empty-filter" data-empty-filter hidden>该分类下暂无文章。</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .filter-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.38rem;
+    padding: 0.35rem 0.78rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .filter-pill span:last-child {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text-title);
+  }
+
+  .filter-pill.is-active {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .filter-pill.is-active span:last-child {
+    color: var(--accent);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .year-group[hidden] {
+    display: none;
+  }
+
+  .year-heading {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+
+  .year-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .timeline-item[hidden] {
+    display: none;
+  }
+
+  .timeline-date {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    min-width: 3.4rem;
+  }
+
+  .timeline-title {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-title);
+    padding: 0.08rem 0.25rem;
+    margin-left: -0.25rem;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-cat {
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .timeline-cat:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .empty-filter {
+    padding: 2rem 0;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item {
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .timeline-title {
+      flex-basis: 100%;
+      order: 3;
+    }
+  }
+</style>
+
+<script>
+  const bindArchiveFilter = () => {
+    const panel = document.querySelector<HTMLElement>('[data-archive-panel]');
+    if (!panel) return;
+
+    const pills = [...panel.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const groups = [...panel.querySelectorAll<HTMLElement>('[data-year-group]')];
+    const emptyNote = panel.querySelector<HTMLElement>('[data-empty-filter]');
+
+    const applyFilter = (category: string, syncUrl = true) => {
+      pills.forEach((pill) => {
+        pill.classList.toggle('is-active', (pill.dataset.filter ?? '') === category);
+      });
+
+      let visibleTotal = 0;
+
+      groups.forEach((group) => {
+        const items = [...group.querySelectorAll<HTMLElement>('[data-item-category]')];
+        let visibleInGroup = 0;
+
+        items.forEach((item) => {
+          const match = !category || item.dataset.itemCategory === category;
+          item.hidden = !match;
+          if (match) visibleInGroup += 1;
+        });
+
+        group.hidden = visibleInGroup === 0;
+        visibleTotal += visibleInGroup;
+      });
+
+      if (emptyNote) emptyNote.hidden = visibleTotal > 0;
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (category) url.searchParams.set('category', category);
+        else url.searchParams.delete('category');
+        history.replaceState({}, '', url);
+      }
+    };
+
+    const initial = new URLSearchParams(window.location.search).get('category') ?? '';
+    const known = new Set(pills.map((p) => p.dataset.filter ?? ''));
+    applyFilter(known.has(initial) ? initial : '', false);
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        applyFilter(pill.dataset.filter ?? '');
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', bindArchiveFilter);
+</script>
