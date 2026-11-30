@@ -29,3 +29,27 @@ draft: false
 ```
 
 `description` 和 `draft` 可省略。设置 `draft: true` 后，文章不会出现在首页，也不会生成文章页。仓库中的两篇文章和四张头像都是可替换的示例内容。
+
+## 友链
+
+在 `src/content/friends.json` 数组中添加条目，页面会按数组顺序生成文字卡片：
+
+```json
+[
+  {
+    "name": "朋友的站点",
+    "url": "https://example.com/",
+    "description": {
+      "zh": "一句话介绍这个站点。",
+      "en": "A short introduction to the site.",
+      "ja": "サイトの短い紹介文。"
+    }
+  }
+]
+```
+
+`name` 和 `description` 都可以使用普通字符串（所有语言显示相同内容），也可以使用包含 `zh`、`en`、`ja` 的对象。`url` 必须是完整的 HTTP/HTTPS 地址。构建时会检查这些字段。没有条目时显示空状态。
+
+友链页标题和中文交换说明在 `src/content/pages/friends.md`，英日交换说明分别在 `src/i18n/en/pages/friends.md` 和 `src/i18n/ja/pages/friends.md`。修改后重新构建并部署即可生效。
+
+友链卡片组件位于 `src/components/FriendCard.astro`，使用 Astro 和原生 CSS；数据校验与语言字段读取位于 `src/utils/friends.ts`。

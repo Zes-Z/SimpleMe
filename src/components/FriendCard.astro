@@ -1,0 +1,88 @@
+---
+import { friendText, type Friend, type FriendLocale } from '../utils/friends';
+
+interface Props {
+  friend: Friend;
+  locale: FriendLocale;
+}
+
+const { friend, locale } = Astro.props;
+const domain = new URL(friend.url).hostname.replace(/^www\./, '');
+---
+
+<a class="friend-card" href={friend.url} target="_blank" rel="noopener noreferrer" translate="no" lang={locale === 'zh' ? 'zh-CN' : locale}>
+  <div class="friend-top">
+    <h2 class="friend-name">{friendText(friend.name, locale)}</h2>
+    <svg class="friend-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+  </div>
+  <p class="friend-description">{friendText(friend.description, locale)}</p>
+  <span class="friend-domain">{domain}</span>
+</a>
+
+<style>
+  .friend-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--bg-muted) 25%, transparent);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .friend-card:hover,
+  .friend-card:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    background-color: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+
+  .friend-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .friend-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-title);
+    overflow-wrap: anywhere;
+  }
+
+  .friend-arrow {
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+    color: var(--text-faint);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .friend-card:hover .friend-arrow,
+  .friend-card:focus-visible .friend-arrow {
+    color: var(--accent);
+    transform: translate(1px, -1px);
+  }
+
+  .friend-description {
+    margin: 0.6rem 0 1rem;
+    min-height: 3.2em;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .friend-domain {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-faint);
+    overflow-wrap: anywhere;
+  }
+</style>

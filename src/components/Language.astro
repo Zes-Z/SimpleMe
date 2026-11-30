@@ -55,7 +55,7 @@
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
       const parent = node.parentElement;
-      if (!parent || parent.closest('script, style, .markdown-body, [data-search-results], [data-lang-label]')) continue;
+      if (!parent || parent.closest('script, style, .markdown-body, [translate="no"], [data-search-results], [data-lang-label]')) continue;
       if (!originals.has(node)) originals.set(node, node.nodeValue);
       const original = originals.get(node);
       const trimmed = original.trim();
