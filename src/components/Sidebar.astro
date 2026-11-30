@@ -73,7 +73,7 @@ const isActive = (href: string) => {
               <li>
                 <a class:list={['nav-link', active && 'is-active']} href={withBase(item.href)} aria-current={active ? 'page' : undefined}>
                   <span class="nav-index">{String(idx + 1).padStart(2, '0')}</span>
-                  <span class="nav-label" data-nav-href={withBase(item.href)}>{item.label}</span>
+                  <span class="nav-label" data-nav-href={item.href}>{item.label}</span>
                   <span class="nav-dot" aria-hidden="true"></span>
                 </a>
               </li>
