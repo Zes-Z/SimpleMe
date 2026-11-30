@@ -18,29 +18,29 @@ draft: false
 
 ```text
 src/content/
-├── friends.json
-├── pages/
-│   ├── about/
-│   │   ├── zh.md
+├── about/
+│   ├── en.md
+│   ├── jp.md
+│   └── zh.md
+├── friends/
+│   ├── en.md
+│   ├── jp.md
+│   └── zh.md
+├── posts/
+│   ├── Markdown写作指北/
 │   │   ├── en.md
-│   │   └── jp.md
-│   └── friends/
-│       ├── zh.md
+│   │   ├── jp.md
+│   │   ├── zh.md
+│   │   └── 落日余晖.jpg
+│   ├── 一个安静的下午/
+│   │   ├── en.md
+│   │   ├── jp.md
+│   │   └── zh.md
+│   └── 纯文字博客的写作约定/
 │       ├── en.md
-│       └── jp.md
-└── posts/
-    ├── 欢迎/
-    │   ├── zh.md
-    │   ├── en.md
-    │   └── jp.md
-    ├── 安静的一天/
-    │   ├── zh.md
-    │   ├── en.md
-    │   └── jp.md
-    └── 纯文字博客的写作约定/
-        ├── zh.md
-        ├── en.md
-        └── jp.md
+│       ├── jp.md
+│       └── zh.md
+└── friends.json
 ```
 
 每份 Markdown 自带对应语言的标题、摘要和正文，无需再到界面翻译字典中登记。文章地址由 `src/content/posts/` 下的相对目录路径自动生成；重命名文章目录时，访问地址也会随之改变。

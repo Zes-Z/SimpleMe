@@ -18,29 +18,29 @@ The about and friends pages follow the same structure. Friend-card data is store
 
 ```text
 src/content/
-├── friends.json
-├── pages/
-│   ├── about/
-│   │   ├── zh.md
+├── about/
+│   ├── en.md
+│   ├── jp.md
+│   └── zh.md
+├── friends/
+│   ├── en.md
+│   ├── jp.md
+│   └── zh.md
+├── posts/
+│   ├── Markdown写作指北/
 │   │   ├── en.md
-│   │   └── jp.md
-│   └── friends/
-│       ├── zh.md
+│   │   ├── jp.md
+│   │   ├── zh.md
+│   │   └── 落日余晖.jpg
+│   ├── 一个安静的下午/
+│   │   ├── en.md
+│   │   ├── jp.md
+│   │   └── zh.md
+│   └── 纯文字博客的写作约定/
 │       ├── en.md
-│       └── jp.md
-└── posts/
-    ├── 欢迎/
-    │   ├── zh.md
-    │   ├── en.md
-    │   └── jp.md
-    ├── 安静的一天/
-    │   ├── zh.md
-    │   ├── en.md
-    │   └── jp.md
-    └── 纯文字博客的写作约定/
-        ├── zh.md
-        ├── en.md
-        └── jp.md
+│       ├── jp.md
+│       └── zh.md
+└── friends.json
 ```
 
 Each Markdown file owns its localized title, summary, and body; article content does not belong in the UI translation dictionary. Article URLs are generated from their directory paths relative to `src/content/posts/`. Renaming an article directory also changes its URL.

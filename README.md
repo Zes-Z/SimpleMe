@@ -71,7 +71,7 @@ draft: false
 
 `name` 和 `desc` 都可以使用普通字符串（所有语言显示相同内容），也可以使用包含 `zh`、`en`、`jp` 的对象。`link` 必须是完整的 HTTP/HTTPS 地址。构建时会检查这些字段。没有条目时显示空状态。
 
-友链页的三语标题、摘要、开场介绍（`intro`）与交换说明集中在 `src/content/pages/friends/{zh,en,jp}.md`，卡片信息来自 `src/content/friends.json`。关于页采用相同结构：`src/content/pages/about/{zh,en,jp}.md`。每页必须有 `zh.md`，缺少英日译稿时回退至中文。修改内容无需更新 UI 翻译字典，重新构建并部署即可生效。
+友链页的三语标题、摘要、开场介绍（`intro`）与交换说明集中在 `src/content/friends/{zh,en,jp}.md`，卡片信息来自 `src/content/friends.json`。关于页采用相同结构：`src/content/about/{zh,en,jp}.md`。每页必须有 `zh.md`，缺少英日译稿时回退至中文。修改内容无需更新 UI 翻译字典，重新构建并部署即可生效。
 
 友链卡片组件位于 `src/components/FriendCard.astro`，使用 Astro 和原生 CSS；数据校验与语言字段读取位于 `src/utils/friends.ts`。
 

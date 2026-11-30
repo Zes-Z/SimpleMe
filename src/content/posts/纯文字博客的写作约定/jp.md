@@ -18,29 +18,29 @@ draft: false
 
 ```text
 src/content/
-├── friends.json
-├── pages/
-│   ├── about/
-│   │   ├── zh.md
+├── about/
+│   ├── en.md
+│   ├── jp.md
+│   └── zh.md
+├── friends/
+│   ├── en.md
+│   ├── jp.md
+│   └── zh.md
+├── posts/
+│   ├── Markdown写作指北/
 │   │   ├── en.md
-│   │   └── jp.md
-│   └── friends/
-│       ├── zh.md
+│   │   ├── jp.md
+│   │   ├── zh.md
+│   │   └── 落日余晖.jpg
+│   ├── 一个安静的下午/
+│   │   ├── en.md
+│   │   ├── jp.md
+│   │   └── zh.md
+│   └── 纯文字博客的写作约定/
 │       ├── en.md
-│       └── jp.md
-└── posts/
-    ├── 欢迎/
-    │   ├── zh.md
-    │   ├── en.md
-    │   └── jp.md
-    ├── 安静的一天/
-    │   ├── zh.md
-    │   ├── en.md
-    │   └── jp.md
-    └── 纯文字博客的写作约定/
-        ├── zh.md
-        ├── en.md
-        └── jp.md
+│       ├── jp.md
+│       └── zh.md
+└── friends.json
 ```
 
 各 Markdown ファイルに、その言語のタイトル、概要、本文を記述します。記事の内容を UI の翻訳辞書に登録する必要はありません。記事の URL は `src/content/posts/` からの相対ディレクトリパスで決まります。記事のディレクトリ名を変更すると、URL も変わります。
