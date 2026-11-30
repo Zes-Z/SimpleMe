@@ -39,34 +39,57 @@ const { src } = Astro.props;
     private pending = false;
     private lastWidth = 0;
     private disposed = false;
+    private generation = 0;
 
-    connectedCallback() { void this.load(); }
+    connectedCallback() {
+      const run = ++this.generation;
+      this.disposed = false;
+      this.drawing = false;
+      this.pending = false;
+      this.lastWidth = 0;
+      // Astro can connect custom elements before all children are available.
+      requestAnimationFrame(() => {
+        if (this.isConnected && run === this.generation) void this.load(run);
+      });
+    }
     disconnectedCallback() {
       this.disposed = true;
+      this.generation++;
       this.observer?.disconnect();
-      void this.task?.destroy();
+      void this.task?.destroy().catch(() => {});
     }
 
-    private async load() {
+    private async load(run: number) {
+      this.dataset.state = 'loading';
+      this.querySelector<HTMLElement>('[data-loading]')!.hidden = false;
+      this.querySelector<HTMLElement>('[data-error]')!.hidden = true;
+      const timeout = window.setTimeout(() => {
+        if (run !== this.generation || this.disposed) return;
+        this.fail(new Error('PDF loading timed out'));
+        void this.task?.destroy().catch(() => {});
+      }, 30000);
       try {
         this.task = getDocument({ url: this.dataset.src!, isEvalSupported: false });
-        this.pdf = await this.task.promise;
-        if (this.disposed) return;
-        this.observer = new ResizeObserver(() => { void this.draw(); });
+        const pdf = await this.task.promise;
+        if (this.disposed || run !== this.generation) return;
+        this.pdf = pdf;
+        this.observer = new ResizeObserver(() => { void this.draw(run); });
         this.observer.observe(this);
-        await this.draw();
-      } catch (error) { this.fail(error); }
+        await this.draw(run);
+      } catch (error) { if (run === this.generation) this.fail(error); }
+      finally { window.clearTimeout(timeout); }
     }
 
     private fail(error: unknown) {
       if (this.disposed) return;
+      this.dataset.state = 'error';
       this.querySelector<HTMLElement>('[data-loading]')!.hidden = true;
       this.querySelector<HTMLElement>('[data-error]')!.hidden = false;
       console.error('Résumé preview failed:', error);
     }
 
-    private async draw() {
-      if (this.disposed || !this.pdf) return;
+    private async draw(run: number) {
+      if (this.disposed || run !== this.generation || !this.pdf) return;
       if (this.drawing) { this.pending = true; return; }
       this.drawing = true;
       try {
@@ -78,7 +101,7 @@ const { src } = Astro.props;
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           for (let number = 1; number <= this.pdf.numPages; number++) {
             const page = await this.pdf.getPage(number);
-            if (this.disposed) return;
+            if (this.disposed || run !== this.generation) return;
             const original = page.getViewport({ scale: 1 });
             const viewport = page.getViewport({ scale: width / original.width });
             const canvas = document.createElement('canvas');
@@ -87,16 +110,17 @@ const { src } = Astro.props;
             canvas.setAttribute('role', 'img');
             canvas.setAttribute('aria-label', `PDF · ${number}`);
             await page.render({ canvas, viewport, transform: [dpr, 0, 0, dpr, 0, 0] }).promise;
-            if (this.disposed) return;
+            if (this.disposed || run !== this.generation) return;
             const previous = pages.children[number - 1];
             if (previous) previous.replaceWith(canvas);
             else pages.append(canvas);
           }
           this.lastWidth = width;
+          this.dataset.state = 'ready';
           this.querySelector<HTMLElement>('[data-loading]')!.hidden = true;
         } while (this.pending && !this.disposed);
-      } catch (error) { this.fail(error); }
-      finally { this.drawing = false; }
+      } catch (error) { if (run === this.generation) this.fail(error); }
+      finally { if (run === this.generation) this.drawing = false; }
     }
   }
 

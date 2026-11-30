@@ -10,18 +10,40 @@ description: 说明这个小站如何组织 .md 文件，以及支持的基础�
 
 ## 目录与文件组织
 
-所有文章都放在 `src/content/posts/` 下，既可以直接平铺，也可以按主题建子目录（例如这篇就在 `notes/` 目录下）：
+文章放在 `src/content/posts/` 下，每篇文章使用一个独立目录，在目录内集中维护 `zh.md`、`en.md` 和 `jp.md`，分别对应中文、英文与日文。也可以在文章目录外再按主题分组。
+
+关于页和友链页采用相同的三语目录结构；友链卡片数据统一保存在 `src/content/friends.json` 中：
 
 ```text
 src/content/
+├── friends.json
 ├── pages/
-│   └── about.md
+│   ├── about/
+│   │   ├── zh.md
+│   │   ├── en.md
+│   │   └── jp.md
+│   └── friends/
+│       ├── zh.md
+│       ├── en.md
+│       └── jp.md
 └── posts/
-    ├── hello.md
-    ├── a-quiet-day.md
-    └── notes/
-        └── markdown-guide.md
+    ├── 欢迎/
+    │   ├── zh.md
+    │   ├── en.md
+    │   └── jp.md
+    ├── 安静的一天/
+    │   ├── zh.md
+    │   ├── en.md
+    │   └── jp.md
+    └── 纯文字博客的写作约定/
+        ├── zh.md
+        ├── en.md
+        └── jp.md
 ```
+
+每份 Markdown 自带对应语言的标题、摘要和正文，无需再到界面翻译字典中登记。文章地址由 `src/content/posts/` 下的相对目录路径自动生成；重命名文章目录时，访问地址也会随之改变。
+
+运行 `pnpm new "文章名"` 可以交互式生成三语草稿；加上 `--yes` 则直接使用默认值生成模板。
 
 ### Frontmatter 字段
 
@@ -34,7 +56,7 @@ src/content/
 | `category` | 分类名称，默认 `随笔` | 否 |
 | `tags` | 标签数组 | 否 |
 | `description` | 列表页与 SEO 摘要 | 否 |
-| `pinned` | 是否在首页置顶 | 否 |
+| `pinned` | 0 不置顶；1～3 表示首页置顶顺序，上限由站点配置决定 | 否 |
 | `draft` | 设为 `true` 时不发布 | 否 |
 
 ## 常用排版测试

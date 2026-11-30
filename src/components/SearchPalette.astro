@@ -168,21 +168,23 @@
 </style>
 
 <script>
-  interface SearchEntry {
+  interface SearchTranslation {
     title: string;
     description: string;
     category: string;
     tags: string[];
+    body: string;
+  }
+  interface SearchEntry {
     date: string;
     href: string;
-    body: string;
-    bodyEn: string;
-    bodyJa: string;
+    translations: Record<'zh' | 'en' | 'jp', SearchTranslation>;
   }
+  type SearchResult = SearchEntry & SearchTranslation;
 
   let cache: SearchEntry[] | null = null;
   let selectedIndex = 0;
-  let currentMatches: SearchEntry[] = [];
+  let currentMatches: SearchResult[] = [];
 
   const escapeHtml = (value: string) =>
     value
@@ -217,13 +219,15 @@
 
     const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
     const translate = (value: string) => (window as any).simplemeLanguage?.translate(value, lang) ?? value;
+    const contentLang = lang === 'ja' ? 'jp' : lang === 'en' ? 'en' : 'zh';
+    const localized = entries.map(item => ({ ...item, ...item.translations[contentLang] }));
     const q = query.trim().toLowerCase();
     currentMatches = q
-      ? entries.filter((item) => {
-          const haystack = `${item.title} ${item.description} ${item.category} ${item.tags.join(' ')} ${item.body} ${item.bodyEn} ${item.bodyJa} ${translate(item.title)} ${translate(item.description)} ${translate(item.category)}`.toLowerCase();
+      ? localized.filter((item) => {
+          const haystack = Object.values(item.translations).map(value => `${value.title} ${value.description} ${value.category} ${value.tags.join(' ')} ${value.body}`).join(' ').toLowerCase();
           return haystack.includes(q);
         })
-      : entries.slice(0, 8);
+      : localized.slice(0, 8);
 
     selectedIndex = 0;
 
@@ -241,11 +245,11 @@
 
     results.innerHTML = currentMatches
       .map((item, idx) => {
-        const snippet = translate(item.description) || (lang === 'en' ? item.bodyEn : lang === 'ja' ? item.bodyJa : item.body).slice(0, 110);
+        const snippet = item.description || item.body.slice(0, 110);
         return `
           <a class="search-item ${idx === 0 ? 'is-selected' : ''}" href="${escapeHtml(item.href)}" data-search-idx="${idx}">
             <div class="search-item-top">
-              <span class="search-item-title">${escapeHtml(translate(item.title))}</span>
+              <span class="search-item-title">${escapeHtml(item.title)}</span>
               <span class="search-item-meta">${escapeHtml(item.date)} · ${escapeHtml(translate(item.category))}</span>
             </div>
             ${snippet ? `<span class="search-item-snippet">${escapeHtml(snippet)}</span>` : ''}

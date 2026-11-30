@@ -1,12 +1,14 @@
 ---
+import PostText from './PostText.astro';
 import { withBase } from '../utils/url';
-import { formatDate, isNewPost, postDate, type PostEntry } from '../utils/posts';
+import { formatDate, isNewPost, postDate, postLocales, type PostEntry } from '../utils/posts';
 
 interface Props {
   post: PostEntry;
+  pinned?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, pinned = false } = Astro.props;
 const date = postDate(post);
 const category = post.data.category || '随笔';
 const showNew = isNewPost(post);
@@ -19,14 +21,14 @@ const showNew = isNewPost(post);
         <time datetime={date.toISOString()}>{formatDate(date, 'dot')}</time>
         <span class="meta-sep" aria-hidden="true">·</span>
         <span class="meta-cat">{category}</span>
-        {post.data.pinned && <span class="chip chip--brand">置顶</span>}
-        {!post.data.pinned && showNew && <span class="chip chip--accent">NEW</span>}
+        {pinned && <span class="chip chip--brand">置顶</span>}
+        {!pinned && showNew && <span class="chip chip--accent">NEW</span>}
       </div>
 
-      <h3 class="post-row-title">{post.data.title}</h3>
+      <h3 class="post-row-title"><PostText post={post} field="title" /></h3>
 
-      {post.data.description && (
-        <p class="post-row-desc">{post.data.description}</p>
+      {postLocales.some(locale => post.translations[locale].data.description) && (
+        <p class="post-row-desc"><PostText post={post} field="description" /></p>
       )}
     </div>
 

@@ -1,24 +1,26 @@
 import { withBase } from '../utils/url';
 import type { APIRoute } from 'astro';
-import { formatDate, getPublishedPosts, postDate, stripMarkdown } from '../utils/posts';
-
-const translations = import.meta.glob('../i18n/{en,ja}/posts/**/*.md', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+import { formatDate, getPublishedPosts, postDate, stripMarkdown, postLocales, localizedPost } from '../utils/posts';
 
 export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
-
-  const payload = posts.map((post) => ({
-    title: post.data.title,
-    description: post.data.description ?? '',
-    category: post.data.category || '随笔',
-    tags: post.data.tags,
-    date: formatDate(postDate(post), 'dot'),
-    href: withBase(`/posts/${post.id}/`),
-    body: stripMarkdown(post.body ?? '').slice(0, 600),
-    bodyEn: stripMarkdown(translations[`../i18n/en/posts/${post.id}.md`] ?? post.body ?? '').slice(0, 600),
-    bodyJa: stripMarkdown(translations[`../i18n/ja/posts/${post.id}.md`] ?? post.body ?? '').slice(0, 600),
-  }));
-
+  const payload = posts.map(post => {
+    const translations = Object.fromEntries(postLocales.map(locale => {
+      const entry = localizedPost(post, locale);
+      return [locale, {
+        title: entry.data.title,
+        description: entry.data.description ?? '',
+        category: entry.data.category,
+        tags: entry.data.tags,
+        body: stripMarkdown(entry.body ?? ''),
+      }];
+    }));
+    return {
+      date: formatDate(postDate(post), 'dot'),
+      href: withBase(`/posts/${post.id}/`),
+      translations,
+    };
+  });
   return new Response(JSON.stringify(payload), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });

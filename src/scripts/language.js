@@ -13,26 +13,16 @@
   const originals = new WeakMap();
   /** @type {Translations} */
   const words = {
-    '这里有我的朋友':['Meet my friends','ここにいる友達'],
     '简历':['Résumé','履歴書'],
     '在线查看，或下载 PDF 保存。':['View online or download a PDF.','閲覧、または PDF をダウンロード。'],
     '在新标签页查看':['Open in a new tab','新しいタブで開く'],
     '下载 PDF':['Download PDF','PDF をダウンロード'],
-    '关于这里':['About this site','このサイトについて'],
-    '只用 Markdown 记录想法的小站。':['A small site for thoughts in Markdown.','Markdown で考えを記録する小さなサイト。'],
-    '海内存知己，天涯若比邻。':['Friends near and far.','遠く離れていても、友はそばに。'],
-    '从这里开始':['Start here','ここから始める'],
-    '关于这个小站的第一篇记录。':['The first note about this little site.','この小さなサイトについての最初の記録。'],
-    '一个安静的下午':['A quiet afternoon','静かな午後'],
-    '一篇展示 Markdown 排版的示例文章。':['An example of Markdown formatting.','Markdown の書式を紹介するサンプル記事。'],
-    '纯文字博客的写作约定':['Writing conventions for a text-only blog','テキストブログの執筆ルール'],
-    '说明这个小站如何组织 .md 文件，以及支持的基础排版元素。':['How this site organizes .md files and supports basic formatting.','このサイトの .md ファイル構成と基本的な書式について。'],
     '随笔':['Notes','随筆'], '日常':['Daily life','日常'], '笔记':['Notes','ノート'],
     '生活':['Life','暮らし'], '开始':['Beginnings','はじまり'], '写作':['Writing','執筆'], '排版':['Formatting','書式'],
     '只写文字，慢慢记录。':['Just words, written slowly.','言葉だけを、ゆっくりと。'],
     '写给自己的纯文字角落。':['A quiet corner for words.','自分のための、言葉の居場所。'],
     '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。':['No covers or complex components. Just Markdown files, arranged in time and ready to read.','表紙も複雑な部品もなく、Markdown の文章が時系列に並ぶ場所。'],
-    '最近写下':['Recent posts','最近の文章'], '查看全部 →':['View all →','すべて見る →'],
+    '查看全部 →':['View all →','すべて見る →'],
     '文章归档':['Archive','記事一覧'], '按时间与分类整理的所有文字。':['All writing, organized by date and topic.','時系列とカテゴリで整理した文章。'],
     '全部':['All','すべて'], '该分类下暂无文章。':['No posts in this category.','このカテゴリに記事はありません。'],
     '分类与标签':['Categories & tags','カテゴリとタグ'], '按主题快速找到你想读的内容。':['Find something to read by topic.','トピックから読みたい文章を探す。'],
@@ -47,7 +37,7 @@
   /** @type {Translations} */
   const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/categories/':['Topics','カテゴリ'], '/about/':['About','プロフィール'], '/friends/':['Friends','友達'], '/resume/':['Résumé','履歴書']};
   /** @type {Translations} */
-  const attrs = {'简历 PDF 预览':['Résumé PDF preview','履歴書 PDF プレビュー'], '站点导航':['Site navigation','サイトナビゲーション'], '搜索文章':['Search posts','記事を検索'], '展开导航菜单':['Open navigation','ナビゲーションを開く'], '按分类筛选':['Filter by category','カテゴリで絞り込む'], '文章目录':['Table of contents','目次'], '相邻文章':['Adjacent posts','前後の記事'], '站内文章搜索':['Search posts','記事を検索'], '关闭搜索':['Close search','検索を閉じる'], '输入关键词搜索标题、正文、分类或标签…':['Search titles, text, categories or tags…','タイトル、本文、カテゴリ、タグを検索…']};
+  const attrs = {'文章列表':['Post list','記事一覧'], '简历 PDF 预览':['Résumé PDF preview','履歴書 PDF プレビュー'], '站点导航':['Site navigation','サイトナビゲーション'], '搜索文章':['Search posts','記事を検索'], '展开导航菜单':['Open navigation','ナビゲーションを開く'], '按分类筛选':['Filter by category','カテゴリで絞り込む'], '文章目录':['Table of contents','目次'], '相邻文章':['Adjacent posts','前後の記事'], '站内文章搜索':['Search posts','記事を検索'], '关闭搜索':['Close search','検索を閉じる'], '输入关键词搜索标题、正文、分类或标签…':['Search titles, text, categories or tags…','タイトル、本文、カテゴリ、タグを検索…']};
   /** @returns {Language} */
   function current() {
     try {
@@ -67,12 +57,17 @@
     if ((m = value.match(/^(\d+) 个分类$/))) return i ? `${m[1]} カテゴリ` : `${m[1]} categories`;
     if ((m = value.match(/^(\d+) 篇$/))) return i ? `${m[1]} 件` : `${m[1]} posts`;
     if ((m = value.match(/^(\d+) 节$/))) return i ? `${m[1]} 節` : `${m[1]} sections`;
-    if ((m = value.match(/^约 (\d+) 字 · (\d+) 分钟$/))) return i ? `約 ${m[1]} 字 · ${m[2]} 分` : `About ${m[1]} characters · ${m[2]} min`;
+    if ((m = value.match(/^约 (\d+) 字 · (\d+) 分钟$/))) return i ? `約 ${m[1]} 字 · ${m[2]} 分` : `About ${m[1]} words · ${m[2]} min`;
     return value;
   }
   /** @param {Document} doc @param {Language} lang */
   function apply(doc, lang) {
     doc.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    const article = doc.querySelector(`[data-page-title][data-content-lang="${lang}"]`);
+    if (article instanceof HTMLElement && article.dataset.pageTitle) {
+      doc.title = `${article.dataset.pageTitle} · ${doc.documentElement.dataset.siteName ?? 'SimpleMe'}`;
+      doc.querySelector('meta[name="description"]')?.setAttribute('content', article.dataset.pageDescription ?? article.dataset.pageTitle);
+    }
     doc.querySelectorAll('[data-lang-label]').forEach(el => { el.textContent = { zh: 'Zh', en: 'En', ja: 'Jp' }[lang]; });
     doc.body.querySelectorAll('[title]').forEach(el => el.removeAttribute('title'));
     const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
@@ -101,7 +96,7 @@
   }
   // Reserve enough space for the longest translation at the current viewport width.
   // Measure all languages within one frame, so switching never clips text or moves cards.
-  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .hero-title, .hero-desc, .stat-card, .post-row, .page-head, .cat-card, .timeline-item, .filter-pill, .adjacent-card';
+  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .hero-title, .hero-desc, .post-row, .page-head, .cat-card, .timeline-item, .filter-pill, .adjacent-card';
   function stabilizeLayout() {
     const lang = current();
     const blocks = [...document.querySelectorAll(stableBlocks)].filter(

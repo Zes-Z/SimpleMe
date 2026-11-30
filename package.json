@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "new": "node cli/new.mjs"
   },
   "dependencies": {
     "astro": "5.18.2",
-    "pdfjs-dist": "5.7.284"
+    "pdfjs-dist": "5.7.284",
+    "sharp": "^0.35.6"
   }
 }

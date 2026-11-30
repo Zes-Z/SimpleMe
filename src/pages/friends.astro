@@ -1,42 +1,36 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getPageTranslations } from '../utils/pages';
 import FriendCard from '../components/FriendCard.astro';
-import { friends, locales } from '../utils/friends';
+import { friends } from '../utils/friends';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/markdown.css';
-import { Content as EnContent } from '../i18n/en/pages/friends.md';
-import { Content as JaContent } from '../i18n/ja/pages/friends.md';
-
-const page = await getEntry('pages', 'friends');
-if (!page) throw new Error('Missing src/content/pages/friends.md');
-const { Content } = await render(page);
-const copy = {
-  zh: { intro: '一些喜欢的朋友，和常去的地方。', empty: '这里还很安静，期待遇见更多朋友。', exchange: '交换友链' },
-  en: { intro: 'Good company, and places I return to.', empty: 'A quiet space, waiting for new friends.', exchange: 'Exchange links' },
-  ja: { intro: '大切な友人と、また訪れたくなる場所。', empty: 'まだ静かな場所ですが、新しい出会いを楽しみにしています。', exchange: '相互リンクについて' },
+const { page, variants } = await getPageTranslations('friends');
+const empty = {
+  zh: '这里还很安静，期待遇见更多朋友。',
+  en: 'A quiet space, waiting for new friends.',
+  ja: 'まだ静かな場所ですが、新しい出会いを楽しみにしています。',
 };
 ---
 
 <BaseLayout title={page.data.title ?? 'Friends'} description={page.data.description}>
-  <header class="page-head">
-    <p class="page-eyebrow">FRIENDS · 友链</p>
-    <h1 class="page-title" data-content>{page.data.title ?? 'Friends'}</h1>
-    {page.data.description && <p class="page-subtitle" data-content>{page.data.description}</p>}
-  </header>
-  {locales.map((locale) => (
-    <div data-content-lang={locale} class="friends-content">
-      <p class="friends-intro">{copy[locale].intro}</p>
+  {variants.map(({ locale, entry, Content }) => (
+    <div data-content-lang={locale} class="friends-content" data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
+      <header class="page-head">
+        <p class="page-eyebrow">FRIENDS · 友链</p>
+        <h1 class="page-title" translate="no">{entry.data.title}</h1>
+        {entry.data.description && <p class="page-subtitle" translate="no">{entry.data.description}</p>}
+      </header>
+      {entry.data.intro && <p class="friends-intro" translate="no">{entry.data.intro}</p>}
       {friends.length > 0 ? (
         <ul class="friends-grid">
           {friends.map((friend) => (
             <li><FriendCard friend={friend} locale={locale} /></li>
           ))}
         </ul>
-      ) : <p class="friends-empty">{copy[locale].empty}</p>}
+      ) : <p class="friends-empty">{empty[locale]}</p>}
       <section class="friends-exchange">
-        <h2 class="exchange-title">{copy[locale].exchange}</h2>
         <article class="markdown-body">
-          {locale === 'zh' ? <Content /> : locale === 'en' ? <EnContent /> : <JaContent />}
+          <Content />
         </article>
       </section>
     </div>
@@ -62,7 +56,7 @@ const copy = {
 
   .friends-empty { margin: 0; padding: 1.5rem; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--text-faint); font-size: 13px; line-height: 1.7; }
   .friends-exchange { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-  .exchange-title { margin: 0 0 0.85rem; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-faint); }
+  .friends-exchange :global(h2) { margin: 0 0 0.85rem; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-faint); border: 0; padding: 0; }
   .friends-exchange .markdown-body { font-family: var(--font-sans); font-size: 13px; line-height: 1.8; color: var(--text-muted); }
 
   @media (max-width: 560px) {

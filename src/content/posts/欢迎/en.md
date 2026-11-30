@@ -1,3 +1,12 @@
+---
+title: Start here
+date: 2026-11-26
+category: 随笔
+tags: [开始, 写作]
+pinned: 1
+description: The first note about this little site.
+---
+
 This place is simple: only words worth keeping.
 
 No pictures, no complicated sections, and no need to look for an entrance every time you open the page. Posts are arranged by date: open one to read, then return when you're done.

@@ -3,7 +3,7 @@ title: 从这里开始
 date: 2026-11-26
 category: 随笔
 tags: [开始, 写作]
-pinned: true
+pinned: 1
 description: 关于这个小站的第一篇记录。
 ---
 

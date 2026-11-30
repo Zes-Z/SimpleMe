@@ -1,4 +1,5 @@
 ---
+import PostText from '../components/PostText.astro';
 import { withBase } from '../utils/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate, getCategories, getPublishedPosts, groupPostsByYear, postDate } from '../utils/posts';
@@ -46,7 +47,7 @@ const timeline = groupPostsByYear(posts);
                       {formatDate(d, 'short')}
                     </time>
                     <a class="timeline-title hover-ink" href={withBase(`/posts/${post.id}/`)}>
-                      {post.data.title}
+                      <PostText post={post} field="title" />
                     </a>
                     <a class="chip timeline-cat" href={withBase(`/categories/${encodeURIComponent(cat)}/`)}>
                       {cat}

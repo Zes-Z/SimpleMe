@@ -1,25 +1,58 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '../../SiteConfig';
 
-export type PostEntry = CollectionEntry<'posts'>;
+export const postLocales = ['zh', 'en', 'jp'] as const;
+export type PostLocale = typeof postLocales[number];
+type PostTranslation = CollectionEntry<'posts'>;
+export type PostEntry = PostTranslation & { translations: Record<PostLocale, PostTranslation> };
+
+export function localizedPost(post: PostEntry, locale: PostLocale): PostTranslation {
+  return post.translations[locale];
+}
+
+export function htmlPostLocale(locale: PostLocale): 'zh' | 'en' | 'ja' {
+  return locale === 'jp' ? 'ja' : locale;
+}
 
 /** 兼容 date / pubDate / published 三种常见的 Markdown frontmatter 日期字段 */
-export function postDate(post: PostEntry): Date {
+export function postDate(post: PostTranslation): Date {
   return post.data.date ?? post.data.pubDate ?? post.data.published ?? new Date(0);
 }
 
 /** 获取所有已发布文章（按日期降序，置顶文章可选优先） */
-export async function getPublishedPosts(options?: { pinnedFirst?: boolean }): Promise<PostEntry[]> {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+export async function getPublishedPosts(): Promise<PostEntry[]> {
+  const entries = await getCollection('posts');
+  const groups = new Map<string, Partial<Record<PostLocale, PostTranslation>>>();
+  for (const entry of entries) {
+    const match = /^(.*)\/(zh|en|jp)$/.exec(entry.id);
+    if (!match) throw new Error(`文章应位于 <文章目录>/zh.md、en.md 或 jp.md：${entry.id}`);
+    const [, directory, locale] = match;
+    const group = groups.get(directory) ?? {};
+    group[locale as PostLocale] = entry;
+    groups.set(directory, group);
+  }
+  const posts: PostEntry[] = [];
+  for (const [directory, group] of groups) {
+    if (!group.zh) throw new Error(`文章缺少默认语言 zh.md：${directory}`);
+    if (group.zh.data.draft) continue;
+    const translations = Object.fromEntries(postLocales.map(locale => [
+      locale, group[locale] && !group[locale]!.data.draft ? group[locale]! : group.zh!,
+    ])) as Record<PostLocale, PostTranslation>;
+    posts.push({ ...group.zh, id: directory, translations });
+  }
 
-  return posts.sort((a, b) => {
-    if (options?.pinnedFirst) {
-      if (a.data.pinned !== b.data.pinned) {
-        return a.data.pinned ? -1 : 1;
-      }
-    }
-    return postDate(b).getTime() - postDate(a).getTime();
-  });
+  return posts.sort((a, b) => postDate(b).getTime() - postDate(a).getTime());
+}
+
+/** 首页置顶按数字升序、相同数字按日期降序；其余文章按日期补齐。 */
+export async function getHomePosts() {
+  const all = await getPublishedPosts();
+  const count = Math.max(0, Math.floor(siteConfig.home.postCount));
+  const pinned = all.filter(post => post.data.pinned > 0)
+    .sort((a, b) => a.data.pinned - b.data.pinned || postDate(b).getTime() - postDate(a).getTime())
+    .slice(0, Math.min(count, Math.max(0, Math.floor(siteConfig.home.pinnedCount))));
+  const pinnedIds = new Set(pinned.map(post => post.id));
+  return { posts: [...pinned, ...all.filter(post => !pinnedIds.has(post.id))].slice(0, count), pinnedIds };
 }
 
 /** 格式化日期：2026.11.29 / 2026-11-29 / 2026年11月29日 */

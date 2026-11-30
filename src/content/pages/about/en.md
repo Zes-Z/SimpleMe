@@ -1,3 +1,8 @@
+---
+title: About this site
+description: A small site for thoughts in Markdown.
+---
+
 Hello, this is **SimpleMe**.
 
 This is a restrained, lightweight space for personal writing: no image galleries or complicated plugins, just reading, archives, categories, and search.

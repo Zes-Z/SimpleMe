@@ -1,14 +1,10 @@
 ---
-import { withBase } from '../utils/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostRow from '../components/PostRow.astro';
 import { siteConfig } from '../../SiteConfig';
-import { formatDate, getCategories, getPublishedPosts, postDate } from '../utils/posts';
+import { getHomePosts } from '../utils/posts';
 
-const allPosts = await getPublishedPosts({ pinnedFirst: true });
-const recentPosts = allPosts.slice(0, siteConfig.recentCount);
-const categories = getCategories(allPosts);
-const latestDate = allPosts[0] ? formatDate(postDate(allPosts[0]), 'dot') : '—';
+const { posts, pinnedIds } = await getHomePosts();
 ---
 
 <BaseLayout description={siteConfig.description}>
@@ -20,29 +16,14 @@ const latestDate = allPosts[0] ? formatDate(postDate(allPosts[0]), 'dot') : '—
     <h1 id="hero-title" class="hero-title">{siteConfig.hero.title}</h1>
     <p class="hero-desc">{siteConfig.hero.description}</p>
 
-    <div class="hero-stats">
-      <a class="stat-card" href={withBase('/archive/')}>
-        <span class="stat-label">ARCHIVED</span>
-        <strong class="stat-value">{allPosts.length} 篇文字</strong>
-      </a>
-      <a class="stat-card" href={withBase('/categories/')}>
-        <span class="stat-label">TOPICS · UPDATED {latestDate}</span>
-        <strong class="stat-value">{categories.length} 个分类</strong>
-      </a>
-    </div>
   </section>
 
-  <section class="recent" aria-labelledby="recent-heading">
-    <div class="section-head">
-      <h2 id="recent-heading" class="section-title">最近写下</h2>
-      <a href={withBase('/archive/')} class="section-more">查看全部 →</a>
-    </div>
-
+  <section class="recent" aria-label="文章列表">
     {
-      recentPosts.length > 0 ? (
+      posts.length > 0 ? (
         <div class="recent-list">
-          {recentPosts.map((post) => (
-            <PostRow post={post} />
+          {posts.map((post) => (
+            <PostRow post={post} pinned={pinnedIds.has(post.id)} />
           ))}
         </div>
       ) : (
@@ -91,80 +72,10 @@ const latestDate = allPosts[0] ? formatDate(postDate(allPosts[0]), 'dot') : '—
 
   .hero-desc {
     margin: 0.75rem 0 0;
-    max-width: 58ch;
+    max-width: 100%;
     font-size: 14.5px;
     line-height: 1.75;
     color: var(--text-muted);
-  }
-
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-    margin-top: 1.35rem;
-  }
-
-  .stat-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.95rem 1.15rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background-color: color-mix(in srgb, var(--bg-muted) 36%, transparent);
-    transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-  }
-
-  .stat-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-    background-color: color-mix(in srgb, var(--bg-muted) 65%, transparent);
-    transform: translateY(-2px);
-  }
-
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--text-faint);
-  }
-
-  .stat-value {
-    font-family: var(--font-serif);
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-title);
-  }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .section-title {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-
-  .section-more {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    border-bottom: 1px solid transparent;
-    transition: color 0.16s ease, border-color 0.16s ease;
-  }
-
-  .section-more:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
   }
 
   .empty-note {
@@ -173,9 +84,4 @@ const latestDate = allPosts[0] ? formatDate(postDate(allPosts[0]), 'dot') : '—
     font-size: 14px;
   }
 
-  @media (max-width: 560px) {
-    .hero-stats {
-      grid-template-columns: 1fr;
-    }
-  }
 </style>

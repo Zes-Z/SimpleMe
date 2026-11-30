@@ -10,6 +10,7 @@ import {
   getPublishedPosts,
   postDate,
   readingStats,
+  postLocales, localizedPost, htmlPostLocale,
   type PostEntry,
 } from '../../utils/posts';
 import '../../styles/markdown.css';
@@ -29,16 +30,12 @@ interface Props {
 const { post } = Astro.props;
 const allPosts = await getPublishedPosts();
 const { prev, next } = getAdjacentPosts(allPosts, post.id);
-const { Content, headings } = await render(post);
-const translations = import.meta.glob('../../i18n/{en,ja}/posts/**/*.md', { eager: true }) as Record<string, { Content: any; getHeadings: () => typeof headings }>;
-const en = translations[`../../i18n/en/posts/${post.id}.md`];
-const ja = translations[`../../i18n/ja/posts/${post.id}.md`];
-const EnContent = en?.Content ?? Content;
-const JaContent = ja?.Content ?? Content;
-
+const variants = await Promise.all(postLocales.map(async locale => {
+  const entry = localizedPost(post, locale);
+  return { locale: htmlPostLocale(locale), entry, ...await render(entry), stats: readingStats(entry.body) };
+}));
 const date = postDate(post);
 const category = post.data.category || '随笔';
-const stats = readingStats(post.body);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description ?? post.data.title}>
@@ -51,6 +48,8 @@ const stats = readingStats(post.body);
       <a class="back-link" href={withBase('/')}>← 返回首页</a>
     </div>
 
+    {variants.map(({ locale, entry, Content, headings, stats }) => (
+      <div data-content-lang={locale} data-post-content data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
     <header class="article-header">
       <div class="article-meta">
         <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>
@@ -60,14 +59,14 @@ const stats = readingStats(post.body);
         <span>约 {stats.words} 字 · {stats.minutes} 分钟</span>
       </div>
 
-      <h1 class="article-title">{post.data.title}</h1>
+      <h1 class="article-title" translate="no">{entry.data.title}</h1>
 
-      {post.data.description && <p class="article-desc">{post.data.description}</p>}
+      {entry.data.description && <p class="article-desc" translate="no">{entry.data.description}</p>}
 
       {
-        post.data.tags.length > 0 && (
-          <div class="article-tags">
-            {post.data.tags.map((tag) => (
+        entry.data.tags.length > 0 && (
+          <div class="article-tags" translate="no">
+            {entry.data.tags.map((tag) => (
               <span class="chip">#{tag}</span>
             ))}
           </div>
@@ -75,9 +74,10 @@ const stats = readingStats(post.body);
       }
     </header>
 
-    <div data-content-lang="zh"><TableOfContents headings={headings} /><div class="markdown-body"><Content /></div></div>
-    <div data-content-lang="en"><TableOfContents headings={en?.getHeadings() ?? headings} /><div class="markdown-body"><EnContent /></div></div>
-    <div data-content-lang="ja"><TableOfContents headings={ja?.getHeadings() ?? headings} /><div class="markdown-body"><JaContent /></div></div>
+        <TableOfContents headings={headings} />
+        <div class="markdown-body"><Content /></div>
+      </div>
+    ))}
 
     <AdjacentNav prev={prev} next={next} />
   </article>

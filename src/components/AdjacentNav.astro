@@ -1,4 +1,5 @@
 ---
+import PostText from './PostText.astro';
 import { withBase } from '../utils/url';
 import type { PostEntry } from '../utils/posts';
 
@@ -17,7 +18,7 @@ const { prev, next } = Astro.props;
         {prev && (
           <a class="adjacent-card" href={withBase(`/posts/${prev.id}/`)}>
             <span class="adjacent-dir">← 上一篇</span>
-            <strong class="adjacent-title">{prev.data.title}</strong>
+            <strong class="adjacent-title"><PostText post={prev} field="title" /></strong>
           </a>
         )}
       </div>
@@ -26,7 +27,7 @@ const { prev, next } = Astro.props;
         {next && (
           <a class="adjacent-card" href={withBase(`/posts/${next.id}/`)}>
             <span class="adjacent-dir">下一篇 →</span>
-            <strong class="adjacent-title">{next.data.title}</strong>
+            <strong class="adjacent-title"><PostText post={next} field="title" /></strong>
           </a>
         )}
       </div>

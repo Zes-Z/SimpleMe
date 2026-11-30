@@ -33,8 +33,11 @@ export const siteConfig = {
       '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。',
   },
 
-  /** 首页展示的最新文章数量 */
-  recentCount: 6,
+  /** 首页：置顶顺序范围为 1～pinnedCount，postCount 含置顶文章 */
+  home: {
+    pinnedCount: 3,
+    postCount: 6,
+  },
 
   /** 多少天内的文章显示 NEW 标记（0 表示关闭） */
   newPostDays: 14,

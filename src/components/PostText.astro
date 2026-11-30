@@ -1,0 +1,8 @@
+---
+import { postLocales, localizedPost, htmlPostLocale, type PostEntry } from '../utils/posts';
+interface Props { post: PostEntry; field: 'title' | 'description'; }
+const { post, field } = Astro.props;
+---
+<span translate="no">
+  {postLocales.map(locale => <span data-content-lang={htmlPostLocale(locale)}>{localizedPost(post, locale).data[field] ?? ''}</span>)}
+</span>

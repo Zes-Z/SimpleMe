@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { siteConfig } from '../SiteConfig';
 
 const posts = defineCollection({
   loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
@@ -9,10 +10,10 @@ const posts = defineCollection({
     date: z.coerce.date().optional(),
     pubDate: z.coerce.date().optional(),
     published: z.coerce.date().optional(),
-    description: z.string().optional(),
-    category: z.string().default('随笔'),
+    description: z.preprocess(value => value === null ? undefined : value, z.string().optional()),
+    category: z.preprocess(value => value === null || value === '' ? '随笔' : value, z.string().default('随笔')),
     tags: z.array(z.string()).default([]),
-    pinned: z.boolean().default(false),
+    pinned: z.number().int().min(0).max(siteConfig.home.pinnedCount).default(0),
     draft: z.boolean().default(false),
   }),
 });
@@ -23,6 +24,7 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     updated: z.coerce.date().optional(),
+    intro: z.string().optional(),
   }),
 });
 
