@@ -19,7 +19,7 @@
     '下载 PDF':['Download PDF','PDF をダウンロード'],
     '随笔':['Notes','随筆'], '日常':['Daily life','日常'], '笔记':['Notes','ノート'],
     '生活':['Life','暮らし'], '开始':['Beginnings','はじまり'], '写作':['Writing','執筆'], '排版':['Formatting','書式'],
-    '只写文字，慢慢记录。':['Just words, written slowly.','言葉だけを、ゆっくりと。'],
+    '念来者之可追。':['What\'s past is prologue.','来者は猶追うべし。'],
     '写给自己的纯文字角落。':['A quiet corner for words.','自分のための、言葉の居場所。'],
     '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。':['No covers or complex components. Just Markdown files, arranged in time and ready to read.','表紙も複雑な部品もなく、Markdown の文章が時系列に並ぶ場所。'],
     '查看全部 →':['View all →','すべて見る →'],

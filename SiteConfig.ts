@@ -14,7 +14,7 @@ export const siteConfig = {
   name: 'SimpleMe',
 
   /** 站点副标题 / 侧边栏简短签名 */
-  tagline: '只写文字，慢慢记录。',
+  tagline: '念来者之可追。',
 
   /** 站点描述（用于 SEO meta） */
   description: '一个只保留 Markdown 文字与安静阅读体验的极简个人博客。',
