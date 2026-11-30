@@ -45,7 +45,7 @@ export const siteConfig = {
     { label: '归档', href: '/archive/' },
     { label: '分类', href: '/categories/' },
     { label: '关于', href: '/about/' },
-    { label: '友联', href: '/friends/' },
+    { label: '友链', href: '/friends/' },
   ] satisfies NavItem[],
 
   /** 侧边栏底部文字/图标链接 */
