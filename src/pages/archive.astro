@@ -36,7 +36,7 @@ const timeline = groupPostsByYear(posts);
       {
         timeline.map(({ year, posts: yearPosts }) => (
           <section class="year-group" data-year-group>
-            <h2 class="year-heading">{year}</h2>
+            <h2 class="year-heading">{year || '—'}</h2>
             <ul class="year-list">
               {yearPosts.map((post) => {
                 const d = postDate(post);

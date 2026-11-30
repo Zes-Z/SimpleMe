@@ -1,10 +1,11 @@
 ---
-title: Start here
+title: Welcome to this site！
 date: 2026-11-26
 category: 随笔
 tags: [开始, 写作]
-pinned: 1
+pinned: 0
 description: The first note about this little site.
+draft: false
 ---
 
 This place is simple: only words worth keeping.

@@ -1,10 +1,11 @@
 ---
-title: 从这里开始
+title: 欢迎访问本站！
 date: 2026-11-26
 category: 随笔
 tags: [开始, 写作]
-pinned: 1
+pinned: 0
 description: 关于这个小站的第一篇记录。
+draft: false
 ---
 
 这个地方很简单：只有想留下来的文字。

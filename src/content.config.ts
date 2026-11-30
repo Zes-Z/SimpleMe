@@ -3,13 +3,15 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { siteConfig } from '../SiteConfig';
 
+const optionalDate = z.preprocess(value => value === null || value === '' ? undefined : value, z.coerce.date().optional());
+
 const posts = defineCollection({
   loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
-    date: z.coerce.date().optional(),
-    pubDate: z.coerce.date().optional(),
-    published: z.coerce.date().optional(),
+    date: optionalDate,
+    pubDate: optionalDate,
+    published: optionalDate,
     description: z.preprocess(value => value === null ? undefined : value, z.string().optional()),
     category: z.preprocess(value => value === null || value === '' ? '随笔' : value, z.string().default('随笔')),
     tags: z.array(z.string()).default([]),

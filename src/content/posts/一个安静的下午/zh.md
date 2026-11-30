@@ -4,6 +4,8 @@ date: 2026-11-20
 category: 日常
 tags: [生活, Markdown]
 description: 一篇展示 Markdown 排版的示例文章。
+pinned: 0
+draft: false
 ---
 
 午后的光落在桌面上。打开笔记本，写几行字，时间就慢了下来。

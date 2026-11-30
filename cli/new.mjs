@@ -9,7 +9,7 @@ const postsDir = join(root, 'src/content/posts');
 const args = process.argv.slice(2);
 const yes = args.includes('--yes') || args.includes('-y');
 const help = args.includes('--help') || args.includes('-h');
-const usage = '用法：pnpm new "文章名" [--yes]\n交互填写三语标题、分类、标签和简介；--yes 使用默认值创建三语草稿。';
+const usage = '用法：pnpm new "文章名" [--yes]\n交互填写三语标题、分类、标签和简介；--yes 使用默认值创建三语模板。';
 const name = args.filter(arg => !['--yes', '-y', '--help', '-h', '--'].includes(arg)).join(' ').trim();
 
 function validateName(value) {
@@ -24,7 +24,7 @@ async function main() {
   if (!folder.startsWith(postsDir + sep)) throw new Error('文章目录必须位于 src/content/posts/ 内。');
   if (existsSync(folder)) throw new Error(`目录已存在，未覆盖：${relative(root, folder)}`);
   const articlePath = relative(postsDir, folder).split(sep).join('/');
-  const answers = { en: name.split('/').at(-1), jp: name.split('/').at(-1), category: '', tags: '', zhDesc: '', enDesc: '', jpDesc: '', draft: false };
+  const answers = { en: name.split('/').at(-1), jp: name.split('/').at(-1), category: '', tags: '生活, Markdown', zhDesc: '', enDesc: '', jpDesc: '', draft: false };
 
   if (!yes) {
     if (!process.stdin.isTTY) throw new Error('交互模式需要终端。自动创建请使用 --yes。');
@@ -44,7 +44,8 @@ async function main() {
         answers.category = await ask('新分类名称');
         while (!answers.category) answers.category = await ask('分类名称不能为空');
       } else answers.category = ['', '随笔', '笔记', '日常'][Number(choice)];
-      answers.tags = await ask('标签（逗号分隔，可留空）');
+      answers.tags = await ask('标签（逗号分隔，输入 - 清空）', answers.tags);
+      if (answers.tags === '-') answers.tags = '';
       answers.zhDesc = await ask('中文简介（可留空）');
       answers.enDesc = await ask('English description（可留空）');
       answers.jpDesc = await ask('日本語の紹介（可留空）');
@@ -53,8 +54,10 @@ async function main() {
     } finally { finished = true; rl.close(); }
   }
 
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-  const part = type => parts.find(p => p.type === type).value;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date());
+  const part = type => parts.find(value => value.type === type).value;
   const date = `${part('year')}-${part('month')}-${part('day')}`;
   const tags = [...new Set(answers.tags.split(/[,，]/u).map(tag => tag.trim()).filter(Boolean))];
   const templates = {
@@ -68,14 +71,14 @@ async function main() {
     `title: ${JSON.stringify(content.title)}`,
     `date: ${date}`,
     `category: ${answers.category ? JSON.stringify(answers.category) : ''}`,
-    `tags: ${JSON.stringify(tags)}`,
+    `tags: [${tags.map(tag => /^[\p{L}\p{N}_ -]+$/u.test(tag) && !/^(true|false|null|~|[0-9 -]+)$/i.test(tag) ? tag : JSON.stringify(tag)).join(', ')}]`,
     `description: ${content.description ? JSON.stringify(content.description) : ''}`,
     '',
     'pinned: 0',
     `draft: ${answers.draft}`,
     '---',
   ].join('\n');
-  const body = '## \n\n## \n\n\n\n---\n\n## \n\n\n\n---\n\n## \n\n\n\n';
+  const body = '## \n\n\n\n---\n\n## \n\n\n\n---\n\n## \n\n\n\n';
   mkdirSync(dirname(folder), { recursive: true });
   mkdirSync(folder); // Refuse a folder created concurrently; never overwrite user content.
   try {

@@ -4,6 +4,8 @@ date: 2026-11-29
 category: 笔记
 tags: [Astro, Markdown, 排版]
 description: How this site organizes .md files and supports basic formatting.
+pinned: 0
+draft: false
 ---
 
 To keep things light and focused, this blog is built around `.md` files: no image hosting, covers, complicated comments, or external plugins.

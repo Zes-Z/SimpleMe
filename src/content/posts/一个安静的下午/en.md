@@ -4,6 +4,8 @@ date: 2026-11-20
 category: 日常
 tags: [生活, Markdown]
 description: An example of Markdown formatting.
+pinned: 0
+draft: false
 ---
 
 Afternoon light falls across the desk. Open a notebook, write a few lines, and time slows down.

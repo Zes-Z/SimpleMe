@@ -4,6 +4,8 @@ date: 2026-11-29
 category: 笔记
 tags: [Astro, Markdown, 排版]
 description: 说明这个小站如何组织 .md 文件，以及支持的基础排版元素。
+pinned: 0
+draft: false
 ---
 
 为了保持轻盈与专注，整座博客只围绕 `.md` 文件构建：没有图床，没有封面图，也没有复杂的评论或外部插件。

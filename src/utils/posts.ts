@@ -57,6 +57,7 @@ export async function getHomePosts() {
 
 /** 格式化日期：2026.11.29 / 2026-11-29 / 2026年11月29日 */
 export function formatDate(date: Date, style: 'dot' | 'iso' | 'long' | 'short' = 'dot'): string {
+  if (date.getTime() === 0) return '—';
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
@@ -113,7 +114,8 @@ export function getTags(posts: PostEntry[]): [string, number][] {
 export function groupPostsByYear(posts: PostEntry[]): { year: number; posts: PostEntry[] }[] {
   const map = new Map<number, PostEntry[]>();
   for (const post of posts) {
-    const year = postDate(post).getFullYear();
+    const date = postDate(post);
+    const year = date.getTime() === 0 ? 0 : date.getFullYear();
     const list = map.get(year) ?? [];
     list.push(post);
     map.set(year, list);

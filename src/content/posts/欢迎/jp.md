@@ -1,10 +1,11 @@
 ---
-title: ここから始める
+title: ようこそ、ここへ。
 date: 2026-11-26
 category: 随笔
 tags: [开始, 写作]
-pinned: 1
+pinned: 0
 description: この小さなサイトについての最初の記録。
+draft: false
 ---
 
 ここはシンプルな場所です。残しておきたい言葉だけがあります。

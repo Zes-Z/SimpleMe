@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
       <title>${escapeXml(post.data.title)}</title>
       <link>${escapeXml(link)}</link>
       <guid>${escapeXml(link)}</guid>
-      <pubDate>${pubDate}</pubDate>
+      ${postDate(post).getTime() !== 0 ? `<pubDate>${pubDate}</pubDate>` : ''}
       <description>${desc}</description>
     </item>`;
     })

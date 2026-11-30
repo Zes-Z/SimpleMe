@@ -4,6 +4,8 @@ date: 2026-11-20
 category: 日常
 tags: [生活, Markdown]
 description: Markdown の書式を紹介するサンプル記事。
+pinned: 0
+draft: false
 ---
 
 午後の光が机に落ちます。ノートを開いて数行書くと、時間がゆっくり流れ始めます。
