@@ -46,7 +46,14 @@ export const siteConfig = {
     { label: '分类', href: '/categories/' },
     { label: '关于', href: '/about/' },
     { label: '友链', href: '/friends/' },
+    { label: '简历', href: '/resume/' },
   ] satisfies NavItem[],
+
+  /** 简历 PDF：文件放在 public/ 下，路径相对于站点根目录 */
+  resume: {
+    file: '/郑在时 cv.pdf',
+    downloadName: '郑在时 cv.pdf',
+  },
 
   /** 侧边栏底部文字/图标链接 */
   links: [

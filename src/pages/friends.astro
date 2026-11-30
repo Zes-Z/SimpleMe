@@ -29,9 +29,7 @@ const copy = {
       {friends.length > 0 ? (
         <ul class="friends-grid">
           {friends.map((friend) => (
-            <li>
-              <FriendCard friend={friend} locale={locale} />
-            </li>
+            <li><FriendCard friend={friend} locale={locale} /></li>
           ))}
         </ul>
       ) : <p class="friends-empty">{copy[locale].empty}</p>}

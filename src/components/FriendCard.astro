@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/url';
 import { friendText, type Friend, type FriendLocale } from '../utils/friends';
 
 interface Props {
@@ -7,12 +8,18 @@ interface Props {
 }
 
 const { friend, locale } = Astro.props;
+const name = friendText(friend.name, locale);
+const initial = Array.from(name)[0]?.toUpperCase() ?? '·';
 const domain = new URL(friend.url).hostname.replace(/^www\./, '');
 ---
 
 <a class="friend-card" href={friend.url} target="_blank" rel="noopener noreferrer" translate="no" lang={locale === 'zh' ? 'zh-CN' : locale}>
   <div class="friend-top">
-    <h2 class="friend-name">{friendText(friend.name, locale)}</h2>
+    <span class="friend-avatar" aria-hidden="true">
+      <span>{initial}</span>
+      {friend.avatar && <img src={withBase(friend.avatar)} alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.remove()" />}
+    </span>
+    <h3 class="friend-name">{name}</h3>
     <svg class="friend-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
   </div>
   <p class="friend-description">{friendText(friend.description, locale)}</p>
@@ -40,12 +47,31 @@ const domain = new URL(friend.url).hostname.replace(/^www\./, '');
 
   .friend-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
   }
 
+  .friend-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-muted);
+    color: var(--text-muted);
+    font: 500 14px/1 var(--font-mono);
+  }
+
+  .friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--bg-muted); }
+
   .friend-name {
+    flex: 1;
+    min-width: 0;
     margin: 0;
     font-family: var(--font-serif);
     font-size: 17px;
@@ -57,7 +83,7 @@ const domain = new URL(friend.url).hostname.replace(/^www\./, '');
 
   .friend-arrow {
     flex-shrink: 0;
-    margin-top: 0.3rem;
+
     color: var(--text-faint);
     transition: color 0.2s ease, transform 0.2s ease;
   }

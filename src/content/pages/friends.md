@@ -1,5 +1,5 @@
 ---
-title: Friends
+title: 这里有我的朋友
 description: 海内存知己，天涯若比邻。
 ---
 

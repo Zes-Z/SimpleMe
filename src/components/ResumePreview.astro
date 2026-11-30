@@ -1,0 +1,104 @@
+---
+interface Props { src: string; }
+const { src } = Astro.props;
+---
+
+<resume-preview data-src={src}>
+  <p class="preview-status" data-loading role="status">
+    <span data-content-lang="zh">正在加载简历…</span>
+    <span data-content-lang="en">Loading résumé…</span>
+    <span data-content-lang="ja">履歴書を読み込み中…</span>
+  </p>
+  <div class="preview-pages" data-pages></div>
+  <p class="preview-status" data-error role="status" hidden>
+    <span data-content-lang="zh">预览加载失败，请使用上方的查看或下载按钮。</span>
+    <span data-content-lang="en">Preview unavailable. Use the open or download button above.</span>
+    <span data-content-lang="ja">プレビューを読み込めません。上の閲覧・ダウンロードボタンをご利用ください。</span>
+  </p>
+</resume-preview>
+
+<style>
+  resume-preview { display: block; width: 100%; min-width: 0; }
+  .preview-pages { display: grid; gap: 1rem; width: 100%; min-width: 0; }
+  .preview-pages :global(canvas) { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; background: white; }
+  .preview-status { margin: 0; padding: 1rem 0; font-size: 13px; color: var(--text-muted); }
+</style>
+
+<script>
+  import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs';
+  import type { PDFDocumentProxy } from 'pdfjs-dist';
+  import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+
+  GlobalWorkerOptions.workerSrc = workerUrl;
+
+  class ResumePreview extends HTMLElement {
+    private task?: ReturnType<typeof getDocument>;
+    private pdf?: PDFDocumentProxy;
+    private observer?: ResizeObserver;
+    private drawing = false;
+    private pending = false;
+    private lastWidth = 0;
+    private disposed = false;
+
+    connectedCallback() { void this.load(); }
+    disconnectedCallback() {
+      this.disposed = true;
+      this.observer?.disconnect();
+      void this.task?.destroy();
+    }
+
+    private async load() {
+      try {
+        this.task = getDocument({ url: this.dataset.src!, isEvalSupported: false });
+        this.pdf = await this.task.promise;
+        if (this.disposed) return;
+        this.observer = new ResizeObserver(() => { void this.draw(); });
+        this.observer.observe(this);
+        await this.draw();
+      } catch (error) { this.fail(error); }
+    }
+
+    private fail(error: unknown) {
+      if (this.disposed) return;
+      this.querySelector<HTMLElement>('[data-loading]')!.hidden = true;
+      this.querySelector<HTMLElement>('[data-error]')!.hidden = false;
+      console.error('Résumé preview failed:', error);
+    }
+
+    private async draw() {
+      if (this.disposed || !this.pdf) return;
+      if (this.drawing) { this.pending = true; return; }
+      this.drawing = true;
+      try {
+        do {
+          this.pending = false;
+          const pages = this.querySelector<HTMLElement>('[data-pages]')!;
+          const width = Math.floor(pages.getBoundingClientRect().width);
+          if (width <= 0 || width === this.lastWidth) continue;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          for (let number = 1; number <= this.pdf.numPages; number++) {
+            const page = await this.pdf.getPage(number);
+            if (this.disposed) return;
+            const original = page.getViewport({ scale: 1 });
+            const viewport = page.getViewport({ scale: width / original.width });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.ceil(viewport.width * dpr);
+            canvas.height = Math.ceil(viewport.height * dpr);
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', `PDF · ${number}`);
+            await page.render({ canvas, viewport, transform: [dpr, 0, 0, dpr, 0, 0] }).promise;
+            if (this.disposed) return;
+            const previous = pages.children[number - 1];
+            if (previous) previous.replaceWith(canvas);
+            else pages.append(canvas);
+          }
+          this.lastWidth = width;
+          this.querySelector<HTMLElement>('[data-loading]')!.hidden = true;
+        } while (this.pending && !this.disposed);
+      } catch (error) { this.fail(error); }
+      finally { this.drawing = false; }
+    }
+  }
+
+  if (!customElements.get('resume-preview')) customElements.define('resume-preview', ResumePreview);
+</script>
