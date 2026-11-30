@@ -31,7 +31,7 @@
     'FRIENDS · 友链':['FRIENDS · LINKS','FRIENDS · リンク'],
     '还没有文章，在 src/content/posts/ 中新建一个 .md 文件即可开始。':['No posts yet. Add a .md file in src/content/posts/ to get started.','記事はまだありません。src/content/posts/ に .md ファイルを追加してください。']
   };
-  const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/categories/':['Topics','カテゴリ'], '/about/':['About','プロフィール'], '/friends/':['Friends','友人']};
+  const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/categories/':['Topics','カテゴリ'], '/about/':['About','プロフィール'], '/friends/':['Friends','友達']};
   const attrs = {'站点导航':['Site navigation','サイトナビゲーション'], '搜索文章':['Search posts','記事を検索'], '展开导航菜单':['Open navigation','ナビゲーションを開く'], '按分类筛选':['Filter by category','カテゴリで絞り込む'], '文章目录':['Table of contents','目次'], '相邻文章':['Adjacent posts','前後の記事'], '站内文章搜索':['Search posts','記事を検索'], '关闭搜索':['Close search','検索を閉じる'], '输入关键词搜索标题、正文、分类或标签…':['Search titles, text, categories or tags…','タイトル、本文、カテゴリ、タグを検索…']};
   function current() { try { const l = localStorage.getItem('simpleme-lang'); return languages.includes(l) ? l : 'zh'; } catch { return 'zh'; } }
   function translate(value, lang) {
