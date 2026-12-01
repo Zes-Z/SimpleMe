@@ -68,7 +68,7 @@
       doc.title = `${article.dataset.pageTitle} · ${doc.documentElement.dataset.siteName ?? 'SimpleMe'}`;
       doc.querySelector('meta[name="description"]')?.setAttribute('content', article.dataset.pageDescription ?? article.dataset.pageTitle);
     }
-    doc.querySelectorAll('[data-lang-label]').forEach(el => { el.textContent = { zh: 'Zh', en: 'En', ja: 'Jp' }[lang]; });
+    doc.querySelectorAll('[data-lang-label]').forEach(el => { el.textContent = { zh: 'Zh', en: 'En', ja: 'Ja' }[lang]; });
     doc.body.querySelectorAll('[title]').forEach(el => el.removeAttribute('title'));
     const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);

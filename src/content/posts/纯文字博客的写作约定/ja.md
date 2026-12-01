@@ -12,7 +12,7 @@ draft: false
 
 ## ディレクトリとファイルの構成
 
-記事は `src/content/posts/` に置きます。記事ごとにディレクトリを作り、その中で中国語の `zh.md`、英語の `en.md`、日本語の `jp.md` をまとめて管理します。記事のディレクトリを、さらにテーマ別のディレクトリに分けることもできます。
+記事は `src/content/posts/` に置きます。記事ごとにディレクトリを作り、その中で中国語の `zh.md`、英語の `en.md`、日本語の `ja.md` をまとめて管理します。記事のディレクトリを、さらにテーマ別のディレクトリに分けることもできます。
 
 プロフィールとリンクのページも同じ構成です。リンクカードの情報は `src/content/friends.json` に保存します。
 
@@ -20,25 +20,25 @@ draft: false
 src/content/
 ├── about/
 │   ├── en.md
-│   ├── jp.md
+│   ├── ja.md
 │   └── zh.md
 ├── friends/
 │   ├── en.md
-│   ├── jp.md
+│   ├── ja.md
 │   └── zh.md
 ├── posts/
 │   ├── Markdown写作指北/
 │   │   ├── en.md
-│   │   ├── jp.md
+│   │   ├── ja.md
 │   │   ├── zh.md
 │   │   └── 落日余晖.jpg
 │   ├── 一个安静的下午/
 │   │   ├── en.md
-│   │   ├── jp.md
+│   │   ├── ja.md
 │   │   └── zh.md
 │   └── 纯文字博客的写作约定/
 │       ├── en.md
-│       ├── jp.md
+│       ├── ja.md
 │       └── zh.md
 └── friends.json
 ```

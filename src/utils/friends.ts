@@ -4,7 +4,7 @@ import friendsData from '../content/friends.json';
 const requiredText = z.string().trim().min(1);
 const localizedText = z.union([
   requiredText,
-  z.object({ zh: requiredText, en: requiredText, jp: requiredText }),
+  z.object({ zh: requiredText, en: requiredText, ja: requiredText }),
 ]);
 const websiteUrl = z.string().url().refine(
   (value) => /^https?:\/\//i.test(value),
@@ -25,6 +25,5 @@ export type FriendLocale = typeof locales[number];
 export type Friend = z.infer<typeof friendSchema>;
 
 export function friendText(value: z.infer<typeof localizedText>, locale: FriendLocale): string {
-  // The JSON uses jp; the site's HTML language code for Japanese is ja.
-  return typeof value === 'string' ? value : value[locale === 'ja' ? 'jp' : locale];
+  return typeof value === 'string' ? value : value[locale];
 }

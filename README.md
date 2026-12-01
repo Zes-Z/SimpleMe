@@ -22,15 +22,15 @@ src/content/posts/
 ├── 欢迎/
 │   ├── zh.md
 │   ├── en.md
-│   └── jp.md
+│   └── ja.md
 ├── 安静的一天/
 │   ├── zh.md
 │   ├── en.md
-│   └── jp.md
+│   └── ja.md
 └── 纯文字博客的写作约定/
     ├── zh.md
     ├── en.md
-    └── jp.md
+    └── ja.md
 ```
 
 每份 Markdown 自带该语言的 `title`、`description` 和正文。日期、分类标识、标签、置顶状态建议在译稿间保持一致：
@@ -63,19 +63,19 @@ draft: false
     "desc": {
       "zh": "一句话介绍这个站点。",
       "en": "A short introduction to the site.",
-      "jp": "サイトの短い紹介文。"
+      "ja": "サイトの短い紹介文。"
     }
   }
 ]
 ```
 
-`name` 和 `desc` 都可以使用普通字符串（所有语言显示相同内容），也可以使用包含 `zh`、`en`、`jp` 的对象。`link` 必须是完整的 HTTP/HTTPS 地址。构建时会检查这些字段。没有条目时显示空状态。
+`name` 和 `desc` 都可以使用普通字符串（所有语言显示相同内容），也可以使用包含 `zh`、`en`、`ja` 的对象。`link` 必须是完整的 HTTP/HTTPS 地址。构建时会检查这些字段。没有条目时显示空状态。
 
-友链页的三语标题、摘要、开场介绍（`intro`）与交换说明集中在 `src/content/friends/{zh,en,jp}.md`，卡片信息来自 `src/content/friends.json`。关于页采用相同结构：`src/content/about/{zh,en,jp}.md`。每页必须有 `zh.md`，缺少英日译稿时回退至中文。修改内容无需更新 UI 翻译字典，重新构建并部署即可生效。
+友链页的三语标题、摘要、开场介绍（`intro`）与交换说明集中在 `src/content/friends/{zh,en,ja}.md`，卡片信息来自 `src/content/friends.json`。关于页采用相同结构：`src/content/about/{zh,en,ja}.md`。每页必须有 `zh.md`，缺少英日译稿时回退至中文。修改内容无需更新 UI 翻译字典，重新构建并部署即可生效。
 
 友链卡片组件位于 `src/components/FriendCard.astro`，使用 Astro 和原生 CSS；数据校验与语言字段读取位于 `src/utils/friends.ts`。
 
-JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Markdown 的元数据提供。每项使用 `name`、`desc`、`link` 和可选的 `avatar`，语言键为 `zh/en/jp`。
+JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Markdown 的元数据提供。每项使用 `name`、`desc`、`link` 和可选的 `avatar`，语言键为 `zh/en/ja`。
 
 例如 `avatar: "/avatar/name.jpg"` 对应 `public/avatar/name.jpg`。头像留空或加载失败时显示站名首字母，本地头像路径会自动适配 GitHub Pages 的 `/SimpleMe/` 前缀。
 
@@ -93,7 +93,7 @@ pnpm new "notes/文章名"
 pnpm new "文章名" --yes
 ```
 
-交互流程参照 Zes4U：填写英日标题、选择或新建分类、填写标签和三语简介、选择草稿状态，随后一次生成 `zh.md/en.md/jp.md`。日期按北京时间自动填写，默认 `draft: false`、`pinned: 0`，文章地址由目录路径生成。`--yes` 跳过提问、创建默认模板，英日标题暂用文章名，需自行填写译文。已有目录会报错，不会覆盖文件。运行 `pnpm new --help` 查看说明。
+交互流程参照 Zes4U：填写英日标题、选择或新建分类、填写标签和三语简介、选择草稿状态，随后一次生成 `zh.md/en.md/ja.md`。日期按北京时间自动填写，默认 `draft: false`、`pinned: 0`，文章地址由目录路径生成。`--yes` 跳过提问、创建默认模板，英日标题暂用文章名，需自行填写译文。已有目录会报错，不会覆盖文件。运行 `pnpm new --help` 查看说明。
 
 首页数量配置位于 `SiteConfig.ts` 的 `home`：`pinnedCount`（默认 3）控制置顶数量和顺序范围，`postCount`（默认 6）控制首页文章总数，包含置顶文章。中文稿的 `pinned: 0` 不置顶，`1`、`2`、`3` 依次排序；同一数字按发布日期排序，超过置顶数量的文章进入普通文章排序。
 

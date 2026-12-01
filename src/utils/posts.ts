@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { siteConfig } from '../../SiteConfig';
 
-export const postLocales = ['zh', 'en', 'jp'] as const;
+export const postLocales = ['zh', 'en', 'ja'] as const;
 export type PostLocale = typeof postLocales[number];
 type PostTranslation = CollectionEntry<'posts'>;
 export type PostEntry = PostTranslation & { translations: Record<PostLocale, PostTranslation> };
@@ -20,8 +20,8 @@ export async function getPublishedPosts(): Promise<PostEntry[]> {
   const entries = await getCollection('posts');
   const groups = new Map<string, Partial<Record<PostLocale, PostTranslation>>>();
   for (const entry of entries) {
-    const match = /^(.*)\/(zh|en|jp)$/.exec(entry.id);
-    if (!match) throw new Error(`文章应位于 <文章目录>/zh.md、en.md 或 jp.md：${entry.id}`);
+    const match = /^(.*)\/(zh|en|ja)$/.exec(entry.id);
+    if (!match) throw new Error(`文章应位于 <文章目录>/zh.md、en.md 或 ja.md：${entry.id}`);
     const [, directory, locale] = match;
     const group = groups.get(directory) ?? {};
     group[locale as PostLocale] = entry;

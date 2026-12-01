@@ -12,7 +12,7 @@ To keep things light and focused, this blog is built around `.md` files: no imag
 
 ## Directories and files
 
-Posts live under `src/content/posts/`. Each article has its own directory containing `zh.md`, `en.md`, and `jp.md` for Chinese, English, and Japanese. Article directories can also be nested inside topic directories.
+Posts live under `src/content/posts/`. Each article has its own directory containing `zh.md`, `en.md`, and `ja.md` for Chinese, English, and Japanese. Article directories can also be nested inside topic directories.
 
 The about and friends pages follow the same structure. Friend-card data is stored in `src/content/friends.json`:
 
@@ -20,25 +20,25 @@ The about and friends pages follow the same structure. Friend-card data is store
 src/content/
 ├── about/
 │   ├── en.md
-│   ├── jp.md
+│   ├── ja.md
 │   └── zh.md
 ├── friends/
 │   ├── en.md
-│   ├── jp.md
+│   ├── ja.md
 │   └── zh.md
 ├── posts/
 │   ├── Markdown写作指北/
 │   │   ├── en.md
-│   │   ├── jp.md
+│   │   ├── ja.md
 │   │   ├── zh.md
 │   │   └── 落日余晖.jpg
 │   ├── 一个安静的下午/
 │   │   ├── en.md
-│   │   ├── jp.md
+│   │   ├── ja.md
 │   │   └── zh.md
 │   └── 纯文字博客的写作约定/
 │       ├── en.md
-│       ├── jp.md
+│       ├── ja.md
 │       └── zh.md
 └── friends.json
 ```

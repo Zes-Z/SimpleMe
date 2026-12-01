@@ -24,7 +24,7 @@ async function main() {
   if (!folder.startsWith(postsDir + sep)) throw new Error('文章目录必须位于 src/content/posts/ 内。');
   if (existsSync(folder)) throw new Error(`目录已存在，未覆盖：${relative(root, folder)}`);
   const articlePath = relative(postsDir, folder).split(sep).join('/');
-  const answers = { en: name.split('/').at(-1), jp: name.split('/').at(-1), category: '', tags: '生活, Markdown', zhDesc: '', enDesc: '', jpDesc: '', draft: false };
+  const answers = { en: name.split('/').at(-1), ja: name.split('/').at(-1), category: '', tags: '生活, Markdown', zhDesc: '', enDesc: '', jaDesc: '', draft: false };
 
   if (!yes) {
     if (!process.stdin.isTTY) throw new Error('交互模式需要终端。自动创建请使用 --yes。');
@@ -36,7 +36,7 @@ async function main() {
     try {
       console.log(`\n新建文章：${articlePath}\n`);
       answers.en = await ask('English title', answers.en);
-      answers.jp = await ask('日本語タイトル', answers.jp);
+      answers.ja = await ask('日本語タイトル', answers.ja);
       console.log('\n分类：0. 留空  1. 随笔  2. 笔记  3. 日常  4. 新建分类');
       let choice = await ask('选择分类', '0');
       while (!['0', '1', '2', '3', '4'].includes(choice)) choice = await ask('请输入 0–4', '0');
@@ -48,7 +48,7 @@ async function main() {
       if (answers.tags === '-') answers.tags = '';
       answers.zhDesc = await ask('中文简介（可留空）');
       answers.enDesc = await ask('English description（可留空）');
-      answers.jpDesc = await ask('日本語の紹介（可留空）');
+      answers.jaDesc = await ask('日本語の紹介（可留空）');
       const draft = await ask('保存为草稿？y/N', 'N');
       answers.draft = ['y', 'yes'].includes(draft.toLowerCase());
     } finally { finished = true; rl.close(); }
@@ -63,7 +63,7 @@ async function main() {
   const templates = {
     zh: { title: name.split('/').at(-1), description: answers.zhDesc },
     en: { title: answers.en, description: answers.enDesc },
-    jp: { title: answers.jp, description: answers.jpDesc },
+    ja: { title: answers.ja, description: answers.jaDesc },
   };
   // 自定义新文章格式：修改下面的 frontmatter 与 body 即可。
   const frontmatter = content => [

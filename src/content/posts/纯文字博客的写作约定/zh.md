@@ -12,7 +12,7 @@ draft: false
 
 ## 目录与文件组织
 
-文章放在 `src/content/posts/` 下，每篇文章使用一个独立目录，在目录内集中维护 `zh.md`、`en.md` 和 `jp.md`，分别对应中文、英文与日文。也可以在文章目录外再按主题分组。
+文章放在 `src/content/posts/` 下，每篇文章使用一个独立目录，在目录内集中维护 `zh.md`、`en.md` 和 `ja.md`，分别对应中文、英文与日文。也可以在文章目录外再按主题分组。
 
 关于页和友链页采用相同的三语目录结构；友链卡片数据统一保存在 `src/content/friends.json` 中：
 
@@ -20,25 +20,25 @@ draft: false
 src/content/
 ├── about/
 │   ├── en.md
-│   ├── jp.md
+│   ├── ja.md
 │   └── zh.md
 ├── friends/
 │   ├── en.md
-│   ├── jp.md
+│   ├── ja.md
 │   └── zh.md
 ├── posts/
 │   ├── Markdown写作指北/
 │   │   ├── en.md
-│   │   ├── jp.md
+│   │   ├── ja.md
 │   │   ├── zh.md
 │   │   └── 落日余晖.jpg
 │   ├── 一个安静的下午/
 │   │   ├── en.md
-│   │   ├── jp.md
+│   │   ├── ja.md
 │   │   └── zh.md
 │   └── 纯文字博客的写作约定/
 │       ├── en.md
-│       ├── jp.md
+│       ├── ja.md
 │       └── zh.md
 └── friends.json
 ```

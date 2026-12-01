@@ -3,12 +3,12 @@
     "name": {
       "en": "Davis",
       "zh": "张大伟",
-      "jp": "cyou daii"
+      "ja": "cyou daii"
     },
     "desc": {
       "en": "It takes many.",
       "zh": "感谢他的协作。",
-      "jp": "三人寄れば文殊の知恵。"
+      "ja": "三人寄れば文殊の知恵。"
     },
     "avatar": "/avatar/cyou daii.jpg",
     "link": "https://davis-blog.vercel.app/"
@@ -17,12 +17,12 @@
     "name": {
       "en": "kosame",
       "zh": "李继芸",
-      "jp": "kosame"
+      "ja": "kosame"
     },
     "desc": {
       "en": "It starts raining.",
       "zh": "感谢她的倾听。",
-      "jp": "言うより聞く。"
+      "ja": "言うより聞く。"
     },
     "avatar": "/avatar/kosame.jpg",
     "link": "https://example.com"
@@ -31,12 +31,12 @@
     "name": {
       "en": "cyou shiyu",
       "zh": "赵诗瑜",
-      "jp": "cyou shiyu"
+      "ja": "cyou shiyu"
     },
     "desc": {
       "en": "The same wavelength.",
       "zh": "感谢她的同理心。",
-      "jp": "情けは人のためならず。"
+      "ja": "情けは人のためならず。"
     },
     "avatar": "/avatar/cyou shiyu.jpg",
     "link": "https://example.com"
@@ -45,12 +45,12 @@
     "name": {
       "en": "kim",
       "zh": "kim",
-      "jp": "kim"
+      "ja": "kim"
     },
     "desc": {
       "en": "Grateful for her existence.",
       "zh": "感谢她的存在。",
-      "jp": "一期一会。"
+      "ja": "一期一会。"
     },
     "avatar": "",
     "link": "https://example.com"

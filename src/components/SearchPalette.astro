@@ -178,7 +178,7 @@
   interface SearchEntry {
     date: string;
     href: string;
-    translations: Record<'zh' | 'en' | 'jp', SearchTranslation>;
+    translations: Record<'zh' | 'en' | 'ja', SearchTranslation>;
   }
   type SearchResult = SearchEntry & SearchTranslation;
 
@@ -219,7 +219,7 @@
 
     const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
     const translate = (value: string) => (window as any).simplemeLanguage?.translate(value, lang) ?? value;
-    const contentLang = lang === 'ja' ? 'jp' : lang === 'en' ? 'en' : 'zh';
+    const contentLang = lang === 'ja' || lang === 'en' ? lang : 'zh';
     const localized = entries.map(item => ({ ...item, ...item.translations[contentLang] }));
     const q = query.trim().toLowerCase();
     currentMatches = q
