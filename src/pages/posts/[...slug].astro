@@ -10,7 +10,7 @@ import {
   getPublishedPosts,
   postDate,
   readingStats,
-  postLocales, localizedPost, htmlPostLocale,
+  postLocales, localizedPost,
   type PostEntry,
 } from '../../utils/posts';
 import '../../styles/markdown.css';
@@ -32,7 +32,7 @@ const allPosts = await getPublishedPosts();
 const { prev, next } = getAdjacentPosts(allPosts, post.id);
 const variants = await Promise.all(postLocales.map(async locale => {
   const entry = localizedPost(post, locale);
-  return { locale: htmlPostLocale(locale), entry, ...await render(entry), stats: readingStats(entry.body) };
+  return { locale, entry, ...await render(entry), stats: readingStats(entry.body) };
 }));
 const date = postDate(post);
 const category = post.data.category || '随笔';

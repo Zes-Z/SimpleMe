@@ -10,10 +10,6 @@ export function localizedPost(post: PostEntry, locale: PostLocale): PostTranslat
   return post.translations[locale];
 }
 
-export function htmlPostLocale(locale: PostLocale): 'zh' | 'en' | 'ja' {
-  return locale === 'jp' ? 'ja' : locale;
-}
-
 /** 兼容 date / pubDate / published 三种常见的 Markdown frontmatter 日期字段 */
 export function postDate(post: PostTranslation): Date {
   return post.data.date ?? post.data.pubDate ?? post.data.published ?? new Date(0);
