@@ -53,6 +53,7 @@
     window.setTimeout(() => { button.dataset.copyState = 'copy'; update(button); }, 2000);
   });
   document.addEventListener('astro:page-load', enhance);
+  document.addEventListener('simpleme:content-loaded', enhance);
   document.addEventListener('simpleme:language-change', () => {
     document.querySelectorAll<HTMLButtonElement>('.code-copy').forEach(update);
   });

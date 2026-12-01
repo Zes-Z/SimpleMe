@@ -3,9 +3,9 @@
 title: Tomorrow Will Probably Be Nice Weather
 description: ""
 pubDate: 2026-05-20
-category: "Musing"
+category: "随想"
 tag: [capriccio]
-pinned: 1
+pinned: 0
 draft: false
 
 ---

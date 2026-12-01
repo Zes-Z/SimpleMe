@@ -8,6 +8,8 @@ import ThemeInit from '../components/ThemeInit.astro';
 import Language from '../components/Language.astro';
 import CodeCopy from '../components/CodeCopy.astro';
 import SearchPalette from '../components/SearchPalette.astro';
+import AuthorEasterEgg from '../components/AuthorEasterEgg.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import '../styles/theme.css';
 import '../styles/global.css';
 
@@ -37,15 +39,24 @@ const pageTitle = title && title !== siteConfig.name ? `${title} · ${siteConfig
     <div class="site-frame">
       <div class="site-card">
         <Sidebar />
+        <MusicPlayer />
         <div class="site-content" data-scroll-pane>
           <main id="main" class="site-main">
             <slot />
+            <template data-header-reference>
+              <header class="page-head" aria-hidden="true">
+                <p class="page-eyebrow">{siteConfig.hero.eyebrow}</p>
+                <h1 class="page-title">{siteConfig.hero.title}</h1>
+                <p class="page-subtitle">{siteConfig.hero.description}</p>
+              </header>
+            </template>
           </main>
           <Footer />
         </div>
       </div>
     </div>
     <SearchPalette />
+    <AuthorEasterEgg />
     <Language />
     <CodeCopy />
   </body>

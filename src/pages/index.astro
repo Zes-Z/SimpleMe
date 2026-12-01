@@ -8,13 +8,13 @@ const { posts, pinnedIds } = await getHomePosts();
 ---
 
 <BaseLayout description={siteConfig.description}>
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="hero-eyebrow">
+  <section class="hero page-head" aria-labelledby="hero-title">
+    <p class="hero-eyebrow page-eyebrow">
       <span class="status-dot" aria-hidden="true"></span>
       <span>{siteConfig.hero.eyebrow}</span>
     </p>
-    <h1 id="hero-title" class="hero-title">{siteConfig.hero.title}</h1>
-    <p class="hero-desc">{siteConfig.hero.description}</p>
+    <h1 id="hero-title" class="hero-title page-title">{siteConfig.hero.title}</h1>
+    <p class="hero-desc page-subtitle">{siteConfig.hero.description}</p>
 
   </section>
 
@@ -34,48 +34,19 @@ const { posts, pinnedIds } = await getHomePosts();
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-bottom: 1.75rem;
-    margin-bottom: 1.65rem;
-    border-bottom: 1px solid var(--border);
-  }
-
   .hero-eyebrow {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    margin: 0 0 0.85rem;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--text-faint);
   }
 
   .status-dot {
+    flex-shrink: 0;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background-color: var(--accent);
     box-shadow: 0 0 0 4px var(--accent-soft);
-  }
-
-  .hero-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 3.8vw, 2.3rem);
-    font-weight: 700;
-    line-height: 1.28;
-    letter-spacing: -0.03em;
-    color: var(--text-title);
-  }
-
-  .hero-desc {
-    margin: 0.75rem 0 0;
-    max-width: 100%;
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--text-muted);
   }
 
   .empty-note {

@@ -4,14 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "zsply cre && astro dev",
+    "build": "zsply cre && astro build",
     "preview": "astro preview",
     "new": "node cli/new.mjs"
   },
   "dependencies": {
     "astro": "5.18.2",
+    "js-yaml": "4.3.2",
+    "micromark": "4.0.3",
     "pdfjs-dist": "5.7.284",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "zsplayer": "file:vendor/zsplayer-0.1.0.tgz"
   }
 }

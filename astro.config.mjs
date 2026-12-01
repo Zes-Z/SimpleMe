@@ -13,8 +13,11 @@ export default defineConfig({
   },
 
   vite: {
-    // PDF.js is loaded only by the résumé page; avoid stale optimized-dependency URLs after HMR.
-    optimizeDeps: { exclude: ['pdfjs-dist'] },
+    // Keep lazy imports fresh and preserve the player's relative CSS/cover URLs.
+    optimizeDeps: {
+      include: ['micromark'],
+      exclude: ['pdfjs-dist', 'zsplayer'],
+    },
   },
 
   compressHTML: true,

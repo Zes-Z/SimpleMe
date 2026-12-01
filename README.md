@@ -85,6 +85,22 @@ JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Ma
 
 界面翻译字典位于 `src/scripts/language.js`，由 `src/components/Language.astro` 内联加载，在页面首次绘制前应用语言。
 
+## 头像彩蛋
+
+头像彩蛋的三语正文放在 `public/about-zes/{zh,en,ja}.md`。长按头像 800 毫秒，或在 900 毫秒内连续点击三次，即可打开阅读浮层；Escape、关闭按钮或点击浮层外侧可关闭。正文和 Markdown 解析器只在触发后加载，不加入文章集合、归档、搜索或 RSS，也不生成独立 HTML 页面。点击站点名称仍返回首页。
+
+彩蛋正文可以直接使用 Markdown（可选的 YAML 题头不会显示），图片可以放在同一目录并使用相对路径。浮层内可切换语言，空文件显示待写提示，加载失败提供重试。触发和展示逻辑位于 `src/components/AuthorEasterEgg.astro`，解析逻辑位于 `src/scripts/author-markdown.ts`。
+
+每次打开都会重新校验 Markdown 文件，避免先打开空稿后一直显示旧内容。开发环境将 `micromark` 加入 Vite 的 `optimizeDeps.include`，处理其 CommonJS 依赖；解析器仍只在浏览器触发彩蛋时加载。
+
+## 音乐
+
+右侧内容区右上角使用 ZsPlayer，宿主布局与主题、语言同步在 `src/components/MusicPlayer.astro` 中维护。播放器通过 Astro 的 `transition:persist` 在站内切页时保留。
+
+音频放在 `public/music/`，可按子目录划分歌单。`pnpm dev` 和 `pnpm build` 会先扫描歌曲、更新 `public/music/data.json`；运行中增删歌曲后可执行 `pnpm exec zsply cre`。空曲库显示“暂无歌曲”。
+
+本地组件包保存在 `vendor/zsplayer-0.1.0.tgz` 并由依赖锁文件固定，部署不依赖相邻的 ZsPlayer 开发目录。升级时替换组件包并重新安装依赖。
+
 ## 新建文章
 
 ```bash
@@ -97,4 +113,4 @@ pnpm new "文章名" --yes
 
 首页数量配置位于 `SiteConfig.ts` 的 `home`：`pinnedCount`（默认 3）控制置顶数量和顺序范围，`postCount`（默认 6）控制首页文章总数，包含置顶文章。中文稿的 `pinned: 0` 不置顶，`1`、`2`、`3` 依次排序；同一数字按发布日期排序，超过置顶数量的文章进入普通文章排序。
 
-新建 Markdown 的格式在 `cli/new.mjs` 的 `frontmatter` 和 `body` 中自定义。日期按北京时间自动填写，分类、简介默认留空，标签默认 `[生活, Markdown]`；分类留空时页面按“随笔”显示。模板预置空标题和分隔线。
+新建 Markdown 的格式在 `cli/new.mjs` 的 `frontmatter` 和 `body` 中自定义。日期按北京时间自动填写，简介默认留空，标签默认 `[生活, Markdown]`。分类递归读取已有文章的 `zh.md`，去重后按使用次数、最近文章日期排序；`0. 新建` 后面依次列出已有分类，分类名称不能为空。`--yes` 使用列表中的第一个分类；尚无分类时需要使用交互模式新建分类。模板预置空标题和分隔线。

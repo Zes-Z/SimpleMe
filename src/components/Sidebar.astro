@@ -19,15 +19,15 @@ const isActive = (href: string) => {
 <aside class="sidebar" aria-label="站点导航">
   <div class="sidebar-top">
     <div class="brand-row">
-      <a class="brand" href={withBase('/')} aria-label={`${siteConfig.name}，返回首页`}>
-        <span class="brand-mark" aria-hidden="true">
-          <img class="brand-avatar" src={withBase('/avatar.jpg')} alt={siteConfig.name} width="40" height="40" />
-        </span>
-        <span class="brand-text">
+      <div class="brand">
+        <button class="brand-mark" type="button" data-author-trigger aria-label={siteConfig.name}>
+          <img class="brand-avatar" src={withBase('/avatar.jpg')} alt="" width="40" height="40" draggable="false" />
+        </button>
+        <a class="brand-text" href={withBase('/')} aria-label={`${siteConfig.name}，返回首页`}>
           <strong>{siteConfig.name}</strong>
           <small>{siteConfig.tagline}</small>
-        </span>
-      </a>
+        </a>
+      </div>
 
       <div class="mobile-actions">
         <button type="button" class="icon-btn" data-search-open aria-label="搜索文章">
@@ -148,6 +148,14 @@ const isActive = (href: string) => {
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
   .brand-avatar {

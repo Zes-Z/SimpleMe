@@ -1,0 +1,164 @@
+---
+import { withBase } from '../utils/url';
+import LangPicker from './LangPicker.astro';
+import '../styles/markdown.css';
+---
+
+<dialog class="author-dialog" data-author-dialog data-source={withBase('/about-zes/')} aria-labelledby="author-dialog-title" translate="no">
+  <header class="author-head">
+    <h2 id="author-dialog-title" data-author-title></h2>
+    <div class="author-actions">
+      <LangPicker />
+      <button class="author-close" type="button" data-author-close aria-label="关闭" autofocus>×</button>
+    </div>
+  </header>
+  <div class="author-reading" data-author-reading aria-busy="false">
+    <p class="author-status" data-author-status role="status"></p>
+    <div class="markdown-body" data-author-body></div>
+    <button class="author-retry" type="button" data-author-retry hidden></button>
+  </div>
+</dialog>
+
+<style>
+  .author-dialog {
+    width: min(760px, calc(100vw - 2rem));
+    max-height: 86dvh;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-body);
+    box-shadow: var(--shadow-dialog);
+    overflow: hidden;
+  }
+  .author-dialog[open] { display: flex; flex-direction: column; }
+  .author-dialog::backdrop { background: rgb(15 16 14 / 45%); backdrop-filter: blur(4px); }
+  .author-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .author-head h2 { margin: 0; font: 600 16px/1.5 var(--font-serif); color: var(--text-title); }
+  .author-actions { display: flex; align-items: center; gap: .5rem; }
+  .author-close { width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+  .author-close:hover, .author-retry:hover { background: var(--bg-muted); color: var(--text-title); }
+  .author-reading { min-height: 8rem; padding: 1.5rem 2rem 2rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .author-reading::-webkit-scrollbar { display: none; }
+  .author-status { margin: 0; color: var(--text-muted); font-size: 14px; }
+  .author-status:empty { display: none; }
+  .author-retry { margin-top: 1rem; padding: .4rem .8rem; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text-body); font: inherit; cursor: pointer; }
+  @media (max-width: 600px) { .author-head { padding: .85rem 1rem; } .author-reading { padding: 1.25rem; } }
+</style>
+
+<script>
+  type Locale = 'zh' | 'en' | 'ja';
+  const labels = {
+    zh: { title: '关于作者', loading: '正在打开彩蛋…', empty: '这篇彩蛋还没写完。', error: '暂时无法加载，请重试。', retry: '重试', close: '关闭' },
+    en: { title: 'About the author', loading: 'Opening a little surprise…', empty: 'This story is still being written.', error: 'Could not load this story. Please try again.', retry: 'Retry', close: 'Close' },
+    ja: { title: '作者について', loading: '小さな秘密を開いています…', empty: 'この物語はまだ執筆中です。', error: '読み込めませんでした。もう一度お試しください。', retry: '再試行', close: '閉じる' },
+  };
+  let request: AbortController | undefined;
+  let pressTimer: ReturnType<typeof setTimeout> | undefined;
+  let pressOrigin: { x: number; y: number; id: number } | undefined;
+  let clicks: number[] = [];
+  let suppressClickUntil = 0;
+  const dialog = () => document.querySelector<HTMLDialogElement>('[data-author-dialog]');
+  const locale = (): Locale => document.documentElement.lang === 'en' ? 'en' : document.documentElement.lang === 'ja' ? 'ja' : 'zh';
+
+  async function load() {
+    const modal = dialog();
+    if (!modal?.open) return;
+    request?.abort();
+    const controller = new AbortController();
+    request = controller;
+    const lang = locale();
+    const text = labels[lang];
+    const body = modal.querySelector<HTMLElement>('[data-author-body]')!;
+    const status = modal.querySelector<HTMLElement>('[data-author-status]')!;
+    const reading = modal.querySelector<HTMLElement>('[data-author-reading]')!;
+    const retry = modal.querySelector<HTMLButtonElement>('[data-author-retry]')!;
+    modal.querySelector('[data-author-title]')!.textContent = text.title;
+    modal.querySelector('[data-author-close]')!.setAttribute('aria-label', text.close);
+    retry.textContent = text.retry;
+    retry.hidden = true;
+    body.replaceChildren();
+    status.textContent = text.loading;
+    reading.setAttribute('aria-busy', 'true');
+    try {
+      const source = new URL(modal.dataset.source!, location.origin);
+      // Revalidate on every opening: the author may have filled an empty draft
+      // since the previous visit, including during Astro's client navigation.
+      const [response, { renderAuthorMarkdown }] = await Promise.all([
+        fetch(new URL(`${lang}.md`, source), { signal: controller.signal, cache: 'no-cache' }),
+        import('../scripts/author-markdown'),
+      ]);
+      if (!response.ok) throw new Error(`Markdown: ${response.status}`);
+      // A missing static file can be served as an HTML fallback by some hosts.
+      if (response.headers.get('content-type')?.includes('text/html')) throw new Error('Expected Markdown');
+      const html = renderAuthorMarkdown(await response.text());
+      if (controller.signal.aborted || !modal.open) return;
+      body.innerHTML = html;
+      body.lang = lang === 'zh' ? 'zh-CN' : lang;
+      body.querySelectorAll('pre').forEach(pre => pre.classList.add('astro-code'));
+      // Relative images and links belong to public/about-zes/, not the current page.
+      body.querySelectorAll<HTMLElement>('[href], [src]').forEach(element => {
+        for (const attr of ['href', 'src']) {
+          const value = element.getAttribute(attr);
+          if (value && !value.startsWith('#')) element.setAttribute(attr, new URL(value, source).href);
+        }
+      });
+      status.textContent = html ? '' : text.empty;
+      reading.scrollTop = 0;
+      document.dispatchEvent(new CustomEvent('simpleme:content-loaded'));
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      console.error('Could not open the author story:', error);
+      status.textContent = text.error;
+      retry.hidden = false;
+    } finally {
+      if (request === controller) reading.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  function open() {
+    const modal = dialog();
+    if (!modal || modal.open) return;
+    clicks = [];
+    modal.showModal();
+    void load();
+  }
+  function cancelPress() { clearTimeout(pressTimer); pressTimer = undefined; pressOrigin = undefined; }
+  document.addEventListener('pointerdown', event => {
+    cancelPress();
+    if (event.button !== 0 || !(event.target instanceof Element) || !event.target.closest('[data-author-trigger]')) return;
+    pressOrigin = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    pressTimer = setTimeout(() => { cancelPress(); suppressClickUntil = performance.now() + 600; open(); }, 800);
+  });
+  document.addEventListener('pointermove', event => {
+    if (pressOrigin?.id === event.pointerId && Math.hypot(event.clientX - pressOrigin.x, event.clientY - pressOrigin.y) > 10) { cancelPress(); clicks = []; }
+  });
+  document.addEventListener('pointerup', cancelPress);
+  document.addEventListener('pointercancel', () => { cancelPress(); clicks = []; });
+  window.addEventListener('blur', () => { cancelPress(); clicks = []; });
+  document.addEventListener('contextmenu', event => {
+    if (event.target instanceof Element && event.target.closest('[data-author-trigger]')) event.preventDefault();
+  });
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('[data-author-trigger]')) {
+      if (performance.now() < suppressClickUntil) return;
+      const now = performance.now();
+      clicks = clicks.filter(time => now - time < 900);
+      clicks.push(now);
+      if (clicks.length === 3) open();
+      return;
+    }
+    clicks = [];
+    const modal = dialog();
+    if (event.target.closest('[data-author-close]')) modal?.close();
+    else if (event.target.closest('[data-author-retry]')) void load();
+    else if (event.target === modal) {
+      const bounds = modal.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) modal.close();
+    }
+  });
+  document.addEventListener('close', event => { if (event.target === dialog()) request?.abort(); }, true);
+  document.addEventListener('simpleme:language-change', () => { void load(); });
+  document.addEventListener('astro:before-swap', () => { cancelPress(); clicks = []; request?.abort(); dialog()?.close(); });
+</script>

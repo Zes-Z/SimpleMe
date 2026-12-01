@@ -17,7 +17,7 @@
     '在线查看，或下载 PDF 保存。':['View online or download a PDF.','閲覧、または PDF をダウンロード。'],
     '在新标签页查看':['Open in a new tab','新しいタブで開く'],
     '下载 PDF':['Download PDF','PDF をダウンロード'],
-    '随笔':['Notes','随筆'], '日常':['Daily life','日常'], '笔记':['Notes','ノート'],
+    '随想':['Capriccio','きそうきょく'], '日常':['Daily life','日常'], '笔记':['Notes','ノート'],
     '生活':['Life','暮らし'], '开始':['Beginnings','はじまり'], '写作':['Writing','執筆'], '排版':['Formatting','書式'],
     '念来者之可追。':['What\'s past is prologue.','来者は猶追うべし。'],
     '写给自己的纯文字角落。':['A quiet corner for words.','自分のための、言葉の居場所。'],
@@ -96,9 +96,27 @@
   }
   // Reserve enough space for the longest translation at the current viewport width.
   // Measure all languages within one frame, so switching never clips text or moves cards.
-  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .hero-title, .hero-desc, .post-row, .page-head, .cat-card, .timeline-item, .filter-pill, .adjacent-card';
+  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .post-row, .cat-card, .timeline-item, .filter-pill, .adjacent-card';
   function stabilizeLayout() {
     const lang = current();
+    const main = document.querySelector('.site-main');
+    const template = document.querySelector('[data-header-reference]');
+    /** @type {HTMLElement | null} */
+    let reference = null;
+    if (main instanceof HTMLElement && template instanceof HTMLTemplateElement) {
+      main.style.removeProperty('--page-title-height');
+      main.style.removeProperty('--page-subtitle-height');
+      const node = template.content.firstElementChild?.cloneNode(true);
+      if (node instanceof HTMLElement) {
+        reference = node;
+        const style = getComputedStyle(main);
+        const width = main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        reference.style.cssText = `position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:${width}px`;
+        main.append(reference);
+      }
+    }
+    let titleHeight = 0;
+    let subtitleHeight = 0;
     const blocks = [...document.querySelectorAll(stableBlocks)].filter(
       /** @returns {el is HTMLElement} */ (el) => el instanceof HTMLElement
     );
@@ -110,8 +128,23 @@
       blocks.forEach(el => {
         if (el.getClientRects().length) heights.set(el, Math.max(heights.get(el) || 0, el.getBoundingClientRect().height));
       });
+      document.querySelectorAll('.page-head').forEach(header => {
+        if (!header.getClientRects().length) return;
+        const title = header.querySelector('.page-title');
+        const subtitle = header.querySelector('.resume-toolbar, .page-subtitle');
+        if (title) titleHeight = Math.max(titleHeight, title.getBoundingClientRect().height);
+        if (subtitle) {
+          const style = getComputedStyle(subtitle);
+          subtitleHeight = Math.max(subtitleHeight, subtitle.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom));
+        }
+      });
     }
     apply(document, lang);
+    reference?.remove();
+    if (main instanceof HTMLElement) {
+      main.style.setProperty('--page-title-height', `${Math.ceil(titleHeight)}px`);
+      main.style.setProperty('--page-subtitle-height', `${Math.ceil(subtitleHeight)}px`);
+    }
     heights.forEach((height, el) => { el.style.minHeight = `${height}px`; });
   }
   window.simplemeLanguage = { current, apply, translate };

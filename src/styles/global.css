@@ -59,6 +59,7 @@ a {
 }
 
 .site-card {
+  position: relative;
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -94,6 +95,12 @@ a {
   max-width: 740px;
   margin: 0 auto;
   padding: clamp(1.75rem, 3.8vw, 2.75rem) clamp(1.5rem, 4vw, 3rem) 2rem;
+}
+
+/* Leave room for the music disc beside the first heading, on every page. */
+.site-main .page-head > :is(.page-eyebrow, .page-title),
+.article-top {
+  padding-inline-end: 4.5rem;
 }
 
 /* Tactile link highlight */
@@ -140,6 +147,9 @@ a {
 
 /* Page header block */
 .page-head {
+  display: grid;
+  grid-template-rows: auto var(--page-title-height, auto) var(--page-subtitle-height, auto);
+  align-content: start;
   padding-bottom: 1.4rem;
   margin-bottom: 1.75rem;
   border-bottom: 1px solid var(--border);

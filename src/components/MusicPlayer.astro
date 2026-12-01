@@ -1,0 +1,49 @@
+---
+import { withBase } from '../utils/url';
+---
+
+<div class="music-dock" translate="no">
+  <zs-player
+    src={withBase('/music/data.json')}
+    lang="zh"
+    theme="light"
+    storage-key="simpleme-music:v1"
+    transition:persist="simpleme-music"
+  ></zs-player>
+</div>
+
+<style>
+  .music-dock { position: absolute; top: 1rem; right: 1.25rem; z-index: 45; height: 64px; }
+  zs-player {
+    position: relative;
+    inset: auto;
+    --zp-accent: var(--accent);
+    --zp-bg: var(--bg-surface);
+    --zp-text: var(--text-body);
+    --zp-muted: var(--text-muted);
+    --zp-border: var(--border);
+  }
+  @media (max-width: 860px) {
+    .music-dock { top: 4.75rem; right: 1rem; }
+  }
+</style>
+
+<script>
+  import 'zsplayer';
+
+  let observer: MutationObserver;
+  function sync() {
+    const player = document.querySelector('zs-player');
+    const root = document.documentElement;
+    player?.setAttribute('lang', root.lang === 'en' ? 'en' : root.lang === 'ja' ? 'ja' : 'zh');
+    player?.setAttribute('theme', root.dataset.theme === 'dark' ? 'dark' : 'light');
+  }
+  function connect() {
+    observer?.disconnect();
+    observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
+    sync();
+  }
+  document.addEventListener('astro:page-load', connect);
+  connect();
+</script>
