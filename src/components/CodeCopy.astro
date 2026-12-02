@@ -1,8 +1,8 @@
 <script>
   const labels = {
-    zh: { copy: '复制', copied: '已复制', failed: '复制失败，请手动选择' },
-    en: { copy: 'Copy', copied: 'Copied', failed: 'Select and copy manually' },
-    ja: { copy: 'コピー', copied: 'コピー済み', failed: '手動でコピーしてください' },
+    zh: { copy: '复制', copied: '已复制', failed: '复制失败' },
+    en: { copy: 'Copy', copied: 'Copied', failed: 'Copy failed' },
+    ja: { copy: 'コピー', copied: 'コピー済み', failed: 'コピー失敗' },
   };
   function update(button: HTMLButtonElement) {
     const lang = document.documentElement.lang;
@@ -12,10 +12,18 @@
     button.setAttribute('aria-label', copy[state]);
   }
   function enhance() {
-    document.querySelectorAll<HTMLPreElement>('.markdown-body pre.astro-code').forEach(pre => {
-      if (pre.parentElement?.classList.contains('code-block')) return;
+    document.querySelectorAll<HTMLPreElement>('.markdown-body pre').forEach(pre => {
+      const code = pre.querySelector('code');
+      if (!code || pre.closest('.code-block')) return;
+      const language = (pre.dataset.language || [...code.classList].find(name => name.startsWith('language-'))?.slice(9) || '').trim().toLowerCase();
+      const plain = ['', 'text', 'txt', 'plaintext', 'plain'].includes(language);
       const wrapper = document.createElement('div');
-      wrapper.className = 'code-block';
+      wrapper.className = `code-block code-block--${plain ? 'plain' : 'code'}`;
+      wrapper.setAttribute('translate', 'no');
+      for (const property of ['--shiki-light-bg', '--shiki-dark-bg']) {
+        const value = pre.style.getPropertyValue(property);
+        if (value) wrapper.style.setProperty(property, value);
+      }
       pre.before(wrapper);
       wrapper.append(pre);
       const button = document.createElement('button');
@@ -24,7 +32,17 @@
       button.setAttribute('translate', 'no');
       button.dataset.copyState = 'copy';
       button.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-copy-label aria-live="polite"></span>';
-      wrapper.append(button);
+      if (plain) {
+        wrapper.append(button);
+      } else {
+        const header = document.createElement('div');
+        header.className = 'code-header';
+        const label = document.createElement('span');
+        label.className = 'code-language';
+        label.textContent = language;
+        header.append(label, button);
+        wrapper.prepend(header);
+      }
       update(button);
     });
   }
@@ -45,7 +63,7 @@
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest<HTMLButtonElement>('.code-copy');
     if (!button) return;
-    const code = button.parentElement?.querySelector('pre code');
+    const code = button.closest('.code-block')?.querySelector('pre code');
     if (!code) return;
     try { await copy(code.textContent ?? ''); button.dataset.copyState = 'copied'; }
     catch { button.dataset.copyState = 'failed'; }

@@ -156,6 +156,38 @@
   margin-bottom: 0;
 }
 
+/* ::: containers; titles are optional and supplied by the Markdown author. */
+.markdown-body .callout {
+  --callout-accent: var(--accent);
+  margin: 1.5em 0;
+  padding: .9rem 1.15rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--callout-accent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--callout-accent) 8%, var(--bg-surface));
+}
+
+.markdown-body .callout-tip { --callout-accent: #15803d; }
+.markdown-body :is(.callout-note, .callout-defi) { --callout-accent: #2563eb; }
+.markdown-body :is(.callout-important, .callout-vital) { --callout-accent: #7c3aed; }
+.markdown-body .callout-caution { --callout-accent: #b45309; }
+.markdown-body :is(.callout-warning, .callout-danger) { --callout-accent: #b91c1c; }
+
+:root[data-theme='dark'] .markdown-body .callout-tip { --callout-accent: #86efac; }
+:root[data-theme='dark'] .markdown-body :is(.callout-note, .callout-defi) { --callout-accent: #93c5fd; }
+:root[data-theme='dark'] .markdown-body :is(.callout-important, .callout-vital) { --callout-accent: #c4b5fd; }
+:root[data-theme='dark'] .markdown-body .callout-caution { --callout-accent: #fcd34d; }
+:root[data-theme='dark'] .markdown-body :is(.callout-warning, .callout-danger) { --callout-accent: #fca5a5; }
+
+.markdown-body .callout > :first-child { margin-top: 0; }
+.markdown-body .callout > :last-child { margin-bottom: 0; }
+.markdown-body .callout > .callout-title {
+  margin-top: 0;
+  margin-bottom: .5em;
+  color: var(--callout-accent);
+  font-weight: 700;
+}
+
 /* Code & Shiki dual theme support */
 .markdown-body code,
 .markdown-body kbd,
@@ -308,7 +340,89 @@
 .markdown-body picture { display: block; max-width: 100%; }
 .markdown-body figure { max-width: 100%; margin: 1.5em 0; }
 
-.markdown-body .code-block { position: relative; min-width: 0; margin: 1.6em 0; }
-.markdown-body .code-block pre.astro-code { margin: 0; padding-top: 2.75rem; }
-.markdown-body .code-copy { position: absolute; top: 0.5rem; right: 0.6rem; z-index: 1; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 28px; padding: 0.2rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-surface); color: var(--text-muted); font: 11px/1.5 var(--font-sans); cursor: pointer; }
-.markdown-body .code-copy:hover { color: var(--accent); border-color: var(--accent); }
+.markdown-body .code-block {
+  min-width: 0;
+  max-width: 100%;
+  margin: 1.6em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--shiki-light-bg, var(--bg-muted));
+}
+
+:root[data-theme='dark'] .markdown-body .code-block {
+  background: var(--shiki-dark-bg, var(--bg-muted));
+}
+
+.markdown-body .code-block pre {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  background: transparent !important;
+  font: 13.5px/1.7 var(--font-mono);
+}
+
+.markdown-body .code-block pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+}
+
+.markdown-body .code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .35rem .7rem .35rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-muted) 55%, var(--bg-surface));
+}
+
+.markdown-body .code-language {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font: 600 11px/1.5 var(--font-mono);
+}
+
+.markdown-body .code-copy {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-height: 26px;
+  padding: .2rem .45rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 11px/1.5 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .16s, border-color .16s, background-color .16s;
+}
+
+.markdown-body .code-copy:hover {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+/* The copy control shares the first row, without overlapping the text. */
+.markdown-body .code-block--plain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.markdown-body .code-block--plain pre { padding-inline-end: .5rem; }
+.markdown-body .code-block--plain > .code-copy { margin: .9rem .7rem 0 0; }
