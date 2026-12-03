@@ -12,19 +12,14 @@ export interface LinkItem {
 export const siteConfig = {
   /** 站点名称 */
   name: 'SimpleMe',
-
   /** 站点副标题 / 侧边栏简短签名 */
   tagline: '念来者之可追。',
-
   /** 站点描述（用于 SEO meta） */
   description: '一个只保留 Markdown 文字与安静阅读体验的极简个人博客。',
-
   /** 作者 */
   author: 'Zes',
-
   /** 建站年份 */
   since: '2026',
-
   /** 首页欢迎区文案 */
   hero: {
     eyebrow: 'PERSONAL NOTES · TEXT ONLY',
@@ -32,7 +27,6 @@ export const siteConfig = {
     description:
       '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。',
   },
-
   /** 首页：置顶顺序范围为 1～pinnedCount，postCount 含置顶文章 */
   home: {
     pinnedCount: 3,
