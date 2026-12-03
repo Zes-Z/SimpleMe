@@ -56,6 +56,22 @@
   margin: 1.25em 0;
 }
 
+/* Indent prose paragraphs, leaving lists, quotations and media untouched. */
+.markdown-body:lang(zh) { --paragraph-indent: 2em; }
+.markdown-body:lang(ja) { --paragraph-indent: 1em; }
+.markdown-body:lang(en) { --paragraph-indent: 0; }
+
+.markdown-body > p:not(:empty):not(:has(img, picture, video, iframe)) {
+  text-indent: var(--paragraph-indent, 0);
+}
+
+/* Four actual spaces follow the current font's space width; 4ch would
+   measure four zero glyphs instead, which is wider in proportional fonts. */
+.markdown-body:lang(en) > p:not(:empty):not(:has(img, picture, video, iframe))::before {
+  content: '    ';
+  white-space: pre;
+}
+
 .markdown-body strong {
   color: var(--text-title);
   font-weight: 700;

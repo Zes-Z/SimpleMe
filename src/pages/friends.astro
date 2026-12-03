@@ -14,7 +14,7 @@ const empty = {
 
 <BaseLayout title={page.data.title ?? 'Friends'} description={page.data.description}>
   {variants.map(({ locale, entry, Content }) => (
-    <div data-content-lang={locale} class="friends-content" data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
+    <div lang={locale} data-content-lang={locale} class="friends-content" data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
       <header class="page-head">
         <p class="page-eyebrow">FRIENDS · 友链</p>
         <h1 class="page-title" translate="no">{entry.data.title}</h1>

@@ -49,7 +49,7 @@ const category = post.data.category || '随笔';
     </div>
 
     {variants.map(({ locale, entry, Content, headings, stats }) => (
-      <div data-content-lang={locale} data-post-content data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
+      <div lang={locale} data-content-lang={locale} data-post-content data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
     <header class="article-header">
       <div class="article-meta">
         <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>

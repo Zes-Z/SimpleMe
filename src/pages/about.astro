@@ -8,7 +8,7 @@ const { page, variants } = await getPageTranslations('about');
 
 <BaseLayout title={page.data.title} description={page.data.description}>
   {variants.map(({ locale, entry, Content }) => (
-    <div data-content-lang={locale} data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
+    <div lang={locale} data-content-lang={locale} data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
       <header class="page-head">
         <p class="page-eyebrow">ABOUT</p>
         <h1 class="page-title" translate="no">{entry.data.title}</h1>
