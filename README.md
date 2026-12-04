@@ -99,7 +99,7 @@ JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Ma
 
 音频放在 `public/music/`，可按子目录划分歌单。`pnpm dev` 和 `pnpm build` 会先扫描歌曲、更新 `public/music/data.json`；运行中增删歌曲后可执行 `pnpm exec zsply cre`。空曲库显示“暂无歌曲”。
 
-本地组件包保存在 `vendor/zsplayer-0.1.0.tgz` 并由依赖锁文件固定，部署不依赖相邻的 ZsPlayer 开发目录。升级时替换组件包并重新安装依赖。
+本地组件包保存在 `vendor/zsplayer-0.1.0.tgz` 并由依赖锁文件固定，部署不依赖相邻的 ZsPlayer 开发目录。升级时建议使用新版本号和新包名，再通过 `pnpm add ./vendor/新包名.tgz` 更新依赖。若覆盖同名包，核对包内容后运行 `pnpm install --update-checksums` 同步校验值，并将压缩包与 `pnpm-lock.yaml` 一起提交。CI 保留 `pnpm install --frozen-lockfile`，无需关闭完整性校验。
 
 ## 新建文章
 

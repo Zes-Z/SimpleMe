@@ -1971,7 +1971,7 @@ packages:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
   zsplayer@file:vendor/zsplayer-0.1.0.tgz:
-    resolution: {integrity: sha512-C0tJQbS1h5jE2ofdpHCjxNWQfIHJmP2llIIvIg9rn/ljtIg7Ghptt9qVHeR0XLlErVAAoNUZfkkAYrcHMqSEGA==, tarball: file:vendor/zsplayer-0.1.0.tgz}
+    resolution: {integrity: sha512-krMZP8b7a0qnI4fv1fh5uPpisLByx9OtvcLHRDbjOgLRzYr5QLiwOeNU9zkjtqchN7C0PYdBvsfVlOGHXKp4aQ==, tarball: file:vendor/zsplayer-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=22'}
     hasBin: true
