@@ -4,7 +4,7 @@ date: 2026-11-29
 category: 笔记
 tags: [Astro, Markdown, 排版]
 description: このサイトの .md ファイル構成と基本的な書式について。
-pinned: 0
+pinned: 1
 draft: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 
-title: 明日はいい天気だろう
+title: 明天会是个好天气吧
 description: ""
 pubDate: 2026-05-20
 category: "随想"

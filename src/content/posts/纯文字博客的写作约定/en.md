@@ -4,7 +4,7 @@ date: 2026-11-29
 category: 笔记
 tags: [Astro, Markdown, 排版]
 description: How this site organizes .md files and supports basic formatting.
-pinned: 0
+pinned: 1
 draft: false
 ---
 
