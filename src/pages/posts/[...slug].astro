@@ -54,7 +54,7 @@ const category = post.data.category || '随笔';
       <div class="article-meta">
         <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>
         <span aria-hidden="true">·</span>
-        <a class="meta-cat" href={withBase(`/categories/${encodeURIComponent(category)}/`)}>{category}</a>
+        <a class="meta-cat" href={withBase(`/archive/?category=${encodeURIComponent(category)}`)}>{category}</a>
         <span aria-hidden="true">·</span>
         <span>约 {stats.words} 字 · {stats.minutes} 分钟</span>
       </div>

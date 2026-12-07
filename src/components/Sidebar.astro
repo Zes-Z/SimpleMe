@@ -3,20 +3,18 @@ import { withBase } from '../utils/url';
 import { siteConfig } from '../../SiteConfig';
 import ThemeToggle from './ThemeToggle.astro';
 import LangPicker from './LangPicker.astro';
+import WeatherWidget from './WeatherWidget.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pathname = Astro.url.pathname.slice(base.length) || '/';
 
 const isActive = (href: string) => {
   if (href === '/') return pathname === '/';
-  if (href === '/categories/') {
-    return pathname === '/categories/' || pathname.startsWith('/categories/');
-  }
   return pathname === href || pathname.startsWith(href);
 };
 ---
 
-<aside class="sidebar" aria-label="站点导航">
+<aside class="sidebar" aria-label="站点导航" transition:persist="simpleme-sidebar">
   <div class="sidebar-top">
     <div class="brand-row">
       <div class="brand">
@@ -63,15 +61,69 @@ const isActive = (href: string) => {
       </span>
       <kbd>⌘K</kbd>
     </button>
+  </div>
 
-    <nav id="site-nav" class="nav" data-nav>
+  <div id="site-nav" class="sidebar-body" data-nav>
+    <div
+      class="sidebar-rail"
+      aria-label="快捷链接与设置"
+      data-label-en="Quick links and settings"
+      data-label-ja="クイックリンクと設定"
+    >
+      <div class="rail-top">
+        {
+          siteConfig.links.map((link) => {
+            const kind = link.label.toLowerCase();
+            return (
+              <a
+                href={withBase(link.href)}
+                class="rail-link"
+                aria-label={link.label}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                {kind === 'github' ? (
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                ) : kind === 'email' ? (
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                ) : kind === 'rss' ? (
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 11a9 9 0 0 1 9 9"></path>
+                    <path d="M4 4a16 16 0 0 1 16 16"></path>
+                    <circle cx="5" cy="19" r="1"></circle>
+                  </svg>
+                ) : (
+                  <span class="rail-text">{link.label}</span>
+                )}
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <div class="rail-bottom">
+        <WeatherWidget />
+        <div class="rail-controls">
+          <LangPicker />
+          <ThemeToggle />
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav">
       <ul>
         {
           siteConfig.nav.map((item, idx) => {
             const active = isActive(item.href);
             return (
               <li>
-                <a class:list={['nav-link', active && 'is-active']} href={withBase(item.href)} aria-current={active ? 'page' : undefined}>
+                <a class:list={['nav-link', active && 'is-active']} href={withBase(item.href)} data-nav-link={item.href} aria-current={active ? 'page' : undefined}>
                   <span class="nav-index">{String(idx + 1).padStart(2, '0')}</span>
                   <span class="nav-label" data-nav-href={item.href}>{item.label}</span>
                   <span class="nav-dot" aria-hidden="true"></span>
@@ -83,39 +135,18 @@ const isActive = (href: string) => {
       </ul>
     </nav>
   </div>
-
-  <div class="sidebar-bottom">
-    <div class="social-links">
-      {
-        siteConfig.links.map((link) => (
-          <a
-            href={withBase(link.href)}
-            class="social-link"
-            target={link.external ? '_blank' : undefined}
-            rel={link.external ? 'noopener noreferrer' : undefined}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </div>
-    <div class="bottom-actions">
-      <LangPicker />
-      <ThemeToggle />
-    </div>
-  </div>
 </aside>
 
 <style>
   .sidebar {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 1.35rem;
     height: 100%;
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 1.75rem 1.35rem 1.4rem;
+    padding: 1.75rem 1.25rem 1.35rem;
     border-right: 1px solid var(--border);
     background-color: var(--bg-sidebar);
   }
@@ -128,6 +159,7 @@ const isActive = (href: string) => {
     display: flex;
     flex-direction: column;
     gap: 1.35rem;
+    flex-shrink: 0;
   }
 
   .brand-row {
@@ -253,6 +285,76 @@ const isActive = (href: string) => {
     color: var(--text-faint);
   }
 
+  .sidebar-body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .sidebar-rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-right: 0.65rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .rail-top,
+  .rail-bottom,
+  .rail-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 38px;
+  }
+
+  .rail-top {
+    padding-top: 2px;
+  }
+
+  .rail-link {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-muted);
+    transition: color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .rail-link:hover {
+    color: var(--text-title);
+    background-color: var(--bg-muted);
+  }
+
+  .rail-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sidebar-rail :global(.lang-btn),
+  .sidebar-rail :global(.theme-toggle) {
+    border-color: transparent;
+  }
+
+  .sidebar-rail :global(.lang-btn:hover),
+  .sidebar-rail :global(.theme-toggle:hover) {
+    border-color: transparent;
+  }
+
+  .nav {
+    padding-left: 0.65rem;
+    min-width: 0;
+  }
+
   .nav ul {
     list-style: none;
     margin: 0;
@@ -265,8 +367,8 @@ const isActive = (href: string) => {
   .nav-link {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.58rem 0.75rem;
+    gap: 0.55rem;
+    padding: 0.58rem 0.65rem;
     border-radius: 10px;
     color: var(--text-muted);
     font-size: 14px;
@@ -315,44 +417,12 @@ const isActive = (href: string) => {
     opacity: 1;
   }
 
-  .sidebar-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .bottom-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    flex-shrink: 0;
-  }
-
-  .social-links {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.5rem;
-  }
-
-  .social-link {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--text-muted);
-    transition: color 0.16s ease;
-  }
-
-  .social-link:hover {
-    color: var(--accent);
-  }
-
   @media (max-width: 860px) {
     .sidebar {
       position: sticky;
       top: 0;
       z-index: 40;
+      gap: 0;
       height: auto;
       overflow: visible;
       padding: 0.85rem 1.25rem;
@@ -368,8 +438,7 @@ const isActive = (href: string) => {
     }
 
     .brand-text small,
-    .search-trigger,
-    .sidebar-bottom {
+    .search-trigger {
       display: none;
     }
 
@@ -377,15 +446,41 @@ const isActive = (href: string) => {
       display: flex;
     }
 
-    .nav {
+    .sidebar-body {
       display: none;
       margin-top: 0.85rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border);
     }
 
-    .nav.is-open {
-      display: block;
+    .sidebar-body.is-open {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.75rem;
+    }
+
+    .sidebar-rail {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 0.65rem 0 0;
+      border-right: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .rail-top,
+    .rail-bottom {
+      flex-direction: row;
+      padding-top: 0;
+      min-width: 0;
+      gap: 0.45rem;
+    }
+
+    .rail-controls {
+      display: none;
+    }
+
+    .nav {
+      padding-left: 0;
     }
   }
 </style>
@@ -395,6 +490,23 @@ const isActive = (href: string) => {
     const FLAG = '__simplemeSidebarNav';
     if ((window as Record<string, unknown>)[FLAG]) return;
     (window as Record<string, unknown>)[FLAG] = true;
+
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const syncActiveNav = () => {
+      const pathname = window.location.pathname.slice(base.length) || '/';
+      document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+        const href = link.dataset.navLink ?? '';
+        const active = href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href);
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      const nav = document.querySelector('[data-nav]');
+      nav?.classList.remove('is-open');
+      document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+    };
+
+    document.addEventListener('astro:after-swap', syncActiveNav);
 
     document.addEventListener('click', (event) => {
       const target = event.target;

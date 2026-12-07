@@ -5,7 +5,7 @@
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-lg: 9px;
 }
 
 *,
@@ -29,7 +29,6 @@ body {
 body {
   min-width: 320px;
   background-image: var(--bg-canvas-gradient);
-  background-attachment: fixed;
 }
 
 a {
@@ -61,7 +60,7 @@ a {
 .site-card {
   position: relative;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 272px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   width: min(100%, 1040px);
   height: min(760px, calc(100dvh - clamp(2rem, 5vw, 4rem)));
@@ -234,10 +233,13 @@ a {
 }
 
 /* Keep the app shell stable during client-side navigation. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 
 /* Translations are pre-rendered and switched without navigation. */
 [data-content-lang] { display: none; }
-html[lang="zh-CN"] [data-content-lang="zh"],
-html[lang="en"] [data-content-lang="en"],
-html[lang="ja"] [data-content-lang="ja"] { display: block; }
+html:not([data-measure-lang])[lang="zh-CN"] [data-content-lang="zh"],
+html:not([data-measure-lang])[lang="en"] [data-content-lang="en"],
+html:not([data-measure-lang])[lang="ja"] [data-content-lang="ja"],
+html[data-measure-lang="zh"] [data-content-lang="zh"],
+html[data-measure-lang="en"] [data-content-lang="en"],
+html[data-measure-lang="ja"] [data-content-lang="ja"] { display: block; }

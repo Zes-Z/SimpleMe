@@ -95,17 +95,6 @@ export function getCategories(posts: PostEntry[]): [string, number][] {
   return [...map.entries()].sort((a, b) => b[1] - a[1]);
 }
 
-/** 统计所有标签及数量（按文章数降序） */
-export function getTags(posts: PostEntry[]): [string, number][] {
-  const map = new Map<string, number>();
-  for (const post of posts) {
-    for (const tag of post.data.tags) {
-      map.set(tag, (map.get(tag) ?? 0) + 1);
-    }
-  }
-  return [...map.entries()].sort((a, b) => b[1] - a[1]);
-}
-
 /** 按年份分组文章（年份降序） */
 export function groupPostsByYear(posts: PostEntry[]): { year: number; posts: PostEntry[] }[] {
   const map = new Map<number, PostEntry[]>();

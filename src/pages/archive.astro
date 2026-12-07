@@ -49,9 +49,7 @@ const timeline = groupPostsByYear(posts);
                     <a class="timeline-title hover-ink" href={withBase(`/posts/${post.id}/`)}>
                       <PostText post={post} field="title" />
                     </a>
-                    <a class="chip timeline-cat" href={withBase(`/categories/${encodeURIComponent(cat)}/`)}>
-                      {cat}
-                    </a>
+                    <span class="chip timeline-cat">{cat}</span>
                   </li>
                 );
               })}
@@ -172,12 +170,6 @@ const timeline = groupPostsByYear(posts);
 
   .timeline-cat {
     flex-shrink: 0;
-    transition: background-color 0.16s ease, color 0.16s ease;
-  }
-
-  .timeline-cat:hover {
-    background-color: var(--accent-soft);
-    color: var(--accent);
   }
 
   .empty-filter {

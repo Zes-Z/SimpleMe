@@ -2,13 +2,12 @@
 import { withBase } from '../utils/url';
 ---
 
-<div class="music-dock" translate="no">
+<div class="music-dock" translate="no" transition:persist="simpleme-music">
   <zs-player
     src={withBase('/music/data.json')}
     lang="zh"
     theme="light"
     storage-key="simpleme-music:v1"
-    transition:persist="simpleme-music"
   ></zs-player>
 </div>
 
@@ -34,9 +33,12 @@ import { withBase } from '../utils/url';
   let observer: MutationObserver;
   function sync() {
     const player = document.querySelector('zs-player');
+    if (!player) return;
     const root = document.documentElement;
-    player?.setAttribute('lang', root.lang === 'en' ? 'en' : root.lang === 'ja' ? 'ja' : 'zh');
-    player?.setAttribute('theme', root.dataset.theme === 'dark' ? 'dark' : 'light');
+    const lang = root.lang === 'en' ? 'en' : root.lang === 'ja' ? 'ja' : 'zh';
+    const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    if (player.getAttribute('lang') !== lang) player.setAttribute('lang', lang);
+    if (player.getAttribute('theme') !== theme) player.setAttribute('theme', theme);
   }
   function connect() {
     observer?.disconnect();
@@ -44,6 +46,7 @@ import { withBase } from '../utils/url';
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
     sync();
   }
+  document.addEventListener('astro:after-swap', connect);
   document.addEventListener('astro:page-load', connect);
   connect();
 </script>

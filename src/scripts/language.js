@@ -25,8 +25,6 @@
     '查看全部 →':['View all →','すべて見る →'],
     '文章归档':['Archive','記事一覧'], '按时间与分类整理的所有文字。':['All writing, organized by date and topic.','時系列とカテゴリで整理した文章。'],
     '全部':['All','すべて'], '该分类下暂无文章。':['No posts in this category.','このカテゴリに記事はありません。'],
-    '分类与标签':['Categories & tags','カテゴリとタグ'], '按主题快速找到你想读的内容。':['Find something to read by topic.','トピックから読みたい文章を探す。'],
-    '分类':['Categories','カテゴリ'], '标签':['Tags','タグ'], '← 所有分类':['← All categories','← カテゴリ一覧'],
     '← 返回首页':['← Back home','← ホームへ'], '目录':['Contents','目次'], '← 上一篇':['← Previous','← 前の記事'], '下一篇 →':['Next →','次の記事 →'],
     '置顶':['Pinned','固定'], '搜索文章…':['Search posts…','記事を検索…'],
     '输入关键词开始检索':['Enter keywords to search','キーワードを入力して検索'], '选择':['Select','選択'], '打开':['Open','開く'],
@@ -35,7 +33,7 @@
     '还没有文章，在 src/content/posts/ 中新建一个 .md 文件即可开始。':['No posts yet. Add a .md file in src/content/posts/ to get started.','記事はまだありません。src/content/posts/ に .md ファイルを追加してください。']
   };
   /** @type {Translations} */
-  const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/categories/':['Topics','カテゴリ'], '/about/':['About','プロフィール'], '/friends/':['Friends','友達'], '/resume/':['Résumé','履歴書']};
+  const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/about/':['About','プロフィール'], '/friends/':['Friends','友達'], '/resume/':['Résumé','履歴書']};
   /** @type {Translations} */
   const attrs = {'文章列表':['Post list','記事一覧'], '简历 PDF 预览':['Résumé PDF preview','履歴書 PDF プレビュー'], '站点导航':['Site navigation','サイトナビゲーション'], '搜索文章':['Search posts','記事を検索'], '展开导航菜单':['Open navigation','ナビゲーションを開く'], '按分类筛选':['Filter by category','カテゴリで絞り込む'], '文章目录':['Table of contents','目次'], '相邻文章':['Adjacent posts','前後の記事'], '站内文章搜索':['Search posts','記事を検索'], '关闭搜索':['Close search','検索を閉じる'], '输入关键词搜索标题、正文、分类或标签…':['Search titles, text, categories or tags…','タイトル、本文、カテゴリ、タグを検索…']};
   /** @returns {Language} */
@@ -54,22 +52,25 @@
     let m;
     if ((m = value.match(/^(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/))) return i ? `${m[1]}年${m[2]}月${m[3]}日` : `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
     if ((m = value.match(/^(\d+) 篇文字$/))) return i ? `${m[1]} 件の文章` : `${m[1]} posts`;
-    if ((m = value.match(/^(\d+) 个分类$/))) return i ? `${m[1]} カテゴリ` : `${m[1]} categories`;
-    if ((m = value.match(/^(\d+) 篇$/))) return i ? `${m[1]} 件` : `${m[1]} posts`;
     if ((m = value.match(/^(\d+) 节$/))) return i ? `${m[1]} 節` : `${m[1]} sections`;
     if ((m = value.match(/^约 (\d+) 字 · (\d+) 分钟$/))) return i ? `約 ${m[1]} 字 · ${m[2]} 分` : `About ${m[1]} words · ${m[2]} min`;
     return value;
   }
-  /** @param {Document} doc @param {Language} lang */
-  function apply(doc, lang) {
-    doc.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-    const article = doc.querySelector(`[data-page-title][data-content-lang="${lang}"]`);
-    if (article instanceof HTMLElement && article.dataset.pageTitle) {
-      doc.title = `${article.dataset.pageTitle} · ${doc.documentElement.dataset.siteName ?? 'SimpleMe'}`;
-      doc.querySelector('meta[name="description"]')?.setAttribute('content', article.dataset.pageDescription ?? article.dataset.pageTitle);
+  /** @param {Document} doc @param {Language} lang @param {boolean} [measure] */
+  function apply(doc, lang, measure = false) {
+    if (measure) {
+      doc.documentElement.dataset.measureLang = lang;
+    } else {
+      delete doc.documentElement.dataset.measureLang;
+      doc.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      const article = doc.querySelector(`[data-page-title][data-content-lang="${lang}"]`);
+      if (article instanceof HTMLElement && article.dataset.pageTitle) {
+        doc.title = `${article.dataset.pageTitle} · ${doc.documentElement.dataset.siteName ?? 'SimpleMe'}`;
+        doc.querySelector('meta[name="description"]')?.setAttribute('content', article.dataset.pageDescription ?? article.dataset.pageTitle);
+      }
+      doc.querySelectorAll('[data-lang-label]').forEach(el => { el.textContent = { zh: 'Zh', en: 'En', ja: 'Ja' }[lang]; });
+      doc.body.querySelectorAll('[title]').forEach(el => el.removeAttribute('title'));
     }
-    doc.querySelectorAll('[data-lang-label]').forEach(el => { el.textContent = { zh: 'Zh', en: 'En', ja: 'Ja' }[lang]; });
-    doc.body.querySelectorAll('[title]').forEach(el => el.removeAttribute('title'));
     const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
@@ -82,21 +83,23 @@
       const translated = parent.matches('[data-nav-href]') && nav[parent.getAttribute('data-nav-href') ?? ''] && lang !== 'zh' ? nav[parent.getAttribute('data-nav-href') ?? ''][lang === 'en' ? 0 : 1] : translate(trimmed, lang);
       node.nodeValue = original.replace(trimmed, translated);
     }
-    doc.querySelectorAll('[aria-label], [placeholder]').forEach(el => {
-      if (!(el instanceof HTMLElement)) return;
-      for (const name of ['aria-label', 'placeholder']) {
-        if (!el.hasAttribute(name)) continue;
-        const key = `original${name === 'aria-label' ? 'Label' : 'Placeholder'}`;
-        if (!el.dataset[key]) el.dataset[key] = el.getAttribute(name) ?? '';
-        const original = el.dataset[key] ?? '';
-        const explicit = name === 'aria-label' ? el.dataset[lang === 'en' ? 'labelEn' : 'labelJa'] : null;
-        el.setAttribute(name, lang === 'zh' ? original : explicit || (attrs[original] || [original, original])[lang === 'en' ? 0 : 1]);
-      }
-    });
+    if (!measure) {
+      doc.querySelectorAll('[aria-label], [placeholder]').forEach(el => {
+        if (!(el instanceof HTMLElement)) return;
+        for (const name of ['aria-label', 'placeholder']) {
+          if (!el.hasAttribute(name)) continue;
+          const key = `original${name === 'aria-label' ? 'Label' : 'Placeholder'}`;
+          if (!el.dataset[key]) el.dataset[key] = el.getAttribute(name) ?? '';
+          const original = el.dataset[key] ?? '';
+          const explicit = name === 'aria-label' ? el.dataset[lang === 'en' ? 'labelEn' : 'labelJa'] : null;
+          el.setAttribute(name, lang === 'zh' ? original : explicit || (attrs[original] || [original, original])[lang === 'en' ? 0 : 1]);
+        }
+      });
+    }
   }
   // Reserve enough space for the longest translation at the current viewport width.
   // Measure all languages within one frame, so switching never clips text or moves cards.
-  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .post-row, .cat-card, .timeline-item, .filter-pill, .adjacent-card';
+  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .post-row, .timeline-item, .filter-pill, .adjacent-card';
   function stabilizeLayout() {
     const lang = current();
     const main = document.querySelector('.site-main');
@@ -124,7 +127,7 @@
     /** @type {Map<HTMLElement, number>} */
     const heights = new Map();
     for (const candidate of languages) {
-      apply(document, candidate);
+      apply(document, candidate, true);
       blocks.forEach(el => {
         if (el.getClientRects().length) heights.set(el, Math.max(heights.get(el) || 0, el.getBoundingClientRect().height));
       });
@@ -147,9 +150,9 @@
     }
     heights.forEach((height, el) => { el.style.minHeight = `${height}px`; });
   }
-  window.simplemeLanguage = { current, apply, translate };
+  window.simplemeLanguage = { current, apply: (doc, lang) => apply(doc, lang), translate };
   stabilizeLayout();
-  document.addEventListener('astro:page-load', stabilizeLayout);
+  document.addEventListener('astro:after-swap', stabilizeLayout);
   let resizeFrame = 0;
   window.addEventListener('resize', () => {
     cancelAnimationFrame(resizeFrame);

@@ -29,6 +29,7 @@
     applyTheme(document);
 
     document.addEventListener('astro:before-swap', (event) => {
+      event.viewTransition?.skipTransition();
       applyTheme(event.newDocument);
     });
   })();
