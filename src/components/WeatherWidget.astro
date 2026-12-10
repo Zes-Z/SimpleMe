@@ -116,6 +116,13 @@
 
     const STORAGE_KEY = 'simpleme-weather:v1';
     const CACHE_TTL = 30 * 60 * 1000;
+    // Use Kumamoto City as the representative weather location for the prefecture.
+    const DEFAULT_LOCATION = { lat: 32.8031, lon: 130.7079, city: '日本-熊本县' };
+    const DEFAULT_LOCATION_NAMES = {
+      zh: '日本-熊本县',
+      en: 'Kumamoto Prefecture, Japan',
+      ja: '日本・熊本県',
+    };
 
     type WeatherKind =
       | 'clear-day'
@@ -176,7 +183,10 @@
       if (currentState !== 'ready' || !currentData) return STATUS[currentState][lang];
       const cond = NAMES[currentData.kind][lang];
       const temp = `${Math.round(currentData.temp)}°C`;
-      return currentData.city ? `${currentData.city} · ${cond} ${temp}` : `${cond} ${temp}`;
+      const city = currentData.city === DEFAULT_LOCATION.city
+        ? DEFAULT_LOCATION_NAMES[lang]
+        : currentData.city;
+      return city ? `${city} · ${cond} ${temp}` : `${cond} ${temp}`;
     }
 
     function render() {
@@ -298,7 +308,11 @@
           return { lat: pos.coords.latitude, lon: pos.coords.longitude };
         } catch {}
       }
-      return locateByIp();
+      try {
+        return await locateByIp();
+      } catch {
+        return DEFAULT_LOCATION;
+      }
     }
 
     async function refresh(useGps = false) {
