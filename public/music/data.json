@@ -11,6 +11,18 @@
           "url": "./may/911%20-%20I%20Do.mp3"
         },
         {
+          "id": "may/Brittany Cairns - Quartermoon.mp3",
+          "title": "Brittany Cairns - Quartermoon",
+          "artist": "",
+          "url": "./may/Brittany%20Cairns%20-%20Quartermoon.mp3"
+        },
+        {
+          "id": "may/Les Petits Chanteurs De Saint Marc - Le monde est à toi.mp3",
+          "title": "Les Petits Chanteurs De Saint Marc - Le monde est à toi",
+          "artist": "",
+          "url": "./may/Les%20Petits%20Chanteurs%20De%20Saint%20Marc%20-%20Le%20monde%20est%20%C3%A0%20toi.mp3"
+        },
+        {
           "id": "may/Michita (ミチタ) - Cry For Me (为我哭泣) (feat. Ami).mp3",
           "title": "Michita (ミチタ) - Cry For Me (为我哭泣) (feat. Ami)",
           "artist": "",
@@ -28,6 +40,12 @@
           "artist": "",
           "url": "./may/Perfume%20-%20%E3%81%B5%E3%82%81%E3%81%A4%E3%81%AE%E3%81%82%E3%81%AA%E3%81%9F.mp3",
           "cover": "./may/cover.svg"
+        },
+        {
+          "id": "may/Rhianne - Somewhere Only We Know.mp3",
+          "title": "Rhianne - Somewhere Only We Know",
+          "artist": "",
+          "url": "./may/Rhianne%20-%20Somewhere%20Only%20We%20Know.mp3"
         },
         {
           "id": "may/RSP - 優しい詩。.mp3",
@@ -113,6 +131,12 @@
           "title": "Bethybai - 你是玫瑰",
           "artist": "",
           "url": "./pure/Bethybai%20-%20%E4%BD%A0%E6%98%AF%E7%8E%AB%E7%91%B0.mp3"
+        },
+        {
+          "id": "pure/Carameii - The Amazing Digital Circus Theme Song (Epic Version).mp3",
+          "title": "Carameii - The Amazing Digital Circus Theme Song (Epic Version)",
+          "artist": "",
+          "url": "./pure/Carameii%20-%20The%20Amazing%20Digital%20Circus%20Theme%20Song%20(Epic%20Version).mp3"
         },
         {
           "id": "pure/ConcernedApe - Stardew Valley Overture.flac",
@@ -217,6 +241,12 @@
           "url": "./that's%20all/Kirsty%E5%88%98%E7%91%BE%E7%9D%BF%20-%20%E8%8B%A5%E6%8A%8A%E4%BD%A0.mp3"
         },
         {
+          "id": "that's all/上海彩虹室内合唱团 - 道别是一件难事.mp3",
+          "title": "上海彩虹室内合唱团 - 道别是一件难事",
+          "artist": "",
+          "url": "./that's%20all/%E4%B8%8A%E6%B5%B7%E5%BD%A9%E8%99%B9%E5%AE%A4%E5%86%85%E5%90%88%E5%94%B1%E5%9B%A2%20-%20%E9%81%93%E5%88%AB%E6%98%AF%E4%B8%80%E4%BB%B6%E9%9A%BE%E4%BA%8B.mp3"
+        },
+        {
           "id": "that's all/亚洲天使童声合唱团 - 送别.mp3",
           "title": "亚洲天使童声合唱团 - 送别",
           "artist": "",
@@ -287,6 +317,12 @@
           "title": "屯门儿童合唱团 - 虫儿飞 (儿童合唱版)",
           "artist": "",
           "url": "./that's%20all/%E5%B1%AF%E9%97%A8%E5%84%BF%E7%AB%A5%E5%90%88%E5%94%B1%E5%9B%A2%20-%20%E8%99%AB%E5%84%BF%E9%A3%9E%20(%E5%84%BF%E7%AB%A5%E5%90%88%E5%94%B1%E7%89%88).mp3"
+        },
+        {
+          "id": "that's all/张雨生 - 大海.mp3",
+          "title": "张雨生 - 大海",
+          "artist": "",
+          "url": "./that's%20all/%E5%BC%A0%E9%9B%A8%E7%94%9F%20-%20%E5%A4%A7%E6%B5%B7.mp3"
         },
         {
           "id": "that's all/徐化文（四熹丸子） - 秋风.mp3",
