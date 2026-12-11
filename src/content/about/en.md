@@ -14,4 +14,4 @@ Most of the time, writing only needs a clean sheet of paper. Everything is store
 ## Contact and subscribe
 
 - Find GitHub, email, and the [RSS feed](../rss.xml) in the sidebar.
-- Press <kbd>⌘K</kbd> or <kbd>/</kbd> to search all posts.
+- Press <kbd>/</kbd> to search all posts.

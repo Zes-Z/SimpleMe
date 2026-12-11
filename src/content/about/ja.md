@@ -14,4 +14,4 @@ description: Markdown で考えを記録する小さなサイト。
 ## 連絡と購読
 
 - サイドバーから GitHub、メール、[RSS フィード](../rss.xml) にアクセスできます。
-- <kbd>⌘K</kbd> または <kbd>/</kbd> で記事を検索できます。
+- <kbd>/</kbd> で記事を検索できます。
