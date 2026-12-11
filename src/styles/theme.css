@@ -74,3 +74,15 @@
   --shadow-shell: 0 28px 80px -18px oklch(0% 0 0 / 65%);
   --shadow-dialog: 0 28px 72px -16px oklch(0% 0 0 / 78%);
 }
+
+/* The slider recolors the whole light background, leaving accents and dark mode alone. */
+:root:not([data-theme='dark']) {
+  --bg-canvas: oklch(95.8% 0.012 var(--light-hue, 240));
+  --bg-canvas-gradient: linear-gradient(135deg,
+    oklch(99% 0.003 var(--light-hue, 240)) 0%,
+    oklch(95.8% 0.012 var(--light-hue, 240)) 52%,
+    oklch(93.5% 0.025 calc(var(--light-hue, 240) + 25)) 100%);
+  --bg-surface: oklch(99.2% 0.004 var(--light-hue, 240));
+  --bg-sidebar: oklch(97.8% 0.008 var(--light-hue, 240));
+  --bg-muted: oklch(94.5% 0.014 var(--light-hue, 240));
+}

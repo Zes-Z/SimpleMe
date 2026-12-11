@@ -20,6 +20,11 @@ export const siteConfig = {
   author: 'Zes',
   /** 建站年份 */
   since: '2026',
+  /** 浅色背景色：0–255 对应色相环，默认 170 为浅蓝；不改变按钮色与深色配色。 */
+  theme: {
+    lightBackgroundHue: 170,
+  },
+
   /** 首页欢迎区文案 */
   hero: {
     eyebrow: 'PERSONAL NOTES · TEXT ONLY',

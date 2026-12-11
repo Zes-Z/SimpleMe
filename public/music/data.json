@@ -48,13 +48,6 @@
           "url": "./may/Rhianne%20-%20Somewhere%20Only%20We%20Know.mp3"
         },
         {
-          "id": "may/RSP - 優しい詩。.mp3",
-          "title": "RSP - 優しい詩。",
-          "artist": "",
-          "url": "./may/RSP%20-%20%E5%84%AA%E3%81%97%E3%81%84%E8%A9%A9%E3%80%82.mp3",
-          "cover": "./may/cover.svg"
-        },
-        {
           "id": "may/ヨルシカ - アルジャーノン.mp3",
           "title": "ヨルシカ - アルジャーノン",
           "artist": "",
@@ -319,12 +312,6 @@
           "url": "./that's%20all/%E5%B1%AF%E9%97%A8%E5%84%BF%E7%AB%A5%E5%90%88%E5%94%B1%E5%9B%A2%20-%20%E8%99%AB%E5%84%BF%E9%A3%9E%20(%E5%84%BF%E7%AB%A5%E5%90%88%E5%94%B1%E7%89%88).mp3"
         },
         {
-          "id": "that's all/张雨生 - 大海.mp3",
-          "title": "张雨生 - 大海",
-          "artist": "",
-          "url": "./that's%20all/%E5%BC%A0%E9%9B%A8%E7%94%9F%20-%20%E5%A4%A7%E6%B5%B7.mp3"
-        },
-        {
           "id": "that's all/徐化文（四熹丸子） - 秋风.mp3",
           "title": "徐化文（四熹丸子） - 秋风",
           "artist": "",
@@ -347,12 +334,6 @@
           "title": "燕池 - 游戏",
           "artist": "",
           "url": "./that's%20all/%E7%87%95%E6%B1%A0%20-%20%E6%B8%B8%E6%88%8F.mp3"
-        },
-        {
-          "id": "that's all/王铮亮 - 不凡.mp3",
-          "title": "王铮亮 - 不凡",
-          "artist": "",
-          "url": "./that's%20all/%E7%8E%8B%E9%93%AE%E4%BA%AE%20-%20%E4%B8%8D%E5%87%A1.mp3"
         },
         {
           "id": "that's all/苏星婕 - 山花烂漫.mp3",

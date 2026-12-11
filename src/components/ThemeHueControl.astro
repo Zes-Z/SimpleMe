@@ -1,0 +1,37 @@
+---
+import { siteConfig } from '../../SiteConfig';
+---
+
+<div class="theme-hue-control" translate="no">
+  <button type="button" class="hue-toggle" popovertarget="theme-hue-panel" data-hue-open aria-label="调整浅色背景色" data-label-en="Adjust light background color" data-label-ja="ライトテーマの背景色を調整">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.4 1.4 0 0 1 1-2.4H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z" />
+      <circle cx="7.5" cy="11" r=".6"/><circle cx="10" cy="7.5" r=".6"/><circle cx="14" cy="7.5" r=".6"/><circle cx="17" cy="11" r=".6"/>
+    </svg>
+  </button>
+  <div id="theme-hue-panel" class="hue-panel" popover="auto">
+    <div class="hue-heading">
+      <label for="theme-hue-input" data-hue-label>背景色</label>
+      <output for="theme-hue-input" data-hue-output>{siteConfig.theme.lightBackgroundHue}</output>
+      <button type="button" class="hue-reset" data-hue-reset>恢复默认</button>
+    </div>
+    <input id="theme-hue-input" data-theme-hue type="range" min="0" max="255" step="1" value={siteConfig.theme.lightBackgroundHue} />
+    <div class="hue-range" aria-hidden="true"><span>0</span><span>255</span></div>
+  </div>
+</div>
+
+<style>
+  :global(html[data-theme='dark']) .theme-hue-control { display: none; }
+  .hue-toggle { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-muted); cursor: pointer; }
+  .hue-toggle:hover { color: var(--accent); background: var(--bg-muted); }
+  .hue-panel { position: fixed; inset: auto; margin: 0; width: min(270px, calc(100vw - 24px)); padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-surface); color: var(--text-body); box-shadow: var(--shadow-dialog); font: 12px/1.5 var(--font-sans); }
+  .hue-heading { display: flex; align-items: center; gap: .6rem; margin-bottom: .85rem; }
+  .hue-heading label { font-weight: 600; }
+  .hue-heading output { min-width: 2.5ch; color: var(--accent); font-family: var(--font-mono); }
+  .hue-reset { margin-left: auto; padding: .2rem .4rem; border: 0; border-radius: 5px; color: var(--text-muted); background: transparent; font: inherit; cursor: pointer; }
+  .hue-reset:hover { color: var(--accent); background: var(--accent-soft); }
+  input { display: block; appearance: none; width: 100%; height: 16px; margin: 0; border-radius: 8px; background: linear-gradient(90deg, #e66, #dd6, #6d6, #6dd, #66e, #d6d, #e66); cursor: pointer; touch-action: pan-y; }
+  input::-webkit-slider-thumb { appearance: none; width: 10px; height: 23px; border: 2px solid var(--bg-surface); border-radius: 4px; background: oklch(75% .12 var(--light-hue, 240)); box-shadow: 0 0 0 1px var(--border-strong); }
+  input::-moz-range-thumb { width: 6px; height: 19px; border: 2px solid var(--bg-surface); border-radius: 4px; background: oklch(75% .12 var(--light-hue, 240)); box-shadow: 0 0 0 1px var(--border-strong); }
+  .hue-range { display: flex; justify-content: space-between; margin-top: .4rem; color: var(--text-faint); font: 10px/1.5 var(--font-mono); }
+</style>
