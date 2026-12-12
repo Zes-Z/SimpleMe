@@ -44,9 +44,9 @@ export const siteConfig = {
   /** 左侧主导航 */
   nav: [
     { label: '首页', href: '/' },
+    { label: '友链', href: '/friends/' },
     { label: '归档', href: '/archive/' },
     { label: '关于', href: '/about/' },
-    { label: '友链', href: '/friends/' },
     { label: '简历', href: '/resume/' },
   ] satisfies NavItem[],
 
