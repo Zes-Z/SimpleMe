@@ -21,7 +21,6 @@
     '生活':['Life','暮らし'], '开始':['Beginnings','はじまり'], '写作':['Writing','執筆'], '排版':['Formatting','書式'],
     '念来者之可追。':['What\'s past is prologue.','来者は猶追うべし。'],
     '写给自己的纯文字角落。':['A quiet corner for words.','自分のための、言葉の居場所。'],
-    '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。':['No covers or complex components. Just Markdown files, arranged in time and ready to read.','表紙も複雑な部品もなく、Markdown の文章が時系列に並ぶ場所。'],
     '查看全部 →':['View all →','すべて見る →'],
     '文章归档':['Archive','記事一覧'], '按时间与分类整理的所有文字。':['All writing, organized by date and topic.','時系列とカテゴリで整理した文章。'],
     '全部':['All','すべて'], '该分类下暂无文章。':['No posts in this category.','このカテゴリに記事はありません。'],
@@ -29,7 +28,7 @@
     '置顶':['Pinned','固定'], '搜索文章…':['Search posts…','記事を検索…'],
     '输入关键词开始检索':['Enter keywords to search','キーワードを入力して検索'], '选择':['Select','選択'], '打开':['Open','開く'],
     '这一页没有找到。':['Page not found.','ページが見つかりません。'], '可能是链接已经变化，或者这篇文章还没有写完。':['The link may have changed, or this post may not be ready yet.','リンクが変更されたか、記事がまだ完成していない可能性があります。'], '← 回到首页':['← Back home','← ホームへ'],
-    'FRIENDS · 友链':['FRIENDS · LINKS','FRIENDS · リンク'],
+    'Links':['Links','Links'],
     '还没有文章，在 src/content/posts/ 中新建一个 .md 文件即可开始。':['No posts yet. Add a .md file in src/content/posts/ to get started.','記事はまだありません。src/content/posts/ に .md ファイルを追加してください。']
   };
   /** @type {Translations} */

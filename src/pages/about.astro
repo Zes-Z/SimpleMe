@@ -10,7 +10,7 @@ const { page, variants } = await getPageTranslations('about');
   {variants.map(({ locale, entry, Content }) => (
     <div lang={locale} data-content-lang={locale} data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
       <header class="page-head">
-        <p class="page-eyebrow">ABOUT</p>
+        <p class="page-eyebrow">About this site</p>
         <h1 class="page-title" translate="no">{entry.data.title}</h1>
         {entry.data.description && <p class="page-subtitle" translate="no">{entry.data.description}</p>}
       </header>

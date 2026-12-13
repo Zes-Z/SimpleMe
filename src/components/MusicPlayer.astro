@@ -31,6 +31,15 @@ import { withBase } from '../utils/url';
   import 'zsplayer';
 
   let observer: MutationObserver;
+  let discTime: Animation['currentTime'] = null;
+
+  function discAnimation() {
+    const art = document.querySelector('zs-player')?.shadowRoot?.querySelector('.art');
+    return art?.getAnimations().find(
+      (animation) => 'animationName' in animation && animation.animationName === 'spin',
+    );
+  }
+
   function sync() {
     const player = document.querySelector('zs-player');
     if (!player) return;
@@ -46,7 +55,22 @@ import { withBase } from '../utils/url';
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
     sync();
   }
-  document.addEventListener('astro:after-swap', connect);
+
+  // Astro reattaches the persisted player, which restarts its CSS animation.
+  document.addEventListener('astro:before-swap', () => {
+    discTime = discAnimation()?.currentTime ?? null;
+  });
+  document.addEventListener('astro:after-swap', () => {
+    const previousTime = discTime;
+    discTime = null;
+    if (previousTime !== null) {
+      requestAnimationFrame(() => {
+        const animation = discAnimation();
+        if (animation) animation.currentTime = previousTime;
+      });
+    }
+    connect();
+  });
   document.addEventListener('astro:page-load', connect);
   connect();
 </script>

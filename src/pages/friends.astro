@@ -16,7 +16,7 @@ const empty = {
   {variants.map(({ locale, entry, Content }) => (
     <div lang={locale} data-content-lang={locale} class="friends-content" data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
       <header class="page-head">
-        <p class="page-eyebrow">FRIENDS · 友链</p>
+        <p class="page-eyebrow">Links {friends.length} {friends.length === 1 ? 'friend' : 'friends'}</p>
         <h1 class="page-title" translate="no">{entry.data.title}</h1>
         {entry.data.description && <p class="page-subtitle" translate="no">{entry.data.description}</p>}
       </header>

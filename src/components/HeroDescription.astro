@@ -1,0 +1,15 @@
+---
+import { siteConfig } from '../../SiteConfig';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={['page-subtitle', className]} translate="no">
+  {Object.entries(siteConfig.hero.description).map(([locale, text]) => (
+    <span lang={locale} data-content-lang={locale}>{text}</span>
+  ))}
+</p>

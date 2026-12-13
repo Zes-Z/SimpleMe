@@ -357,11 +357,12 @@
       void refresh(false);
     }
 
+    // Capture the button's boundary events and ignore the events from its SVG children.
     document.addEventListener('pointerenter', (e) => {
-      if (e.target instanceof Element && e.target.closest('[data-weather-btn]')) showTip();
+      if (e.target instanceof HTMLButtonElement && e.target.hasAttribute('data-weather-btn')) showTip();
     }, true);
     document.addEventListener('pointerleave', (e) => {
-      if (e.target instanceof Element && e.target.closest('[data-weather-btn]')) hideTip();
+      if (e.target instanceof HTMLButtonElement && e.target.hasAttribute('data-weather-btn')) hideTip();
     }, true);
     document.addEventListener('focusin', (e) => {
       if (e.target instanceof Element && e.target.closest('[data-weather-btn]')) showTip();

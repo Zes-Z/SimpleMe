@@ -11,7 +11,7 @@ const timeline = groupPostsByYear(posts);
 
 <BaseLayout title="归档" description="按年份与分类整理的全部文章归档。">
   <header class="page-head">
-    <p class="page-eyebrow">ARCHIVE · {posts.length} POSTS</p>
+    <p class="page-eyebrow">Archive {posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
     <h1 class="page-title">文章归档</h1>
     <p class="page-subtitle">按时间与分类整理的所有文字。</p>
   </header>

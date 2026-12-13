@@ -6,6 +6,8 @@ export interface NavItem {
 export interface LinkItem {
   label: string;
   href: string;
+  /** 图标 ID 对应 public/icon/sidebar.svg 中的 symbol */
+  icon?: string;
   external?: boolean;
 }
 
@@ -29,8 +31,11 @@ export const siteConfig = {
   hero: {
     eyebrow: 'PERSONAL NOTES · TEXT ONLY',
     title: '写给自己的纯文字角落。',
-    description:
-      '没有封面图，也没有复杂的组件。只有普通的 Markdown 文件，按时间静静排列，打开就能读。',
+    description: {
+      zh: '没有图片和复杂的组件。只有静静等待读者的 Markdown 文件，按时间静静排列。',
+      en: 'No images or complex components. Just Markdown files in chronological order, quietly waiting to be read.',
+      ja: '画像も複雑なコンポーネントもありません。時系列に並んだ Markdown ファイルが、静かに読者を待っています。',
+    },
   },
   /** 首页：置顶顺序范围为 1～pinnedCount，postCount 含置顶文章 */
   home: {
@@ -58,11 +63,12 @@ export const siteConfig = {
 
   /** 侧边栏底部文字/图标链接 */
   links: [
-    { label: 'GitHub', href: 'https://github.com/Zes-Z', external: true },
-    { label: 'Email', href: 'mailto:zzs234@yeah.net' },
-    { label: 'RSS', href: '/rss.xml' },
+    { label: 'Main site', href: 'https://zs4u.pages.dev', icon: 'home', external: true },
+    { label: 'GitHub', href: 'https://github.com/Zes-Z', icon: 'github', external: true },
+    { label: 'Email', href: 'mailto:zzs234@yeah.net', icon: 'email' },
+    { label: 'RSS', href: '/rss.xml', icon: 'rss' },
   ] satisfies LinkItem[],
 
   /** 页脚文案 */
-  footer: 'Only Markdown, nothing extra.',
+  footer: 'Only Markdown, only u.',
 };

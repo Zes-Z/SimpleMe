@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDescription from '../components/HeroDescription.astro';
 import PostRow from '../components/PostRow.astro';
 import { siteConfig } from '../../SiteConfig';
 import { getHomePosts } from '../utils/posts';
@@ -14,7 +15,7 @@ const { posts, pinnedIds } = await getHomePosts();
       <span>{siteConfig.hero.eyebrow}</span>
     </p>
     <h1 id="hero-title" class="hero-title page-title">{siteConfig.hero.title}</h1>
-    <p class="hero-desc page-subtitle">{siteConfig.hero.description}</p>
+    <HeroDescription class="hero-desc" />
 
   </section>
 
