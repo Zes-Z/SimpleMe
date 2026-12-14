@@ -27,8 +27,8 @@ importers:
         specifier: ^0.35.6
         version: 0.35.6
       zsplayer:
-        specifier: file:vendor/zsplayer-0.1.0.tgz
-        version: file:vendor/zsplayer-0.1.0.tgz
+        specifier: file:vendor/zsplayer-0.1.0-ts.tgz
+        version: file:vendor/zsplayer-0.1.0-ts.tgz
 
 packages:
 
@@ -1970,8 +1970,8 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zsplayer@file:vendor/zsplayer-0.1.0.tgz:
-    resolution: {integrity: sha512-LjqYzcJ0hVESjlxkRj93rhf5yzp0XM77Y1TU8T6+5XEg6wjhvSs1xHBn9uJUvEFC6CUqLk0ARATez+1YHJM85A==, tarball: file:vendor/zsplayer-0.1.0.tgz}
+  zsplayer@file:vendor/zsplayer-0.1.0-ts.tgz:
+    resolution: {integrity: sha512-hWHt9xiJ5sDRWhS/tVT7jrNXXOoKOq2GUwOXkDlZTSMile3u5oya8R5FT6ytkzKOb54AtWLvt2nDwwJZ3Rpejg==, tarball: file:vendor/zsplayer-0.1.0-ts.tgz}
     version: 0.1.0
     engines: {node: '>=22'}
     hasBin: true
@@ -3991,6 +3991,6 @@ snapshots:
 
   zod@3.25.76: {}
 
-  zsplayer@file:vendor/zsplayer-0.1.0.tgz: {}
+  zsplayer@file:vendor/zsplayer-0.1.0-ts.tgz: {}
 
   zwitch@2.0.4: {}

@@ -16,10 +16,9 @@ export default defineConfig({
   },
 
   vite: {
-    // Keep lazy imports fresh and preserve the player's relative CSS/cover URLs.
     optimizeDeps: {
       include: ['micromark'],
-      exclude: ['pdfjs-dist', 'zsplayer'],
+      exclude: ['pdfjs-dist'],
     },
   },
 

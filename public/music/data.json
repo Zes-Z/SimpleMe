@@ -11,10 +11,28 @@
           "url": "./may/911%20-%20I%20Do.mp3"
         },
         {
+          "id": "may/Asher Monroe - Try.mp3",
+          "title": "Asher Monroe - Try",
+          "artist": "",
+          "url": "./may/Asher%20Monroe%20-%20Try.mp3"
+        },
+        {
           "id": "may/Brittany Cairns - Quartermoon.mp3",
           "title": "Brittany Cairns - Quartermoon",
           "artist": "",
           "url": "./may/Brittany%20Cairns%20-%20Quartermoon.mp3"
+        },
+        {
+          "id": "may/Charlie Landsborough - Auld Lang Syne.mp3",
+          "title": "Charlie Landsborough - Auld Lang Syne",
+          "artist": "",
+          "url": "./may/Charlie%20Landsborough%20-%20Auld%20Lang%20Syne.mp3"
+        },
+        {
+          "id": "may/Jax - Like My Father.mp3",
+          "title": "Jax - Like My Father",
+          "artist": "",
+          "url": "./may/Jax%20-%20Like%20My%20Father.mp3"
         },
         {
           "id": "may/Les Petits Chanteurs De Saint Marc - Le monde est à toi.mp3",
@@ -113,6 +131,12 @@
       "id": "pure",
       "title": "pure",
       "tracks": [
+        {
+          "id": "pure/ALisa - The Way I Still Love You（治愈版）.mp3",
+          "title": "ALisa - The Way I Still Love You（治愈版）",
+          "artist": "",
+          "url": "./pure/ALisa%20-%20The%20Way%20I%20Still%20Love%20You%EF%BC%88%E6%B2%BB%E6%84%88%E7%89%88%EF%BC%89.mp3"
+        },
         {
           "id": "pure/Andrew Prahlow - Travelers' encore.mp3",
           "title": "Andrew Prahlow - Travelers' encore",
