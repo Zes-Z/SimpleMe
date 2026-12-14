@@ -21,13 +21,13 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  // Logical page collection; read only about/ and friends/ under content/.
-  loader: glob({ base: './src/content', pattern: '{about,friends}/*.md' }),
+  loader: glob({ base: './src/content', pattern: '{about,friends,links}/*.md' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
     updated: z.coerce.date().optional(),
     intro: z.string().optional(),
+    empty: z.string().optional(),
   }),
 });
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bookmark" viewBox="0 0 20 20">
+    <path d="M5 3.75A1.25 1.25 0 0 1 6.25 2.5h7.5A1.25 1.25 0 0 1 15 3.75V17.5l-5-3.25-5 3.25z"/>
+  </symbol>
+  <symbol id="chevron" viewBox="0 0 20 20">
+    <path d="m5 8 5 5 5-5"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 20 20">
+    <path d="M3.5 10h13m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+  </symbol>
+</svg>

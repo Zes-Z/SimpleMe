@@ -79,6 +79,12 @@ JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Ma
 
 例如 `avatar: "/avatar/name.jpg"` 对应 `public/avatar/name.jpg`。头像留空或加载失败时显示站名首字母，本地头像路径会自动适配 GitHub Pages 的 `/SimpleMe/` 前缀。
 
+## 资源
+
+在 `src/content/links.json` 中按展示顺序添加资源。每项填写 `label` 和 `href`，可选填 `description`。名称和简介可以用字符串，也可以用三语对象，缺少英日译文时显示中文。链接支持 HTTP/HTTPS 网址和以 `/` 开头的站内路径。
+
+`src/content/links/{zh,en,ja}.md` 管理各语言的标题、摘要和空列表提示。写在题头下方的 Markdown 正文会显示在卡片列表上方。
+
 ## 简历
 
 侧栏的「06 简历」对应 `/resume/`，提供页内 PDF 预览、新标签页查看和下载。简历文件放在 `public/` 下，在 `SiteConfig.ts` 的 `resume.file` 配置访问路径、`resume.downloadName` 配置下载文件名。默认使用 `public/郑在时 cv.pdf`，中英日界面共用同一份 PDF。简历预览使用 PDF.js 按内容区宽度绘制，完整显示每页；没有内层滚动容器，纵向浏览使用网站本身的滚动区域。查看与下载按钮仍打开原始 PDF。

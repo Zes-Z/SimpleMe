@@ -32,7 +32,7 @@
     '还没有文章，在 src/content/posts/ 中新建一个 .md 文件即可开始。':['No posts yet. Add a .md file in src/content/posts/ to get started.','記事はまだありません。src/content/posts/ に .md ファイルを追加してください。']
   };
   /** @type {Translations} */
-  const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/about/':['About','プロフィール'], '/friends/':['Friends','友達'], '/resume/':['Résumé','履歴書']};
+  const nav = {'/':['Home','ホーム'], '/archive/':['Archive','アーカイブ'], '/about/':['About','プロフィール'], '/links/':['Resources','リンク集'], '/friends/':['Friends','友達'], '/resume/':['Résumé','履歴書']};
   /** @type {Translations} */
   const attrs = {'文章列表':['Post list','記事一覧'], '简历 PDF 预览':['Résumé PDF preview','履歴書 PDF プレビュー'], '站点导航':['Site navigation','サイトナビゲーション'], '搜索文章':['Search posts','記事を検索'], '展开导航菜单':['Open navigation','ナビゲーションを開く'], '按分类筛选':['Filter by category','カテゴリで絞り込む'], '文章目录':['Table of contents','目次'], '相邻文章':['Adjacent posts','前後の記事'], '站内文章搜索':['Search posts','記事を検索'], '关闭搜索':['Close search','検索を閉じる'], '输入关键词搜索标题、正文、分类或标签…':['Search titles, text, categories or tags…','タイトル、本文、カテゴリ、タグを検索…']};
   /** @returns {Language} */

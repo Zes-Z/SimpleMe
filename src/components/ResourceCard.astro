@@ -1,0 +1,182 @@
+---
+import type { ResourceLink, ResourceText } from '../utils/resources';
+import { withBase } from '../utils/url';
+
+interface Props {
+  resource: ResourceLink;
+  id: string;
+}
+
+const { resource: { label, href, description }, id } = Astro.props;
+const external = /^(?:https?:)?\/\//i.test(href);
+const address = external ? new URL(href, Astro.url).host.replace(/^www\./i, '') : href;
+const icons = withBase('/icon/resource.svg');
+const locales = ['zh', 'en', 'ja'] as const;
+const visit = { zh: '访问资源', en: 'Open resource', ja: 'リンクを開く' };
+const textFor = (text: ResourceText, lang: SimpleMeLanguage) =>
+  typeof text === 'string' ? text : text[lang] ?? text.zh;
+---
+
+<details class="resource-card" translate="no">
+  <summary class="resource-summary">
+    <span class="resource-mark" aria-hidden="true">
+      <svg width="21" height="21"><use href={`${icons}#bookmark`} /></svg>
+    </span>
+    <span class="resource-heading">
+      <strong id={`${id}-title`}>
+        {locales.map(lang => <span lang={lang} data-content-lang={lang}>{textFor(label, lang)}</span>)}
+      </strong>
+      <span class="resource-address">{address}</span>
+    </span>
+    <svg class="resource-chevron" width="16" height="16" aria-hidden="true"><use href={`${icons}#chevron`} /></svg>
+  </summary>
+  <div class="resource-reveal">
+    <div class="resource-content">
+      {description && (
+        <p>{locales.map(lang => <span lang={lang} data-content-lang={lang}>{textFor(description, lang)}</span>)}</p>
+      )}
+      <a class="resource-action" href={withBase(href)} aria-labelledby={`${id}-action ${id}-title`}
+        target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+        <span id={`${id}-action`}>
+          {locales.map(lang => <span lang={lang} data-content-lang={lang}>{visit[lang]}</span>)}
+        </span>
+        <svg width="14" height="14" aria-hidden="true"><use href={`${icons}#arrow`} /></svg>
+      </a>
+    </div>
+  </div>
+</details>
+
+<style>
+  .resource-card {
+    --unfold: 340ms cubic-bezier(0.22, 0.8, 0.22, 1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    overflow-wrap: anywhere;
+    transition: border-color 180ms, box-shadow 220ms;
+  }
+
+  .resource-card[open] {
+    border-color: var(--border-strong);
+    box-shadow: 0 5px 16px -8px color-mix(in srgb, var(--text-title) 18%, transparent);
+  }
+
+  .resource-card svg {
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .resource-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .resource-summary::-webkit-details-marker { display: none; }
+  .resource-summary:focus-visible { outline-offset: -3px; }
+
+  .resource-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-muted);
+    color: var(--text-muted);
+    transition: background-color 200ms, color 200ms;
+  }
+
+  .resource-card[open] .resource-mark {
+    background-color: var(--accent-soft);
+    color: var(--accent-hover);
+  }
+
+  .resource-heading { flex: 1; min-inline-size: 0; }
+  .resource-heading strong {
+    display: block;
+    font: 600 17px/1.4 var(--font-serif);
+    color: var(--text-title);
+  }
+
+  .resource-address {
+    display: block;
+    margin-block-start: 0.12rem;
+    font: 12px/1.5 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .resource-chevron { color: var(--text-muted); transition: transform var(--unfold); }
+  .resource-card[open] .resource-chevron { transform: rotate(180deg); }
+
+  .resource-card::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows var(--unfold), opacity 180ms ease, content-visibility var(--unfold) allow-discrete;
+  }
+
+  .resource-card[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+  .resource-reveal { min-block-size: 0; overflow: hidden; }
+
+  .resource-content {
+    margin-inline: 1rem;
+    padding-block: 0.9rem 1rem;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .resource-content p {
+    margin: 0 0 0.85rem;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+  }
+
+  .resource-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--text-title);
+    color: var(--bg-surface);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .resource-action[target='_blank'] svg { transform: rotate(-45deg); }
+
+  @media (hover: hover) {
+    .resource-card:has(.resource-summary:hover) { border-color: var(--border-strong); }
+    .resource-action:hover { background-color: var(--text-body); }
+  }
+
+  @media (max-width: 520px) {
+    .resource-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    .resource-mark { inline-size: 2rem; block-size: 2rem; }
+    .resource-chevron { grid-area: 1 / 2; }
+    .resource-heading { grid-column: 1 / -1; }
+    .resource-content { margin-inline: 0.75rem; }
+    .resource-action { max-inline-size: 100%; gap: 0.25rem; padding-inline: 0.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .resource-card::details-content { transition: none; }
+  }
+</style>

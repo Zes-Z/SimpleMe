@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Cult UI · Expandable",
+    "href": "https://www.cult-ui.com/docs/components/expandable",
+    "description": {
+      "zh": "会议、商品和天气卡片的原位展开示例，附组件源码。",
+      "en": "Meeting, product, and weather cards show how details unfold in place. Includes the component source.",
+      "ja": "会議・商品・天気のカードを例に、その場で詳細を開く動きと実装を紹介しています。"
+    }
+  },
+  {
+    "label": {
+      "zh": "纯文字博客的写作约定",
+      "en": "Writing conventions for a text-only blog",
+      "ja": "テキストブログの執筆ルール"
+    },
+    "href": "/posts/纯文字博客的写作约定/",
+    "description": {
+      "zh": "本站的 Markdown 文件组织方式与排版示例。",
+      "en": "How this blog organizes Markdown files, with examples of supported formatting.",
+      "ja": "このブログの Markdown ファイル構成と、対応する書式の例を紹介します。"
+    }
+  }
+]

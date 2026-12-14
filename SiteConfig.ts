@@ -52,6 +52,7 @@ export const siteConfig = {
     { label: '友链', href: '/friends/' },
     { label: '归档', href: '/archive/' },
     { label: '关于', href: '/about/' },
+    { label: '资源', href: '/links/' },
     { label: '简历', href: '/resume/' },
   ] satisfies NavItem[],
 

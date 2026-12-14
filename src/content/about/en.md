@@ -1,5 +1,5 @@
 ---
-title: About this site
+title: Why this site
 description: A small site for thoughts in Markdown.
 ---
 
