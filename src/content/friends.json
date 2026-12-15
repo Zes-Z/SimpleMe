@@ -11,8 +11,9 @@
       "ja": "三人寄れば文殊の知恵。"
     },
     "avatar": "/avatar/cyou daii.jpg",
-    "link": "https://davis-blog.vercel.app/"
+    "link": "https://funky-roller.github.io/"
   },
+  
   {
     "name": {
       "en": "kosame",
@@ -27,6 +28,7 @@
     "avatar": "/avatar/kosame.jpg",
     "link": "https://example.com"
   },
+  
   {
     "name": {
       "en": "cyou shiyu",
@@ -41,6 +43,7 @@
     "avatar": "/avatar/cyou shiyu.jpg",
     "link": "https://example.com"
   },
+  
   {
     "name": {
       "en": "kim",

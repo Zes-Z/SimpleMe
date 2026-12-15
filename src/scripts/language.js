@@ -20,7 +20,7 @@
     '随想':['Capriccio','きそうきょく'], '日常':['Daily life','日常'], '笔记':['Notes','ノート'],
     '生活':['Life','暮らし'], '开始':['Beginnings','はじまり'], '写作':['Writing','執筆'], '排版':['Formatting','書式'],
     '念来者之可追。':['What\'s past is prologue.','来者は猶追うべし。'],
-    '写给自己的纯文字角落。':['A quiet corner for words.','自分のための、言葉の居場所。'],
+    '写给某人的纯文字角落。':['A quiet corner for words.','ある人の、言葉の居場所。'],
     '查看全部 →':['View all →','すべて見る →'],
     '文章归档':['Archive','記事一覧'], '按时间与分类整理的所有文字。':['All writing, organized by date and topic.','時系列とカテゴリで整理した文章。'],
     '全部':['All','すべて'], '该分类下暂无文章。':['No posts in this category.','このカテゴリに記事はありません。'],

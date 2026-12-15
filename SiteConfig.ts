@@ -30,7 +30,7 @@ export const siteConfig = {
   /** 首页欢迎区文案 */
   hero: {
     eyebrow: 'PERSONAL NOTES · TEXT ONLY',
-    title: '写给自己的纯文字角落。',
+    title: '写给某人的纯文字角落。',
     description: {
       zh: '没有图片和复杂的组件。只有静静等待读者的 Markdown 文件，按时间静静排列。',
       en: 'No images or complex components. Just Markdown files in chronological order, quietly waiting to be read.',
@@ -66,6 +66,7 @@ export const siteConfig = {
   links: [
     { label: 'Main site', href: 'https://zs4u.pages.dev', icon: 'home', external: true },
     { label: 'GitHub', href: 'https://github.com/Zes-Z', icon: 'github', external: true },
+    {label: '小红书',href: 'https://www.xiaohongshu.com/user/profile/5e5cd2a5000000000100171d',icon: 'xiaohongshu',external: true,},
     { label: 'Email', href: 'mailto:zzs234@yeah.net', icon: 'email' },
     { label: 'RSS', href: '/rss.xml', icon: 'rss' },
   ] satisfies LinkItem[],
