@@ -28,10 +28,14 @@ import themeHueScript from '../scripts/theme-hue.js?raw';
     };
 
     applyTheme(document);
+    try {
+      document.documentElement.toggleAttribute('data-fullscreen', localStorage.getItem('simpleme-layout') === 'fullscreen');
+    } catch {}
 
     document.addEventListener('astro:before-swap', (event) => {
       event.viewTransition?.skipTransition();
       applyTheme(event.newDocument);
+      event.newDocument.documentElement.toggleAttribute('data-fullscreen', document.documentElement.hasAttribute('data-fullscreen'));
     });
   })();
 </script>

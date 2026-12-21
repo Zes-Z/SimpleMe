@@ -17,6 +17,12 @@
     <path d="M4 4a16 16 0 0 1 16 16"/>
     <circle cx="5" cy="19" r="1"/>
   </symbol>
+  <symbol id="expand" viewBox="0 0 20 20">
+    <path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/>
+  </symbol>
+  <symbol id="collapse" viewBox="0 0 20 20">
+    <path d="M3 7h4V3m10 4h-4V3M7 17v-4H3m10 4v-4h4"/>
+  </symbol>
   <symbol id="xiaohongshu" viewBox="0 0 20 20">
     <rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text x="10" y="11.6" font-size="4.6" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">小红书</text>

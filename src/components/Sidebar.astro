@@ -98,6 +98,20 @@ const isActive = (href: string) => {
         <WeatherWidget />
         <div class="rail-controls">
           <LangPicker />
+          <button
+            type="button"
+            class="rail-link"
+            data-layout-toggle
+            aria-pressed="false"
+            aria-label="全屏布局"
+            data-label-en="Full-screen layout"
+            data-label-ja="全画面レイアウト"
+          >
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <use class="layout-expand" href={withBase('/icon/sidebar.svg#expand')} />
+              <use class="layout-collapse" href={withBase('/icon/sidebar.svg#collapse')} />
+            </svg>
+          </button>
           <ThemeToggle />
         </div>
       </div>
@@ -126,6 +140,9 @@ const isActive = (href: string) => {
 
 <style>
   .sidebar {
+    --sidebar-inset: 1.25rem;
+    --nav-row-height: 39px;
+    --nav-row-gap: 0.24rem;
     display: flex;
     flex-direction: column;
     gap: 1.35rem;
@@ -133,7 +150,7 @@ const isActive = (href: string) => {
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 1.75rem 1.25rem 1.35rem;
+    padding: 1.75rem var(--sidebar-inset) 1.35rem;
     border-right: 1px solid var(--border);
     background-color: var(--bg-sidebar);
   }
@@ -208,7 +225,8 @@ const isActive = (href: string) => {
     font-size: 12px;
     color: var(--text-muted);
     line-height: 1.4;
-    white-space: nowrap;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .mobile-actions {
@@ -275,7 +293,7 @@ const isActive = (href: string) => {
 
   .sidebar-body {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     flex: 1 1 auto;
     min-height: 0;
   }
@@ -286,22 +304,22 @@ const isActive = (href: string) => {
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    padding-right: 0.65rem;
+    /* Balance the sidebar's outer gutter against the divider. */
+    padding-right: var(--sidebar-inset);
     border-right: 1px solid var(--border);
   }
 
   .rail-top,
   .rail-bottom,
   .rail-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    place-items: center;
     gap: 0.45rem;
-    min-width: 38px;
   }
 
   .rail-top {
-    padding-top: 2px;
+    grid-auto-rows: minmax(var(--nav-row-height), auto);
+    gap: var(--nav-row-gap);
   }
 
   .rail-link {
@@ -314,7 +332,17 @@ const isActive = (href: string) => {
     border-radius: 10px;
     background: transparent;
     color: var(--text-muted);
+    cursor: pointer;
     transition: color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .layout-collapse,
+  :global(html[data-fullscreen]) .layout-expand {
+    display: none;
+  }
+
+  :global(html[data-fullscreen]) .layout-collapse {
+    display: inline;
   }
 
   .rail-link:hover {
@@ -326,6 +354,15 @@ const isActive = (href: string) => {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
+  }
+
+  .sidebar-rail :global(svg) {
+    width: 19px;
+    height: 19px;
+  }
+
+  .sidebar-rail :global(.lang-btn) {
+    font-size: 12px;
   }
 
   .sidebar-rail :global(.lang-btn),
@@ -349,20 +386,20 @@ const isActive = (href: string) => {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: var(--nav-row-gap);
   }
 
   .nav-link {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.58rem 0.65rem;
+    padding: 0.35rem 0.65rem;
     border-radius: 10px;
     color: var(--text-muted);
     font-size: 14px;
     font-weight: 500;
     line-height: 1.6;
-    min-height: 39px;
+    min-height: var(--nav-row-height);
     transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
   }
 
@@ -405,6 +442,46 @@ const isActive = (href: string) => {
     opacity: 1;
   }
 
+  /* Leave room for the longest translated label in the narrow two-column layout. */
+  @media (860px < width < 1050px) {
+    .sidebar {
+      --sidebar-inset: 0.5rem;
+    }
+
+    .nav {
+      padding-left: 0.375rem;
+    }
+
+    .nav-link {
+      gap: 0.375rem;
+      padding-inline: 0.5rem;
+    }
+  }
+
+  /* Keep the bottom controls reachable in short desktop windows. */
+  @media (width > 860px) and (height < 710px) {
+    .sidebar {
+      padding-block: 0.75rem;
+    }
+
+    .sidebar,
+    .sidebar-top {
+      gap: 0.75rem;
+    }
+  }
+
+  @media (width > 860px) and (height < 660px) {
+    .sidebar {
+      --nav-row-height: round(down, clamp(34px, 10dvh - 25px, 41px), 1px);
+      --nav-row-gap: clamp(2px, 3dvh - 15px, 0.3rem);
+    }
+
+    .rail-bottom,
+    .rail-controls {
+      gap: clamp(2px, 10dvh - 54px, 0.45rem);
+    }
+  }
+
   @media (max-width: 860px) {
     .sidebar {
       position: sticky;
@@ -425,7 +502,6 @@ const isActive = (href: string) => {
       gap: 0;
     }
 
-    .brand-text small,
     .search-trigger {
       display: none;
     }
@@ -457,8 +533,7 @@ const isActive = (href: string) => {
 
     .rail-top,
     .rail-bottom {
-      flex-direction: row;
-      padding-top: 0;
+      display: flex;
       min-width: 0;
       gap: 0.45rem;
     }
@@ -471,6 +546,30 @@ const isActive = (href: string) => {
       padding-left: 0;
     }
   }
+
+  @media (max-width: 420px) {
+    .sidebar {
+      padding-inline: 0.75rem;
+    }
+
+    .brand-row,
+    .brand {
+      gap: 0.375rem;
+    }
+
+    .brand-text strong {
+      font-size: clamp(1rem, 5vw, 1.125rem);
+    }
+
+    .brand-text small {
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .mobile-actions {
+      gap: 0.25rem;
+    }
+  }
 </style>
 
 <script>
@@ -480,6 +579,13 @@ const isActive = (href: string) => {
     (window as Record<string, unknown>)[FLAG] = true;
 
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const syncLayout = () => {
+      const full = document.documentElement.hasAttribute('data-fullscreen');
+      document.querySelector('[data-layout-toggle]')?.setAttribute('aria-pressed', String(full));
+    };
+    syncLayout();
+    document.addEventListener('astro:after-swap', syncLayout);
+
     const syncActiveNav = () => {
       const pathname = window.location.pathname.slice(base.length) || '/';
       document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
@@ -499,6 +605,16 @@ const isActive = (href: string) => {
     document.addEventListener('click', (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+
+      if (target.closest('[data-layout-toggle]')) {
+        const full = document.documentElement.toggleAttribute('data-fullscreen');
+        syncLayout();
+        try {
+          localStorage.setItem('simpleme-layout', full ? 'fullscreen' : 'windowed');
+        } catch {}
+        document.querySelector('[data-scroll-pane]')?.dispatchEvent(new CustomEvent('simpleme:layout-change', { bubbles: true }));
+        return;
+      }
 
       const btn = target.closest('[data-menu-toggle]');
       const nav = document.querySelector('[data-nav]');

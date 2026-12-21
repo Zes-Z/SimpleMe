@@ -143,7 +143,9 @@ const textFor = (text: ResourceText, lang: SimpleMeLanguage) =>
   }
 
   .resource-action {
-    display: inline-flex;
+    display: flex;
+    inline-size: fit-content;
+    margin-inline-start: auto;
     align-items: center;
     gap: 0.45rem;
     padding: 0.4rem 0.75rem;

@@ -147,6 +147,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     };
 
     document.addEventListener('simpleme:language-change', update);
+    pane?.addEventListener('simpleme:layout-change', onScroll);
     pane?.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     update();

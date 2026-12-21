@@ -32,9 +32,9 @@ export const siteConfig = {
     eyebrow: 'PERSONAL NOTES · TEXT ONLY',
     title: '写给某人的纯文字角落。',
     description: {
-      zh: '没有图片和复杂的组件。只有静静等待读者的 Markdown 文件，按时间静静排列。',
-      en: 'No images or complex components. Just Markdown files in chronological order, quietly waiting to be read.',
-      ja: '画像も複雑なコンポーネントもありません。時系列に並んだ Markdown ファイルが、静かに読者を待っています。',
+      zh: '只有静静等待读者的文字，按时间静静排列。',
+      en: 'Just words in chronological order, quietly waiting to be read.',
+      ja: '時系列に並んだ文字が、静かに読者を待っています。',
     },
   },
   /** 首页：置顶顺序范围为 1～pinnedCount，postCount 含置顶文章 */

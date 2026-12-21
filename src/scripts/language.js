@@ -151,6 +151,7 @@
   window.simplemeLanguage = { current, apply: (doc, lang) => apply(doc, lang), translate };
   stabilizeLayout();
   document.addEventListener('astro:after-swap', stabilizeLayout);
+  document.addEventListener('simpleme:layout-change', stabilizeLayout);
   let resizeFrame = 0;
   window.addEventListener('resize', () => {
     cancelAnimationFrame(resizeFrame);
