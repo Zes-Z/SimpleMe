@@ -1,7 +1,7 @@
 ---
 import PostText from './PostText.astro';
 import { withBase } from '../utils/url';
-import { formatDate, isNewPost, postDate, postLocales, type PostEntry } from '../utils/posts';
+import { formatDate, isNewPost, localizedPost, postDate, postLocales, type PostEntry } from '../utils/posts';
 
 interface Props {
   post: PostEntry;
@@ -27,9 +27,14 @@ const showNew = isNewPost(post);
 
       <h3 class="post-row-title"><PostText post={post} field="title" /></h3>
 
-      {postLocales.some(locale => post.translations[locale].data.description) && (
-        <p class="post-row-desc"><PostText post={post} field="description" /></p>
-      )}
+      {postLocales.map(locale => {
+        const description = localizedPost(post, locale).data.description?.trim();
+        return description && (
+          <p class="post-row-desc" data-content-lang={locale} lang={locale} translate="no">
+            <span>{description}</span>
+          </p>
+        );
+      })}
     </div>
 
     <span class="post-row-arrow" aria-hidden="true">→</span>
@@ -102,10 +107,14 @@ const showNew = isNewPost(post);
     font-size: 13.5px;
     line-height: 1.6;
     color: var(--text-muted);
+  }
+
+  .post-row-desc > span {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    overflow-wrap: anywhere;
   }
 
   .post-row-arrow {

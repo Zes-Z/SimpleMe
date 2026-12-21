@@ -96,9 +96,8 @@
       });
     }
   }
-  // Reserve enough space for the longest translation at the current viewport width.
-  // Measure all languages within one frame, so switching never clips text or moves cards.
-  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .post-row, .timeline-item, .filter-pill, .adjacent-card';
+  // Reserve space for translated controls and adjacent navigation. Post lists size to the active language.
+  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .filter-pill, .adjacent-card';
   function stabilizeLayout() {
     const lang = current();
     const main = document.querySelector('.site-main');

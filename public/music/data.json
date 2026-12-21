@@ -29,6 +29,12 @@
           "url": "./may/Charlie%20Landsborough%20-%20Auld%20Lang%20Syne.mp3"
         },
         {
+          "id": "may/Galen Crew - Sleepyhead.mp3",
+          "title": "Galen Crew - Sleepyhead",
+          "artist": "",
+          "url": "./may/Galen%20Crew%20-%20Sleepyhead.mp3"
+        },
+        {
           "id": "may/Jax - Like My Father.mp3",
           "title": "Jax - Like My Father",
           "artist": "",
@@ -70,13 +76,6 @@
           "title": "ヨルシカ - アルジャーノン",
           "artist": "",
           "url": "./may/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%20-%20%E3%82%A2%E3%83%AB%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8E%E3%83%B3.mp3"
-        },
-        {
-          "id": "may/レミオロメン - 粉雪.mp3",
-          "title": "レミオロメン - 粉雪",
-          "artist": "",
-          "url": "./may/%E3%83%AC%E3%83%9F%E3%82%AA%E3%83%AD%E3%83%A1%E3%83%B3%20-%20%E7%B2%89%E9%9B%AA.mp3",
-          "cover": "./may/cover.svg"
         },
         {
           "id": "may/尹美莱, Tiger JK, 비지 (Bizzy) - Angel.mp3",
