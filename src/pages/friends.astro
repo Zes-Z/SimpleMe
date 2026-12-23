@@ -5,6 +5,8 @@ import { friends } from '../utils/friends';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/markdown.css';
 const { page, variants } = await getPageTranslations('friends');
+// Count the same list that renders the first-section cards, not links in the exchange Markdown.
+const friendCount = friends.length;
 const empty = {
   zh: '这里还很安静，期待遇见更多朋友。',
   en: 'A quiet space, waiting for new friends.',
@@ -16,12 +18,12 @@ const empty = {
   {variants.map(({ locale, entry, Content }) => (
     <div lang={locale} data-content-lang={locale} class="friends-content" data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title}>
       <header class="page-head">
-        <p class="page-eyebrow">Links {friends.length} {friends.length === 1 ? 'friend' : 'friends'}</p>
+        <p class="page-eyebrow">Links {friendCount} {friendCount === 1 ? 'friend' : 'friends'}</p>
         <h1 class="page-title" translate="no">{entry.data.title}</h1>
         {entry.data.description && <p class="page-subtitle" translate="no">{entry.data.description}</p>}
       </header>
       {entry.data.intro && <p class="friends-intro" translate="no">{entry.data.intro}</p>}
-      {friends.length > 0 ? (
+      {friendCount > 0 ? (
         <ul class="friends-grid">
           {friends.map((friend) => (
             <li><FriendCard friend={friend} locale={locale} /></li>

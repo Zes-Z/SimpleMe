@@ -1,26 +1,38 @@
 ---
-import type { ResourceLink, ResourceText } from '../utils/resources';
+import { textFor, type ResourceLink, type ResourceSection } from '../utils/resources';
 import { withBase } from '../utils/url';
 
 interface Props {
   resource: ResourceLink;
   id: string;
+  kind?: ResourceSection['kind'];
 }
 
-const { resource: { label, href, description }, id } = Astro.props;
+const { resource: { label, href, description, icon, iconScale, cover }, id, kind = 'links' } = Astro.props;
+const thumbnail = icon ?? cover;
 const external = /^(?:https?:)?\/\//i.test(href);
 const address = external ? new URL(href, Astro.url).host.replace(/^www\./i, '') : href;
 const icons = withBase('/icon/resource.svg');
+const placeholder = `${icons}#${kind === 'projects' ? 'project' : 'bookmark'}`;
 const locales = ['zh', 'en', 'ja'] as const;
 const visit = { zh: '访问资源', en: 'Open resource', ja: 'リンクを開く' };
-const textFor = (text: ResourceText, lang: SimpleMeLanguage) =>
-  typeof text === 'string' ? text : text[lang] ?? text.zh;
 ---
 
 <details class="resource-card" translate="no">
   <summary class="resource-summary">
-    <span class="resource-mark" aria-hidden="true">
-      <svg width="21" height="21"><use href={`${icons}#bookmark`} /></svg>
+    <span class="resource-mark" aria-hidden="true" data-placeholder={thumbnail ? undefined : ""}>
+      {thumbnail ? (
+        <>
+          <!-- Inert until needed: the placeholder never occupies a second box or paints under a transparent logo. -->
+          <template><svg class="resource-glyph" width="21" height="21"><use href={placeholder} /></svg></template>
+          <img class:list={['resource-thumb', { 'resource-thumb--cover': !icon }]} src={withBase(thumbnail)}
+            style={icon && iconScale ? `--icon-scale: ${iconScale}` : undefined}
+            alt="" width="40" height="40" loading="lazy" decoding="async"
+            onerror="this.parentElement.setAttribute('data-placeholder', ''); this.replaceWith(this.previousElementSibling.content.cloneNode(true))" />
+        </>
+      ) : (
+        <svg class="resource-glyph" width="21" height="21"><use href={placeholder} /></svg>
+      )}
     </span>
     <span class="resource-heading">
       <strong id={`${id}-title`}>
@@ -32,6 +44,7 @@ const textFor = (text: ResourceText, lang: SimpleMeLanguage) =>
   </summary>
   <div class="resource-reveal">
     <div class="resource-content">
+      {cover && <img class="resource-cover" src={withBase(cover)} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
       {description && (
         <p>{locales.map(lang => <span lang={lang} data-content-lang={lang}>{textFor(description, lang)}</span>)}</p>
       )}
@@ -87,18 +100,24 @@ const textFor = (text: ResourceText, lang: SimpleMeLanguage) =>
 
   .resource-mark {
     display: grid;
-    place-items: center;
+    grid-template: 100% / 100%;
     flex: none;
     inline-size: 2.5rem;
     block-size: 2.5rem;
+    overflow: hidden;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-muted);
+  }
+  .resource-thumb { display: block; inline-size: 100%; block-size: 100%; }
+  .resource-thumb { object-fit: contain; transform: scale(var(--icon-scale, 1)); }
+  .resource-thumb--cover { object-fit: cover; }
+  .resource-glyph { place-self: center; }
+  .resource-mark[data-placeholder] {
+    background: var(--bg-muted);
     color: var(--text-muted);
     transition: background-color 200ms, color 200ms;
   }
-
-  .resource-card[open] .resource-mark {
-    background-color: var(--accent-soft);
+  .resource-card[open] .resource-mark[data-placeholder] {
+    background: var(--accent-soft);
     color: var(--accent-hover);
   }
 
@@ -133,6 +152,15 @@ const textFor = (text: ResourceText, lang: SimpleMeLanguage) =>
     margin-inline: 1rem;
     padding-block: 0.9rem 1rem;
     border-block-start: 1px solid var(--border);
+  }
+
+  .resource-cover {
+    display: block;
+    width: 100%;
+    max-height: 15rem;
+    object-fit: contain;
+    margin-bottom: 0.85rem;
+    border-radius: var(--radius-sm);
   }
 
   .resource-content p {

@@ -1,19 +1,40 @@
+/* Keep the existing Chinese/English serif letterforms for Western text only.
+   Full-width punctuation, kana and Han are left to the locale's own family.
+   Name the two faces separately so headings keep a real bold face when present. */
+@font-face {
+  font-family: 'SimpleMe Latin Serif';
+  src: local('NotoSerifSC-Regular'), local('Noto Serif SC Regular'), local('Noto Serif SC'),
+       local('SourceHanSerifSC-Regular'), local('Source Han Serif SC'), local('STSongti-SC-Regular');
+  font-weight: 400;
+  unicode-range: U+0000-036F, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2122, U+2C60-2C7F, U+A720-A7FF, U+AB30-AB6F;
+}
+
+@font-face {
+  font-family: 'SimpleMe Latin Serif';
+  src: local('NotoSerifSC-Bold'), local('Noto Serif SC Bold'),
+       local('SourceHanSerifSC-Bold'), local('Source Han Serif SC Bold'), local('STSongti-SC-Bold');
+  font-weight: 700;
+  unicode-range: U+0000-036F, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2122, U+2C60-2C7F, U+A720-A7FF, U+AB30-AB6F;
+}
+
 :root {
-  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, var(--font-ja, monospace);
+  --font-cjk-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC';
+  --font-cjk-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei';
+  --font-serif: 'SimpleMe Latin Serif', Georgia, 'Times New Roman', 'Liberation Serif', 'Noto Serif', 'DejaVu Serif', var(--font-cjk-serif), serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, 'Liberation Sans', var(--font-cjk-sans), sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, var(--font-ja-sans, monospace), monospace;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 9px;
 }
 
-/* Measure translated headings in the same typeface used for reading. */
+/* The language switch (including its layout measurements) changes only CJK fallbacks. */
 html[lang='ja']:not([data-measure-lang]),
 html[data-measure-lang='ja'] {
-  --font-ja: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif;
-  --font-sans: var(--font-ja);
-  --font-serif: var(--font-ja);
+  --font-ja-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo;
+  --font-cjk-sans: var(--font-ja-sans);
+  --font-cjk-serif: 'Noto Serif JP', 'Source Han Serif JP', 'Hiragino Mincho ProN', 'YuMincho', 'Yu Mincho';
 }
 
 *,

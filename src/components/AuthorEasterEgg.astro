@@ -53,7 +53,14 @@ import '../styles/markdown.css';
     en: { title: 'About the author', loading: 'Opening a little surprise…', empty: 'This story is still being written.', error: 'Could not load this story. Please try again.', retry: 'Retry', close: 'Close' },
     ja: { title: '作者について', loading: '小さな秘密を開いています…', empty: 'この物語はまだ執筆中です。', error: '読み込めませんでした。もう一度お試しください。', retry: '再試行', close: '閉じる' },
   };
-  let request: AbortController | undefined;
+  type Visit = {
+    controller: AbortController;
+    stories: Map<Locale, Promise<string>>;
+    revision: number;
+    shown?: Locale;
+    empty?: boolean;
+  };
+  let visit: Visit | undefined;
   let pressTimer: ReturnType<typeof setTimeout> | undefined;
   let pressOrigin: { x: number; y: number; id: number } | undefined;
   let clicks: number[] = [];
@@ -61,14 +68,34 @@ import '../styles/markdown.css';
   const dialog = () => document.querySelector<HTMLDialogElement>('[data-author-dialog]');
   const locale = (): Locale => document.documentElement.lang === 'en' ? 'en' : document.documentElement.lang === 'ja' ? 'ja' : 'zh';
 
+  // Cache only for this opening: switching back is instant, but reopening revalidates the files.
+  function story(state: Visit, lang: Locale, source: URL): Promise<string> {
+    const cached = state.stories.get(lang);
+    if (cached) return cached;
+    const pending = (async () => {
+      const [response, { renderAuthorMarkdown }] = await Promise.all([
+        fetch(new URL(`${lang}.md`, source), { signal: state.controller.signal, cache: 'no-cache' }),
+        import('../scripts/author-markdown'),
+      ]);
+      if (!response.ok) throw new Error(`Markdown: ${response.status}`);
+      if (response.headers.get('content-type')?.includes('text/html')) throw new Error('Expected Markdown');
+      return renderAuthorMarkdown(await response.text());
+    })();
+    state.stories.set(lang, pending);
+    // A failed prefetch must not poison a later switch or an explicit retry.
+    void pending.catch(() => state.stories.delete(lang));
+    return pending;
+  }
+
   async function load() {
     const modal = dialog();
-    if (!modal?.open) return;
-    request?.abort();
-    const controller = new AbortController();
-    request = controller;
+    const state = visit;
+    if (!modal?.open || !state) return;
+    const revision = ++state.revision;
+    const active = () => visit === state && state.revision === revision && modal.open;
     const lang = locale();
     const text = labels[lang];
+    const source = new URL(modal.dataset.source!, location.origin);
     const body = modal.querySelector<HTMLElement>('[data-author-body]')!;
     const status = modal.querySelector<HTMLElement>('[data-author-status]')!;
     const reading = modal.querySelector<HTMLElement>('[data-author-reading]')!;
@@ -77,22 +104,15 @@ import '../styles/markdown.css';
     modal.querySelector('[data-author-close]')!.setAttribute('aria-label', text.close);
     retry.textContent = text.retry;
     retry.hidden = true;
-    body.replaceChildren();
-    status.textContent = text.loading;
+    // Keep the current story, including its empty state, until the new one can replace it in one paint.
+    status.textContent = !state.shown ? text.loading : state.empty ? labels[state.shown].empty : '';
     reading.setAttribute('aria-busy', 'true');
     try {
-      const source = new URL(modal.dataset.source!, location.origin);
-      // Revalidate on every opening: the author may have filled an empty draft
-      // since the previous visit, including during Astro's client navigation.
-      const [response, { renderAuthorMarkdown }] = await Promise.all([
-        fetch(new URL(`${lang}.md`, source), { signal: controller.signal, cache: 'no-cache' }),
-        import('../scripts/author-markdown'),
-      ]);
-      if (!response.ok) throw new Error(`Markdown: ${response.status}`);
-      // A missing static file can be served as an HTML fallback by some hosts.
-      if (response.headers.get('content-type')?.includes('text/html')) throw new Error('Expected Markdown');
-      const html = renderAuthorMarkdown(await response.text());
-      if (controller.signal.aborted || !modal.open) return;
+      const html = await story(state, lang, source);
+      if (!active()) return;
+      const first = !state.shown;
+      const extent = reading.scrollHeight - reading.clientHeight;
+      const progress = !first && extent > 0 ? reading.scrollTop / extent : 0;
       body.innerHTML = html;
       body.lang = lang === 'zh' ? 'zh-CN' : lang;
       body.querySelectorAll('pre').forEach(pre => pre.classList.add('astro-code'));
@@ -103,23 +123,35 @@ import '../styles/markdown.css';
           if (value && !value.startsWith('#')) element.setAttribute(attr, new URL(value, source).href);
         }
       });
+      state.shown = lang;
+      state.empty = !html;
       status.textContent = html ? '' : text.empty;
-      reading.scrollTop = 0;
+      reading.scrollTop = progress * (reading.scrollHeight - reading.clientHeight);
       document.dispatchEvent(new CustomEvent('simpleme:content-loaded'));
+      if (first) for (const other of ['zh', 'en', 'ja'] as const) {
+        if (other !== lang) void story(state, other, source).catch(() => {});
+      }
     } catch (error) {
-      if (controller.signal.aborted) return;
+      if (!active()) return;
       console.error('Could not open the author story:', error);
       status.textContent = text.error;
       retry.hidden = false;
     } finally {
-      if (request === controller) reading.setAttribute('aria-busy', 'false');
+      if (active()) reading.setAttribute('aria-busy', 'false');
     }
   }
 
+  function endVisit() {
+    visit?.controller.abort();
+    visit = undefined;
+  }
   function open() {
     const modal = dialog();
     if (!modal || modal.open) return;
     clicks = [];
+    endVisit();
+    visit = { controller: new AbortController(), stories: new Map(), revision: 0 };
+    modal.querySelector('[data-author-body]')!.replaceChildren();
     modal.showModal();
     void load();
   }
@@ -158,7 +190,9 @@ import '../styles/markdown.css';
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) modal.close();
     }
   });
-  document.addEventListener('close', event => { if (event.target === dialog()) request?.abort(); }, true);
+  document.addEventListener('close', event => {
+    if (event.target === dialog() && !dialog()?.open) endVisit();
+  }, true);
   document.addEventListener('simpleme:language-change', () => { void load(); });
-  document.addEventListener('astro:before-swap', () => { cancelPress(); clicks = []; request?.abort(); dialog()?.close(); });
+  document.addEventListener('astro:before-swap', () => { cancelPress(); clicks = []; endVisit(); dialog()?.close(); });
 </script>

@@ -110,19 +110,6 @@ export function groupPostsByYear(posts: PostEntry[]): { year: number; posts: Pos
     .map(([year, items]) => ({ year, posts: items }));
 }
 
-/** 获取上一篇（较新）与下一篇（较旧）文章 */
-export function getAdjacentPosts(
-  posts: PostEntry[],
-  currentId: string,
-): { prev?: PostEntry; next?: PostEntry } {
-  const idx = posts.findIndex((p) => p.id === currentId);
-  if (idx === -1) return {};
-  return {
-    prev: idx > 0 ? posts[idx - 1] : undefined,
-    next: idx < posts.length - 1 ? posts[idx + 1] : undefined,
-  };
-}
-
 /** 将 Markdown 转为纯文本摘要（用于全文搜索索引） */
 export function stripMarkdown(md: string): string {
   return md

@@ -21,13 +21,12 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ base: './src/content', pattern: '{about,friends,links}/*.md' }),
+  loader: glob({ base: './src/content', pattern: '{about,friends}/*.md' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
     updated: z.coerce.date().optional(),
     intro: z.string().optional(),
-    empty: z.string().optional(),
   }),
 });
 

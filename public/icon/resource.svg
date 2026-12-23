@@ -2,6 +2,9 @@
   <symbol id="bookmark" viewBox="0 0 20 20">
     <path d="M5 3.75A1.25 1.25 0 0 1 6.25 2.5h7.5A1.25 1.25 0 0 1 15 3.75V17.5l-5-3.25-5 3.25z"/>
   </symbol>
+  <symbol id="project" viewBox="0 0 20 20">
+    <path d="M2.75 6.25a1 1 0 0 1 1-1H8l1.5 1.5h6.75a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3.75a1 1 0 0 1-1-1z"/>
+  </symbol>
   <symbol id="chevron" viewBox="0 0 20 20">
     <path d="m5 8 5 5 5-5"/>
   </symbol>

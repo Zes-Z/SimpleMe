@@ -1,24 +1,114 @@
 [
   {
-    "label": "Cult UI · Expandable",
-    "href": "https://www.cult-ui.com/docs/components/expandable",
-    "description": {
-      "zh": "会议、商品和天气卡片的原位展开示例，附组件源码。",
-      "en": "Meeting, product, and weather cards show how details unfold in place. Includes the component source.",
-      "ja": "会議・商品・天気のカードを例に、その場で詳細を開く動きと実装を紹介しています。"
-    }
+    "title": {
+      "zh": "VibeCoding 项目",
+      "en": "VibeCoding Projects",
+      "ja": "VibeCoding プロジェクト"
+    },
+    "kind": "projects",
+    "items": [
+      {
+        "label": "ZesBlog",
+        "order": 10,
+        "pinned": false,
+        "href": "https://github.com/Zes-Z/Zes-Z.github.io",
+        "description": {
+          "zh": "一份内容，多套 Astro 主题，共用组件、依赖与部署。",
+          "en": "One content library for multiple Astro themes, with shared components, dependencies and deployment.",
+          "ja": "複数の Astro テーマで、コンテンツ・コンポーネント・依存関係・デプロイを共有。"
+        },
+        "icon": "/resources/projects/zesblog.ico",
+        "cover": "/resources/projects/zesblog-cover.webp"
+      },
+      {
+        "label": "ZsPlayer",
+        "order": 20,
+        "pinned": false,
+        "href": "https://github.com/Zes-Z/zsplayer",
+        "description": {
+          "zh": "基于原生 Web Component 的轻量音乐播放器，无框架与运行时依赖。",
+          "en": "A lightweight native Web Component music player with no framework or runtime dependencies.",
+          "ja": "フレームワークや実行時依存を持たない、Web Component の軽量音楽プレイヤー。"
+        },
+        "icon": "/resources/projects/zsplayer.svg",
+        "cover": "/resources/projects/zsplayer-cover.webp"
+      },
+      {
+        "label": "SimpleMe",
+        "order": 30,
+        "pinned": false,
+        "href": "https://github.com/Zes-Z/SimpleMe",
+        "description": {
+          "zh": "以头像和 Markdown 文章为中心的极简 Astro 博客。",
+          "en": "A minimal Astro blog centered on avatars and Markdown writing.",
+          "ja": "アバターと Markdown の記事を中心にした、ミニマルな Astro ブログ。"
+        },
+        "icon": "/avatar.jpg",
+        "cover": "/resources/projects/simpleme-cover.webp"
+      },
+      {
+        "label": "Daily Up",
+        "order": 40,
+        "pinned": false,
+        "href": "https://github.com/Zes-Z/QtCreator/tree/main/DailyUp",
+        "description": {
+          "zh": "本地存储的桌面每日任务清单，让每天的进度清晰可见。",
+          "en": "A local desktop checklist that makes daily progress easy to follow.",
+          "ja": "日々の進捗を見渡せる、ローカル保存のデスクトップ用タスクリスト。"
+        },
+        "icon": "/resources/projects/dailyup.png",
+        "iconScale": 1.23,
+        "cover": "/resources/projects/dailyup-cover.webp"
+      },
+      {
+        "label": "DayBook",
+        "order": 50,
+        "pinned": false,
+        "href": "https://github.com/Zes-Z/QtCreator/tree/main/DayBook",
+        "description": {
+          "zh": "本地优先的桌面记账应用，集中管理收支、账户与分类预算。",
+          "en": "A local-first desktop app for tracking income, expenses, accounts and category budgets.",
+          "ja": "収支・口座・カテゴリ別予算をまとめて管理する、ローカル優先の家計簿アプリ。"
+        },
+        "icon": "/resources/projects/daybook.png",
+        "iconScale": 1.21,
+        "cover": "/resources/projects/daybook-cover.webp"
+      }
+    ]
   },
   {
-    "label": {
-      "zh": "纯文字博客的写作约定",
-      "en": "Writing conventions for a text-only blog",
-      "ja": "テキストブログの執筆ルール"
+    "title": {
+      "zh": "网页与参考",
+      "en": "Links & References",
+      "ja": "ウェブと参考資料"
     },
-    "href": "/posts/纯文字博客的写作约定/",
-    "description": {
-      "zh": "本站的 Markdown 文件组织方式与排版示例。",
-      "en": "How this blog organizes Markdown files, with examples of supported formatting.",
-      "ja": "このブログの Markdown ファイル構成と、対応する書式の例を紹介します。"
-    }
+    "items": [
+      {
+        "label": "Cult UI · Expandable",
+        "order": 10,
+        "pinned": false,
+        "href": "https://www.cult-ui.com/docs/components/expandable",
+        "description": {
+          "zh": "会议、商品和天气卡片的原位展开示例，附组件源码。",
+          "en": "Meeting, product, and weather cards show how details unfold in place. Includes the component source.",
+          "ja": "会議・商品・天気のカードを例に、その場で詳細を開く動きと実装を紹介しています。"
+        }
+      },
+      {
+        "label": {
+          "zh": "纯文字博客的写作约定",
+          "en": "Writing conventions for a text-only blog",
+          "ja": "テキストブログの執筆ルール"
+        },
+        "order": 20,
+        "pinned": false,
+        "href": "/posts/纯文字博客的写作约定/",
+        "description": {
+          "zh": "本站的 Markdown 文件组织方式与排版示例。",
+          "en": "How this blog organizes Markdown files, with examples of supported formatting.",
+          "ja": "このブログの Markdown ファイル構成と、対応する書式の例を紹介します。"
+        }
+      }
+    ]
   }
 ]

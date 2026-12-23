@@ -6,7 +6,6 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import AdjacentNav from '../../components/AdjacentNav.astro';
 import {
   formatDate,
-  getAdjacentPosts,
   getPublishedPosts,
   postDate,
   readingStats,
@@ -17,19 +16,19 @@ import '../../styles/markdown.css';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, prev: posts[index - 1], next: posts[index + 1] },
   }));
 }
 
 interface Props {
   post: PostEntry;
+  prev?: PostEntry;
+  next?: PostEntry;
 }
 
-const { post } = Astro.props;
-const allPosts = await getPublishedPosts();
-const { prev, next } = getAdjacentPosts(allPosts, post.id);
+const { post, prev, next } = Astro.props;
 const variants = await Promise.all(postLocales.map(async locale => {
   const entry = localizedPost(post, locale);
   return { locale, entry, ...await render(entry), stats: readingStats(entry.body) };

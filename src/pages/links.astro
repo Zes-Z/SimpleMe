@@ -1,38 +1,88 @@
 ---
 import ResourceCard from '../components/ResourceCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPageTranslations } from '../utils/pages';
-import { resources } from '../utils/resources';
-import '../styles/markdown.css';
+import { resourceSections, resources, textFor } from '../utils/resources';
 
-const { page, variants } = await getPageTranslations('links');
+const pageCopy = {
+  zh: { title: '资源', description: '收藏的网页、参考资料与 VibeCoding 小项目。', empty: '暂无内容。' },
+  en: { title: 'Resources', description: 'Collected links, references, and VibeCoding projects.', empty: 'Nothing here yet.' },
+  ja: { title: 'リンク集', description: 'ウェブ上の参考資料と、制作した VibeCoding プロジェクト。', empty: 'まだ項目がありません。' },
+} as const;
+const locales = ['zh', 'en', 'ja'] as const;
 const count = resources.length;
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description}>
-  {variants.map(({ locale, entry, Content }) => (
-    <div lang={locale} data-content-lang={locale} data-page-title={entry.data.title} data-page-description={entry.data.description ?? entry.data.title} translate="no">
-      <header class="page-head">
-        <p class="page-eyebrow">Resources {count} {count === 1 ? 'link' : 'links'}</p>
-        <h1 class="page-title">{entry.data.title}</h1>
-        {entry.data.description && <p class="page-subtitle">{entry.data.description}</p>}
-      </header>
+<BaseLayout title={pageCopy.zh.title} description={pageCopy.zh.description}>
+  {locales.map((locale) => {
+    const copy = pageCopy[locale];
+    return (
+      <div lang={locale} data-content-lang={locale} data-page-title={copy.title} data-page-description={copy.description} translate="no">
+        <header class="page-head">
+          <p class="page-eyebrow">Resources {count} {count === 1 ? 'item' : 'items'}</p>
+          <h1 class="page-title">{copy.title}</h1>
+          <p class="page-subtitle">{copy.description}</p>
+        </header>
+      </div>
+    );
+  })}
 
-      {entry.body?.trim() && <article class="markdown-body"><Content /></article>}
-      {count === 0 && entry.data.empty && <p class="resource-empty">{entry.data.empty}</p>}
-    </div>
-  ))}
-  {count > 0 && (
-    <ul class="resource-list" role="list">
-      {resources.map((resource, index) => (
-        <li><ResourceCard resource={resource} id={`resource-${index}`} /></li>
-      ))}
-    </ul>
+  {resourceSections.length > 0 ? (
+    resourceSections.map((section, sectionIndex) => (
+      <section class="resource-section">
+        {locales.map((locale) => (
+          <h2 class="resource-section-title" lang={locale} data-content-lang={locale} translate="no">
+            {textFor(section.title, locale)}
+          </h2>
+        ))}
+        {section.description && locales.map((locale) => (
+          <p class="resource-section-desc" lang={locale} data-content-lang={locale} translate="no">
+            {textFor(section.description!, locale)}
+          </p>
+        ))}
+        {section.items.length > 0 ? (
+          <ul class="resource-list" role="list">
+            {section.items.map((resource, itemIndex) => (
+              <li><ResourceCard resource={resource} kind={section.kind} id={`resource-${sectionIndex}-${itemIndex}`} /></li>
+            ))}
+          </ul>
+        ) : (
+          locales.map((locale) => (
+            <p class="resource-empty" lang={locale} data-content-lang={locale} translate="no">
+              {section.empty ? textFor(section.empty, locale) : pageCopy[locale].empty}
+            </p>
+          ))
+        )}
+      </section>
+    ))
+  ) : (
+    locales.map((locale) => (
+      <p class="resource-empty" lang={locale} data-content-lang={locale} translate="no">{pageCopy[locale].empty}</p>
+    ))
   )}
 </BaseLayout>
 
 <style>
-  .markdown-body { margin-block-end: 1.25rem; }
+  .resource-section + .resource-section {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .resource-section-title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+
+  .resource-section-desc {
+    margin: -0.25rem 0 1rem;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
 
   .resource-list {
     display: grid;
@@ -46,7 +96,17 @@ const count = resources.length;
 
   .resource-empty {
     margin: 0;
-    font-size: 14px;
-    color: var(--text-muted);
+    padding: 1.5rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-faint);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 560px) {
+    .resource-list {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

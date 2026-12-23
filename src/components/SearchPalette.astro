@@ -168,6 +168,8 @@
 </style>
 
 <script>
+  import { withBase } from '../utils/url';
+
   interface SearchTranslation {
     title: string;
     description: string;
@@ -182,7 +184,7 @@
   }
   type SearchResult = SearchEntry & SearchTranslation;
 
-  let cache: SearchEntry[] | null = null;
+  let indexRequest: Promise<SearchEntry[]> | undefined;
   let selectedIndex = 0;
   let currentMatches: SearchResult[] = [];
 
@@ -193,16 +195,18 @@
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;');
 
-  async function loadIndex(): Promise<SearchEntry[]> {
-    if (cache) return cache;
-    try {
-      const res = await fetch(`${import.meta.env.BASE_URL}search-index.json`);
-      if (!res.ok) return [];
-      cache = (await res.json()) as SearchEntry[];
-      return cache;
-    } catch {
-      return [];
-    }
+  function loadIndex(): Promise<SearchEntry[]> {
+    return indexRequest ??= fetch(withBase('/search-index.json'))
+      .then(async response => {
+        if (!response.ok) throw new Error(`Search index: ${response.status}`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error('Invalid search index');
+        return entries as SearchEntry[];
+      })
+      .catch(() => {
+        indexRequest = undefined; // A later input or reopening can retry.
+        return [];
+      });
   }
 
   function getElements() {

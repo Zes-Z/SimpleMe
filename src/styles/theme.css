@@ -6,13 +6,6 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces — pale blue tint (imiles.me aurora canvas) */
-  --bg-canvas: oklch(95.8% 0.012 240);
-  --bg-canvas-gradient: linear-gradient(135deg, oklch(99% 0.003 240) 0%, oklch(95.8% 0.012 240) 52%, oklch(93.5% 0.025 265) 100%);
-  --bg-surface: oklch(99.2% 0.004 240);
-  --bg-sidebar: oklch(97.8% 0.008 240);
-  --bg-muted: oklch(94.5% 0.014 240);
-
   /* Ink */
   --text-title: oklch(14.5% 0 0);
   --text-body: oklch(24% 0 0);

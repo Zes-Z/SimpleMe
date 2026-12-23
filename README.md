@@ -13,8 +13,8 @@ pnpm dev
 
 ## 修改内容
 
-- 站点名字、介绍和头像列表：`src/site.ts`
-- 头像图片：`public/avatars/`；替换图片后同步修改 `src/site.ts` 的路径和替代文字
+- 站点名字、介绍、导航与主题配置：根目录的 `SiteConfig.ts`
+- 左上角主头像：`public/avatar.jpg`；友链头像放在 `public/avatar/`，由 `src/content/friends.json` 对应朋友的 `avatar` 字段引用。
 - 文章：每篇文章使用一个目录，三个语言版本放在同一目录中：
 
 ```text
@@ -77,13 +77,28 @@ draft: false
 
 JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Markdown 的元数据提供。每项使用 `name`、`desc`、`link` 和可选的 `avatar`，语言键为 `zh/en/ja`。
 
+页头的朋友数量只取第一区的朋友卡片数；下面交换链接说明里的网址不参与计数。
+
 例如 `avatar: "/avatar/name.jpg"` 对应 `public/avatar/name.jpg`。头像留空或加载失败时显示站名首字母，本地头像路径会自动适配 GitHub Pages 的 `/SimpleMe/` 前缀。
 
 ## 资源
 
-在 `src/content/links.json` 中按展示顺序添加资源。每项填写 `label` 和 `href`，可选填 `description`。名称和简介可以用字符串，也可以用三语对象，缺少英日译文时显示中文。链接支持 HTTP/HTTPS 网址和以 `/` 开头的站内路径。
+在 `src/content/links.json` 中按展示顺序配置资源分区。每个分区包含 `title`（分区标题）、可选的 `description` / `empty`，以及 `items` 数组；每项填写 `label` 和 `href`，可选填 `description`。文案都可以用字符串或三语对象，缺少英日译文时显示中文。链接支持 HTTP/HTTPS 网址和以 `/` 开头的站内路径。
 
-`src/content/links/{zh,en,ja}.md` 管理各语言的标题、摘要和空列表提示。写在题头下方的 Markdown 正文会显示在卡片列表上方。
+分区按数组顺序显示：先是 VibeCoding 项目，其次是网页与参考。两个分区内的每个条目都可设 `"pinned": true` 置顶，也可设整数 `"order": 10` 排序。先显示置顶项；在各自组内，数字越小越靠前，没有 `order` 的排在有编号的后面。排序值相同或都没有编号时，保持 JSON 中的先后顺序。
+
+项目分区设置 `"kind": "projects"`。可将图片放入 `public/resources/projects/`，在对应项目上填写以下可选字段（路径不含 `public` 或部署前缀）：
+
+```json
+{
+  "icon": "/resources/projects/zsplayer.svg",
+  "cover": "/resources/projects/zsplayer-cover.webp"
+}
+```
+
+`icon` 显示在卡片标题旁，`cover` 在展开后显示完整贴图。仅设置 `cover` 时也会用它作为缩略图。图标默认等比适配；如果应用图标自带透明边距，可按需设 `"iconScale": 1.2`（1 到 2 倍，只影响卡片缩略图，不改原文件或封面）。支持本地 SVG、PNG、JPEG、WebP、AVIF、GIF 和 ICO。没有可用缩略图时，项目显示文件夹，普通链接仍显示书签。
+
+页面的三语主标题、摘要和默认空列表提示在 `src/pages/links.astro` 中维护。
 
 ## 简历
 
@@ -97,7 +112,7 @@ JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Ma
 
 彩蛋正文可以直接使用 Markdown（可选的 YAML 题头不会显示），图片可以放在同一目录并使用相对路径。浮层内可切换语言，空文件显示待写提示，加载失败提供重试。触发和展示逻辑位于 `src/components/AuthorEasterEgg.astro`，解析逻辑位于 `src/scripts/author-markdown.ts`。
 
-每次打开都会重新校验 Markdown 文件，避免先打开空稿后一直显示旧内容。开发环境将 `micromark` 加入 Vite 的 `optimizeDeps.include`，处理其 CommonJS 依赖；解析器仍只在浏览器触发彩蛋时加载。
+每次打开都会重新校验 Markdown 文件。首篇显示后才预载另两种语言；切换时旧正文保留到译文就绪，并保持相对阅读位置。关闭后释放这次的缓存，下次打开能读到更新后的稿件。开发环境将 `micromark` 加入 Vite 的 `optimizeDeps.include`，处理其 CommonJS 依赖；解析器仍只在浏览器触发彩蛋时加载。
 
 ## 音乐
 
