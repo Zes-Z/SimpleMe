@@ -4,9 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { resourceSections, resources, textFor } from '../utils/resources';
 
 const pageCopy = {
-  zh: { title: '资源', description: '收藏的网页、参考资料与 VibeCoding 小项目。', empty: '暂无内容。' },
-  en: { title: 'Resources', description: 'Collected links, references, and VibeCoding projects.', empty: 'Nothing here yet.' },
-  ja: { title: 'リンク集', description: 'ウェブ上の参考資料と、制作した VibeCoding プロジェクト。', empty: 'まだ項目がありません。' },
+  zh: { title: '资源', description: '收藏的网页、学习资料与 VibeCoding 小项目。', empty: '暂无内容。' },
+  en: { title: 'Resources', description: 'Collected web links, learning resources, and small VibeCoding projects.', empty: 'Nothing here yet.' },
+  ja: { title: 'リンク集', description: 'お気に入りのウェブサイトや学習資料、VibeCoding で制作した小規模なプロジェクト。', empty: 'まだ項目がありません。' },
 } as const;
 const locales = ['zh', 'en', 'ja'] as const;
 const count = resources.length;
@@ -85,13 +85,34 @@ const count = resources.length;
   }
 
   .resource-list {
+    --card-gap: 0.875rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 0.875rem;
+    gap: var(--card-gap);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Independent desktop stacks, with the same DOM, tab order and mobile order. */
+  @media (width > 560px) {
+    .resource-list[data-stacked] {
+      position: relative;
+      block-size: var(--stack-height);
+    }
+
+    .resource-list[data-stacked] > li {
+      position: absolute;
+      inline-size: calc((100% - var(--card-gap)) / 2);
+      inset-block-start: var(--stack-y);
+      inset-inline-start: 0;
+    }
+
+    .resource-list[data-stacked] > li:nth-child(even) {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+    }
   }
 
   .resource-empty {
@@ -110,3 +131,32 @@ const count = resources.length;
     }
   }
 </style>
+
+<script>
+  // Preserve sorted row-major markup. Each lane advances only by its own card heights.
+  function bindResourceStacks() {
+    if (!('ResizeObserver' in window)) return;
+    const desktop = matchMedia('(width > 560px)');
+    const observer = new ResizeObserver(entries => {
+      if (!desktop.matches) return;
+      const lists = new Set(entries.map(({ target }) => target.parentElement!));
+      for (const list of lists) {
+        const items = Array.from(list.children) as HTMLElement[];
+        const heights = items.map(item => item.getBoundingClientRect().height);
+        const gap = parseFloat(getComputedStyle(list).rowGap);
+        const nextY = [0, 0];
+        items.forEach((item, i) => {
+          const lane = i % 2;
+          item.style.setProperty('--stack-y', nextY[lane] + 'px');
+          nextY[lane] += heights[i] + gap;
+        });
+        list.style.setProperty('--stack-height', (Math.max(...nextY) - gap) + 'px');
+        list.dataset.stacked = '';
+      }
+    });
+    document.querySelectorAll('.resource-list > li').forEach(item => observer.observe(item));
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', bindResourceStacks);
+</script>

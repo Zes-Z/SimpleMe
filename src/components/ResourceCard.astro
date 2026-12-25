@@ -27,7 +27,7 @@ const visit = { zh: '访问资源', en: 'Open resource', ja: 'リンクを開く
           <template><svg class="resource-glyph" width="21" height="21"><use href={placeholder} /></svg></template>
           <img class:list={['resource-thumb', { 'resource-thumb--cover': !icon }]} src={withBase(thumbnail)}
             style={icon && iconScale ? `--icon-scale: ${iconScale}` : undefined}
-            alt="" width="40" height="40" loading="lazy" decoding="async"
+            alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy={icon && /^https:\/\//i.test(icon) ? "no-referrer" : undefined}
             onerror="this.parentElement.setAttribute('data-placeholder', ''); this.replaceWith(this.previousElementSibling.content.cloneNode(true))" />
         </>
       ) : (

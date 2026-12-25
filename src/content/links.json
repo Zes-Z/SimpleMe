@@ -8,8 +8,8 @@
     "kind": "projects",
     "items": [
       {
-        "label": "ZesBlog",
-        "order": 10,
+        "label": "zsblog",
+        "order": 1,
         "pinned": false,
         "href": "https://github.com/Zes-Z/Zes-Z.github.io",
         "description": {
@@ -22,7 +22,7 @@
       },
       {
         "label": "ZsPlayer",
-        "order": 20,
+        "order": 2,
         "pinned": false,
         "href": "https://github.com/Zes-Z/zsplayer",
         "description": {
@@ -34,21 +34,8 @@
         "cover": "/resources/projects/zsplayer-cover.webp"
       },
       {
-        "label": "SimpleMe",
-        "order": 30,
-        "pinned": false,
-        "href": "https://github.com/Zes-Z/SimpleMe",
-        "description": {
-          "zh": "以头像和 Markdown 文章为中心的极简 Astro 博客。",
-          "en": "A minimal Astro blog centered on avatars and Markdown writing.",
-          "ja": "アバターと Markdown の記事を中心にした、ミニマルな Astro ブログ。"
-        },
-        "icon": "/avatar.jpg",
-        "cover": "/resources/projects/simpleme-cover.webp"
-      },
-      {
         "label": "Daily Up",
-        "order": 40,
+        "order": 3,
         "pinned": false,
         "href": "https://github.com/Zes-Z/QtCreator/tree/main/DailyUp",
         "description": {
@@ -62,7 +49,7 @@
       },
       {
         "label": "DayBook",
-        "order": 50,
+        "order": 4,
         "pinned": false,
         "href": "https://github.com/Zes-Z/QtCreator/tree/main/DayBook",
         "description": {
@@ -78,37 +65,269 @@
   },
   {
     "title": {
-      "zh": "网页与参考",
-      "en": "Links & References",
-      "ja": "ウェブと参考資料"
+      "zh": "网络资源",
+      "en": "Online Resources",
+      "ja": "オンラインリソース"
+    },
+    "items": [
+      {
+        "label": "Dropbox",
+        "order": 1,
+        "pinned": false,
+        "href": "https://www.dropbox.com/",
+        "description": {
+          "zh": "用于文件云端存储、跨设备同步与共享。",
+          "en": "Cloud storage, cross-device file synchronization, and sharing.",
+          "ja": "ファイルのクラウド保存、デバイス間の同期、共有ができるサービス。"
+        },
+        "icon": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico"
+      },
+      {
+        "label": "Koofr",
+        "order": 2,
+        "pinned": false,
+        "href": "https://koofr.eu/",
+        "description": {
+          "zh": "整合多个云存储账户，支持文件管理、同步与共享。",
+          "en": "Manage, synchronize, and share files across connected cloud storage accounts.",
+          "ja": "複数のクラウドストレージを連携し、ファイルの管理・同期・共有ができるサービス。"
+        },
+        "icon": "https://koofr.eu/favicon.ico"
+      },
+      {
+        "label": "Z-Library",
+        "order": 3,
+        "pinned": false,
+        "href": "https://z-library.sk/",
+        "description": {
+          "zh": "电子书与书目信息检索平台，使用时请遵守版权规定。",
+          "en": "An ebook and bibliographic search platform; respect copyright when using it.",
+          "ja": "電子書籍や書誌情報の検索サイト。利用時は著作権に留意してください。"
+        },
+        "icon": "https://z-library.sk/favicon.ico"
+      },
+      {
+        "label": {
+          "zh": "刮擦全息：无需激光的手绘全息图",
+          "en": "Holography without Lasers: Hand-drawn Holograms",
+          "ja": "レーザーを使わないホログラフィ：手描きホログラム"
+        },
+        "order": 4,
+        "pinned": false,
+        "href": "https://amasci.com/amateur/holo1.html",
+        "description": {
+          "zh": "介绍如何利用亚克力板上圆弧形划痕的光反射，形成具有立体感的虚像。",
+          "en": "Explains how light reflected from arc-shaped scratches on acrylic can create a three-dimensional-looking virtual image.",
+          "ja": "アクリル板に刻んだ円弧状の傷による光の反射を利用し、立体的に見える虚像を作る仕組みを紹介する。"
+        },
+        "icon": "https://amasci.com/favicon.ico"
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "编程学习",
+      "en": "Coding Learning",
+      "ja": "プログラミング学習"
+    },
+    "items": [
+      {
+        "label": "Standard C++",
+        "order": 1,
+        "pinned": false,
+        "href": "https://isocpp.org/",
+        "description": {
+          "zh": "ISO C++ 基金会的网站，提供 C++ 标准化进展、委员会资料与学习资源。",
+          "en": "The ISO C++ Foundation’s site for C++ standardization updates, committee documents, and learning resources.",
+          "ja": "ISO C++ Foundation のサイト。C++ の標準化動向、委員会資料、学習リソースなどを提供する。"
+        },
+        "icon": "https://isocpp.org/apple-touch-icon-144.png"
+      },
+      {
+        "label": "cppreference",
+        "order": 2,
+        "pinned": false,
+        "href": "https://en.cppreference.com/",
+        "description": {
+          "zh": "按语言特性和标准库条目查阅 C++ 语法、接口与示例。",
+          "en": "Look up C++ language features, standard library interfaces, and examples.",
+          "ja": "C++ の言語仕様や標準ライブラリのインターフェースを、用例とともに調べられる。"
+        }
+      },
+      {
+        "label": {
+          "zh": "Go 官方文档",
+          "en": "Go Documentation",
+          "ja": "Go 公式ドキュメント"
+        },
+        "order": 3,
+        "pinned": false,
+        "href": "https://go.dev/doc/",
+        "description": {
+          "zh": "Go 官方提供的入门教程、语言参考和开发指南。",
+          "en": "Official Go tutorials, language references, and development guides.",
+          "ja": "Go の公式チュートリアル、言語リファレンス、開発ガイド。"
+        },
+        "icon": "https://go.dev/images/favicon-gopher.svg"
+      },
+      {
+        "label": {
+          "zh": "Python 3.14 官方教程",
+          "en": "The Python 3.14 Tutorial",
+          "ja": "Python 3.14 公式チュートリアル"
+        },
+        "order": 4,
+        "pinned": false,
+        "href": "https://docs.python.org/3.14/tutorial/index.html",
+        "description": {
+          "zh": "从解释器和控制流开始，学习 Python 的语法、模块与异常处理。",
+          "en": "Start with the interpreter and control flow, then explore modules and exception handling.",
+          "ja": "インタプリタの使い方から、制御構文、モジュール、例外処理まで学ぶ。"
+        },
+        "icon": "https://docs.python.org/3.14/_static/py.svg"
+      },
+      {
+        "label": {
+          "zh": "《利用 Python 进行数据分析》第 3 版",
+          "en": "Python for Data Analysis, 3rd Edition",
+          "ja": "『Python によるデータ分析』第3版"
+        },
+        "order": 5,
+        "pinned": false,
+        "href": "https://wesmckinney.com/book/",
+        "description": {
+          "zh": "Wes McKinney 的在线书，通过实例学习用 pandas 和 NumPy 整理、分析数据。",
+          "en": "Wes McKinney’s online book on preparing and analyzing data with pandas and NumPy.",
+          "ja": "Wes McKinney のオンライン書籍。pandas と NumPy を使ったデータ整形と分析を実例で学ぶ。"
+        }
+      },
+      {
+        "label": "SQLZoo",
+        "order": 6,
+        "pinned": false,
+        "href": "https://sqlzoo.net/wiki/SQL_Tutorial",
+        "description": {
+          "zh": "在浏览器里编写并运行 SQL，从 SELECT 查询练到多表连接。",
+          "en": "Write and run SQL in the browser, from SELECT queries to joins.",
+          "ja": "ブラウザで SQL を実行しながら、SELECT による検索から複数テーブルの結合まで練習する。"
+        },
+        "icon": "https://sqlzoo.net/static/malones.svg"
+      },
+      {
+        "label": "Learn Git Branching",
+        "order": 7,
+        "pinned": false,
+        "href": "https://learngitbranching.js.org/?demo=&locale=zh_CN",
+        "description": {
+          "zh": "通过可视化提交图练习 Git 分支、合并与变基。",
+          "en": "Practice Git branching, merging, and rebasing with a visual commit graph.",
+          "ja": "コミットグラフを見ながら、Git のブランチ、マージ、リベースを練習する。"
+        },
+        "icon": "https://learngitbranching.js.org/assets/favicon-DXuu8THO.ico"
+      },
+      {
+        "label": {
+          "zh": "菜鸟教程",
+          "en": "Runoob",
+          "ja": "菜鸟教程（Runoob）"
+        },
+        "order": 8,
+        "pinned": false,
+        "href": "https://www.runoob.com/",
+        "description": {
+          "zh": "中文编程入门教程，配有可运行的短例与语法说明。",
+          "en": "Introductory programming tutorials in Chinese, with syntax notes and runnable examples.",
+          "ja": "短いコードを動かしながら、各種言語の文法を学べる中国語の入門サイト。"
+        },
+        "icon": "https://www.runoob.com/pwa/icon-192.png"
+      },
+      {
+        "label": {
+          "zh": "CS 自学指南",
+          "en": "CS DIY: A Self-Study Guide",
+          "ja": "CS 自学指南"
+        },
+        "order": 9,
+        "pinned": false,
+        "href": "https://csdiy.wiki/",
+        "description": {
+          "zh": "按计算机科学主题整理公开课、教材与实践作业，方便规划自学路线。",
+          "en": "Plan a computer science curriculum with open courses, readings, and assignments organized by subject.",
+          "ja": "分野別に整理された公開講義、教材、演習をもとに、計算機科学の独学計画を立てる。"
+        },
+        "icon": "https://csdiy.wiki/images/favicon.ico",
+        "iconScale": 1.18
+      },
+      {
+        "label": {
+          "zh": "小林 coding · 计算机自学路线",
+          "en": "Xiaolin Coding: CS Learning Path",
+          "ja": "小林 coding：計算機科学の学習ロードマップ"
+        },
+        "order": 10,
+        "pinned": false,
+        "href": "https://xiaolincoding.com/cs_learn/cs_learn.html",
+        "description": {
+          "zh": "按阶段梳理计算机基础的学习路线，涵盖网络、操作系统等主题。",
+          "en": "A Chinese-language roadmap covering core topics such as networking and operating systems.",
+          "ja": "ネットワークや OS など、計算機科学の基礎を段階的に学ぶための中国語ガイド。"
+        },
+        "icon": "https://cdn.xiaolincoding.com/icon.webp"
+      },
+      {
+        "label": {
+          "zh": "清华大学计算机系科协 · 暑培学习资源",
+          "en": "Tsinghua CST Summer Training: CS Resources",
+          "ja": "清華大学・計算機系学生科学技術協会の夏季研修教材"
+        },
+        "order": 11,
+        "pinned": false,
+        "href": "https://summer26.net9.org/basic/survival-guide/cs-resources/",
+        "description": {
+          "zh": "2026 年暑期技能培训整理的计算机科学学习资料。",
+          "en": "A collection of computer science study materials from the 2026 summer skills training program.",
+          "ja": "2026 年の夏季スキル研修で紹介された、計算機科学の学習リソース集。"
+        },
+        "icon": "https://summer26.net9.org/images/favicon.png"
+      }
+    ]
+  },
+  {
+    "title": {
+      "zh": "web",
+      "en": "web",
+      "ja": "web"
     },
     "items": [
       {
         "label": "Cult UI · Expandable",
-        "order": 10,
+        "order": 1,
         "pinned": false,
         "href": "https://www.cult-ui.com/docs/components/expandable",
         "description": {
           "zh": "会议、商品和天气卡片的原位展开示例，附组件源码。",
           "en": "Meeting, product, and weather cards show how details unfold in place. Includes the component source.",
           "ja": "会議・商品・天気のカードを例に、その場で詳細を開く動きと実装を紹介しています。"
-        }
+        },
+        "icon": "https://www.cult-ui.com/favicon.ico"
       },
       {
         "label": {
-          "zh": "纯文字博客的写作约定",
-          "en": "Writing conventions for a text-only blog",
-          "ja": "テキストブログの執筆ルール"
+          "zh": "React 官方教程",
+          "en": "Learn React",
+          "ja": "React 公式チュートリアル"
         },
-        "order": 20,
+        "order": 2,
         "pinned": false,
-        "href": "/posts/纯文字博客的写作约定/",
+        "href": "https://zh-hans.react.dev/learn",
         "description": {
-          "zh": "本站的 Markdown 文件组织方式与排版示例。",
-          "en": "How this blog organizes Markdown files, with examples of supported formatting.",
-          "ja": "このブログの Markdown ファイル構成と、対応する書式の例を紹介します。"
-        }
+          "zh": "通过交互式示例学习 React 组件、事件处理与状态管理。",
+          "en": "Learn React components, event handling, and state through interactive examples (in Chinese).",
+          "ja": "対話形式の例を通じて、コンポーネント、イベント処理、state を学ぶ（中国語）。"
+        },
+        "icon": "https://zh-hans.react.dev/apple-touch-icon.png"
       }
     ]
   }
+  
 ]
