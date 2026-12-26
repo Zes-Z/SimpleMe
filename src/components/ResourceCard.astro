@@ -1,5 +1,5 @@
 ---
-import { textFor, type ResourceLink, type ResourceSection } from '../utils/resources';
+import { RESOURCE_SYMBOLS, textFor, type ResourceLink, type ResourceSection } from '../utils/resources';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -9,11 +9,12 @@ interface Props {
 }
 
 const { resource: { label, href, description, icon, iconScale, cover }, id, kind = 'links' } = Astro.props;
-const thumbnail = icon ?? cover;
+const symbolName = icon && RESOURCE_SYMBOLS.has(icon) ? icon : undefined;
+const thumbnail = symbolName ? undefined : (icon ?? cover);
 const external = /^(?:https?:)?\/\//i.test(href);
 const address = external ? new URL(href, Astro.url).host.replace(/^www\./i, '') : href;
 const icons = withBase('/icon/resource.svg');
-const placeholder = `${icons}#${kind === 'projects' ? 'project' : 'bookmark'}`;
+const placeholder = `${icons}#${symbolName ?? (kind === 'projects' ? 'project' : 'bookmark')}`;
 const locales = ['zh', 'en', 'ja'] as const;
 const visit = { zh: '访问资源', en: 'Open resource', ja: 'リンクを開く' };
 ---

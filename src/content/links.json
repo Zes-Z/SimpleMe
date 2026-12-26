@@ -80,7 +80,7 @@
           "en": "Cloud storage, cross-device file synchronization, and sharing.",
           "ja": "ファイルのクラウド保存、デバイス間の同期、共有ができるサービス。"
         },
-        "icon": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico"
+        "icon": "https://cdn.simpleicons.org/dropbox/0061FE"
       },
       {
         "label": "Koofr",
@@ -92,7 +92,7 @@
           "en": "Manage, synchronize, and share files across connected cloud storage accounts.",
           "ja": "複数のクラウドストレージを連携し、ファイルの管理・同期・共有ができるサービス。"
         },
-        "icon": "https://koofr.eu/favicon.ico"
+        "icon": "https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/koofr-badge/default.svg"
       },
       {
         "label": "Z-Library",
@@ -141,7 +141,7 @@
           "en": "The ISO C++ Foundation’s site for C++ standardization updates, committee documents, and learning resources.",
           "ja": "ISO C++ Foundation のサイト。C++ の標準化動向、委員会資料、学習リソースなどを提供する。"
         },
-        "icon": "https://isocpp.org/apple-touch-icon-144.png"
+        "icon": "https://isocpp.org/files/img/cpp_logo.png"
       },
       {
         "label": "cppreference",
@@ -199,7 +199,8 @@
           "zh": "Wes McKinney 的在线书，通过实例学习用 pandas 和 NumPy 整理、分析数据。",
           "en": "Wes McKinney’s online book on preparing and analyzing data with pandas and NumPy.",
           "ja": "Wes McKinney のオンライン書籍。pandas と NumPy を使ったデータ整形と分析を実例で学ぶ。"
-        }
+        },
+        "icon": "book"
       },
       {
         "label": "SQLZoo",
@@ -299,18 +300,7 @@
       "ja": "web"
     },
     "items": [
-      {
-        "label": "Cult UI · Expandable",
-        "order": 1,
-        "pinned": false,
-        "href": "https://www.cult-ui.com/docs/components/expandable",
-        "description": {
-          "zh": "会议、商品和天气卡片的原位展开示例，附组件源码。",
-          "en": "Meeting, product, and weather cards show how details unfold in place. Includes the component source.",
-          "ja": "会議・商品・天気のカードを例に、その場で詳細を開く動きと実装を紹介しています。"
-        },
-        "icon": "https://www.cult-ui.com/favicon.ico"
-      },
+
       {
         "label": {
           "zh": "React 官方教程",
@@ -326,6 +316,30 @@
           "ja": "対話形式の例を通じて、コンポーネント、イベント処理、state を学ぶ（中国語）。"
         },
         "icon": "https://zh-hans.react.dev/apple-touch-icon.png"
+      },
+      {
+        "label": "React Bits",
+        "order": 3,
+        "pinned": false,
+        "href": "https://reactbits.dev/get-started/index",
+        "description": {
+          "zh": "开源动态 React 组件与背景合集，支持通过 CLI 或直接复制代码使用。",
+          "en": "An open-source collection of animated React components and backgrounds, usable via CLI or copy-paste.",
+          "ja": "CLI やコピー＆ペーストで導入できる、アニメーション付き React コンポーネントと背景のオープンソース集。"
+        },
+        "icon": "https://reactbits.dev/apple-touch-icon.png"
+      },
+      {
+        "label": "Cult UI · Expandable",
+        "order": 1,
+        "pinned": false,
+        "href": "https://www.cult-ui.com/docs/components/expandable",
+        "description": {
+          "zh": "会议、商品和天气卡片的原位展开示例，附组件源码。",
+          "en": "Meeting, product, and weather cards show how details unfold in place. Includes the component source.",
+          "ja": "会議・商品・天気のカードを例に、その場で詳細を開く動きと実装を紹介しています。"
+        },
+        "icon": "https://www.cult-ui.com/favicon.ico"
       }
     ]
   }

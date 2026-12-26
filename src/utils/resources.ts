@@ -15,11 +15,16 @@ const isRemoteIcon = (value: string) => {
   return url.protocol === 'https:' && !!url.hostname && !url.username && !url.password;
 };
 
+export const RESOURCE_SYMBOLS = new Set(['bookmark', 'project', 'book']);
+
 const localImage = z.string().trim()
   .refine(value => !value || isLocalImage(value), '图片应为 public 中以 / 开头的本地图片路径')
   .transform(value => value || undefined).optional();
 const iconImage = z.string().trim()
-  .refine(value => !value || isLocalImage(value) || isRemoteIcon(value), '图标应为本地图片路径或 HTTPS 图片直链')
+  .refine(
+    value => !value || RESOURCE_SYMBOLS.has(value) || isLocalImage(value) || isRemoteIcon(value),
+    '图标应为内置图标名（bookmark/project/book）、本地图片路径或 HTTPS 图片直链',
+  )
   .transform(value => value || undefined).optional();
 
 const resourceSchema = z.object({
