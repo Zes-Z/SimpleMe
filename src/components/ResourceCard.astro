@@ -8,13 +8,13 @@ interface Props {
   kind?: ResourceSection['kind'];
 }
 
-const { resource: { label, href, description, icon, iconScale, cover }, id, kind = 'links' } = Astro.props;
+const { resource: { label, href, description, icon, fallbackIcon, iconScale, cover }, id, kind = 'links' } = Astro.props;
 const symbolName = icon && RESOURCE_SYMBOLS.has(icon) ? icon : undefined;
 const thumbnail = symbolName ? undefined : (icon ?? cover);
 const external = /^(?:https?:)?\/\//i.test(href);
 const address = external ? new URL(href, Astro.url).host.replace(/^www\./i, '') : href;
 const icons = withBase('/icon/resource.svg');
-const placeholder = `${icons}#${symbolName ?? (kind === 'projects' ? 'project' : 'bookmark')}`;
+const placeholder = `${icons}#${symbolName ?? fallbackIcon ?? (kind === 'projects' ? 'project' : 'bookmark')}`;
 const locales = ['zh', 'en', 'ja'] as const;
 const visit = { zh: '访问资源', en: 'Open resource', ja: 'リンクを開く' };
 ---

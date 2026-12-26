@@ -71,32 +71,8 @@
     },
     "items": [
       {
-        "label": "Dropbox",
-        "order": 1,
-        "pinned": false,
-        "href": "https://www.dropbox.com/",
-        "description": {
-          "zh": "用于文件云端存储、跨设备同步与共享。",
-          "en": "Cloud storage, cross-device file synchronization, and sharing.",
-          "ja": "ファイルのクラウド保存、デバイス間の同期、共有ができるサービス。"
-        },
-        "icon": "https://cdn.simpleicons.org/dropbox/0061FE"
-      },
-      {
-        "label": "Koofr",
-        "order": 2,
-        "pinned": false,
-        "href": "https://koofr.eu/",
-        "description": {
-          "zh": "整合多个云存储账户，支持文件管理、同步与共享。",
-          "en": "Manage, synchronize, and share files across connected cloud storage accounts.",
-          "ja": "複数のクラウドストレージを連携し、ファイルの管理・同期・共有ができるサービス。"
-        },
-        "icon": "https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/koofr-badge/default.svg"
-      },
-      {
         "label": "Z-Library",
-        "order": 3,
+        "order": 1,
         "pinned": false,
         "href": "https://z-library.sk/",
         "description": {
@@ -104,7 +80,44 @@
           "en": "An ebook and bibliographic search platform; respect copyright when using it.",
           "ja": "電子書籍や書誌情報の検索サイト。利用時は著作権に留意してください。"
         },
-        "icon": "https://z-library.sk/favicon.ico"
+        "icon": "https://z-library.sk/favicon.ico",
+        "fallbackIcon": "book"
+      },
+      {
+        "label": "16Personalities",
+        "order": 2,
+        "pinned": false,
+        "href": "https://www.16personalities.com/ch",
+        "description": {
+          "zh": "在线性格测试与类型介绍。",
+          "en": "Take a personality test and explore personality types.",
+          "ja": "性格診断と各タイプの解説。"
+        },
+        "icon": "https://www.16personalities.com/static/images/favicons/favicon-96x96.png"
+      },
+      {
+        "label": "Dropbox",
+        "order": 3,
+        "pinned": false,
+        "href": "https://www.dropbox.com/",
+        "description": {
+          "zh": "用于文件云端存储、跨设备同步与共享。",
+          "en": "Cloud storage, cross-device file synchronization, and sharing.",
+          "ja": "ファイルのクラウド保存、デバイス間の同期、共有ができるサービス。"
+        },
+        "icon": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico"
+      },
+      {
+        "label": "Koofr",
+        "order": 4,
+        "pinned": false,
+        "href": "https://koofr.eu/",
+        "description": {
+          "zh": "整合多个云存储账户，支持文件管理、同步与共享。",
+          "en": "Manage, synchronize, and share files across connected cloud storage accounts.",
+          "ja": "複数のクラウドストレージを連携し、ファイルの管理・同期・共有ができるサービス。"
+        },
+        "icon": "https://koofr.eu/favicon.ico"
       },
       {
         "label": {
@@ -112,7 +125,7 @@
           "en": "Holography without Lasers: Hand-drawn Holograms",
           "ja": "レーザーを使わないホログラフィ：手描きホログラム"
         },
-        "order": 4,
+        "order": 5,
         "pinned": false,
         "href": "https://amasci.com/amateur/holo1.html",
         "description": {
@@ -121,6 +134,201 @@
           "ja": "アクリル板に刻んだ円弧状の傷による光の反射を利用し、立体的に見える虚像を作る仕組みを紹介する。"
         },
         "icon": "https://amasci.com/favicon.ico"
+      },
+      {
+        "label": "彼岸图网",
+        "order": 6,
+        "pinned": false,
+        "href": "https://pic.netbian.com/4k/index_61.html",
+        "description": {
+          "zh": "浏览 4K 高清壁纸。",
+          "en": "Browse 4K wallpapers.",
+          "ja": "4K 壁紙を探す。"
+        },
+        "icon": "https://pic.netbian.com/favicon.ico"
+      },
+      {
+        "label": "Microsoft OfficePLUS",
+        "order": 7,
+        "pinned": false,
+        "href": "https://www.officeplus.cn/",
+        "description": {
+          "zh": "查找 PowerPoint 演示文稿模板。",
+          "en": "Find PowerPoint presentation templates.",
+          "ja": "PowerPoint のテンプレートを探す。"
+        },
+        "icon": "https://www.officeplus.cn/favicon.svg"
+      },
+      {
+        "label": "Canva 可画",
+        "order": 8,
+        "pinned": false,
+        "href": "https://www.canva.cn/templates/?query=%E5%AD%A6%E6%9C%AF%E6%B1%87%E6%8A%A5",
+        "description": {
+          "zh": "查找学术汇报演示模板。",
+          "en": "Find templates for academic presentations.",
+          "ja": "研究発表用のテンプレートを探す。"
+        },
+        "icon": "https://www.canva.cn/favicon.ico"
+      },
+      {
+        "label": "Photoskop",
+        "order": 9,
+        "pinned": false,
+        "href": "https://www.photoskop.com/index.html",
+        "description": {
+          "zh": "通过交互示例学习摄影技巧。",
+          "en": "Learn photography through interactive examples.",
+          "ja": "作例を操作しながら撮影の基本を学ぶ。"
+        },
+        "icon": "https://www.photoskop.com/favicon.png"
+      },
+      {
+        "label": "SauceNAO",
+        "order": 10,
+        "pinned": false,
+        "href": "https://saucenao.com/",
+        "description": {
+          "zh": "以图搜图，查找图片来源。",
+          "en": "Find image sources with reverse image search.",
+          "ja": "画像検索で出典を調べる。"
+        },
+        "icon": "https://saucenao.com/favicon.ico"
+      },
+      {
+        "label": "500px",
+        "order": 11,
+        "pinned": false,
+        "href": "https://500px.com.cn/community/discover",
+        "description": {
+          "zh": "浏览热门摄影作品。",
+          "en": "Browse popular photographs.",
+          "ja": "人気の写真作品を閲覧する。"
+        },
+        "icon": "https://500px.com/favicon.ico"
+      },
+      {
+        "label": "Pexels",
+        "order": 12,
+        "pinned": false,
+        "href": "https://www.pexels.com/zh-cn/",
+        "description": {
+          "zh": "查找免费图片和视频素材。",
+          "en": "Find free stock photos and videos.",
+          "ja": "無料の写真・動画素材を探す。"
+        },
+        "icon": "https://images.pexels.com/lib/api/pexels.png"
+      },
+
+      {
+        "label": "Icons8",
+        "order": 13,
+        "pinned": false,
+        "href": "https://icons8.com/icons/set/whale",
+        "description": {
+          "zh": "浏览鲸鱼主题图标及不同设计风格。",
+          "en": "Browse whale icons in various styles.",
+          "ja": "さまざまなスタイルのクジラのアイコンを探す。"
+        },
+        "icon": "https://icons8.com/favicon.ico"
+      }
+      
+    ]
+  },
+  {
+    "title": {
+      "zh": "数学",
+      "en": "Math",
+      "ja": "数学"
+    },
+    "items": [
+      {
+        "label": "線代啟示錄",
+        "order": 1,
+        "pinned": false,
+        "href": "https://ccjou.wordpress.com/",
+        "description": {
+          "zh": "用繁体中文讲解线性代数的概念、证明与学习方法。",
+          "en": "A blog in Traditional Chinese exploring linear algebra concepts, proofs, and study strategies.",
+          "ja": "線形代数の概念や証明、学習法を繁体字中国語で解説するブログ。"
+        },
+        "icon": "https://ccjou.wordpress.com/wp-content/uploads/2020/06/ccjou-icon-2.png?w=192"
+      },
+      {
+        "label": "GeoGebra",
+        "order": 2,
+        "pinned": false,
+        "href": "https://www.geogebra.org/calculator",
+        "description": {
+          "zh": "绘制函数图像，拖动滑块观察参数变化。",
+          "en": "Plot functions and explore parameters with sliders.",
+          "ja": "関数のグラフを描き、スライダーでパラメータの変化を確かめる。"
+        },
+        "icon": "https://www.geogebra.org/apps/icons/suite.ico"
+      },
+      {
+        "label": "BetterExplained",
+        "order": 3,
+        "pinned": false,
+        "href": "https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/",
+        "description": {
+          "zh": "通过交互动画理解傅里叶变换。",
+          "en": "An interactive guide to the Fourier transform.",
+          "ja": "インタラクティブな図解でフーリエ変換を学ぶ。"
+        },
+        "icon": "https://betterexplained.com/favicon.ico"
+      },
+      {
+        "label": "Immersive Linear Algebra",
+        "order": 4,
+        "pinned": false,
+        "href": "https://immersivemath.com/ila/index.html",
+        "description": {
+          "zh": "配有交互式图解的线性代数在线教材。",
+          "en": "An online linear algebra textbook with interactive diagrams.",
+          "ja": "図を動かしながら学べる線形代数のオンライン教科書。"
+        },
+        "icon": "book"
+      },
+      {
+        "label": "The Feynman Lectures on Physics",
+        "order": 5,
+        "pinned": false,
+        "href": "https://www.feynmanlectures.caltech.edu/",
+        "description": {
+          "zh": "在线阅读《费曼物理学讲义》。",
+          "en": "Read the Feynman Lectures on Physics online.",
+          "ja": "『ファインマン物理学』をオンラインで読む。"
+        },
+        "icon": "book"
+      },
+      {
+        "label": "The Simon Initiative",
+        "order": 6,
+        "pinned": false,
+        "href": "https://www.cmu.edu/simon/open-simon/toolkit/techniques/index.html",
+        "description": {
+          "zh": "卡内基梅隆大学的教学方法与学习科学工具集。",
+          "en": "Teaching techniques from Carnegie Mellon University’s OpenSimon toolkit.",
+          "ja": "カーネギーメロン大学の OpenSimon が紹介する教育手法。"
+        },
+        "icon": "https://www.cmu.edu/favicon-152.png"
+      },
+      {
+        "label": {
+          "zh": "《利用 Python 进行数据分析》第 3 版",
+          "en": "Python for Data Analysis, 3rd Edition",
+          "ja": "『Python によるデータ分析』第3版"
+        },
+        "order": 7,
+        "pinned": false,
+        "href": "https://wesmckinney.com/book/",
+        "description": {
+          "zh": "Wes McKinney 的在线书，通过实例学习用 pandas 和 NumPy 整理、分析数据。",
+          "en": "Wes McKinney’s online book on preparing and analyzing data with pandas and NumPy.",
+          "ja": "Wes McKinney のオンライン書籍。pandas と NumPy を使ったデータ整形と分析を実例で学ぶ。"
+        },
+        "icon": "book"
       }
     ]
   },
@@ -307,7 +515,7 @@
           "en": "Learn React",
           "ja": "React 公式チュートリアル"
         },
-        "order": 2,
+        "order": 1,
         "pinned": false,
         "href": "https://zh-hans.react.dev/learn",
         "description": {
@@ -319,7 +527,7 @@
       },
       {
         "label": "React Bits",
-        "order": 3,
+        "order": 2,
         "pinned": false,
         "href": "https://reactbits.dev/get-started/index",
         "description": {
@@ -331,7 +539,7 @@
       },
       {
         "label": "Cult UI · Expandable",
-        "order": 1,
+        "order": 3,
         "pinned": false,
         "href": "https://www.cult-ui.com/docs/components/expandable",
         "description": {

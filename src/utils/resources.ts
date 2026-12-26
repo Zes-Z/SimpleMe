@@ -32,6 +32,7 @@ const resourceSchema = z.object({
   order: z.number().int().optional(),
   pinned: z.boolean().default(false),
   icon: iconImage,
+  fallbackIcon: z.enum(['bookmark', 'book']).optional(),
   iconScale: z.number().min(1).max(2).optional(),
   cover: localImage,
   href: text.refine(href =>
