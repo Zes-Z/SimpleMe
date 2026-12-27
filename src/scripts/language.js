@@ -13,6 +13,22 @@
   const originals = new WeakMap();
   /** @type {Translations} */
   const words = {
+    '分享文章':['Share article','記事を共有'],
+    '生成素描':['Create sketch','スケッチを作成'],
+    '写信给我':['Write to me','メールを書く'],
+    '微信好友与朋友圈':['WeChat & Moments','WeChat・モーメンツ'],
+    '用微信扫码打开文章，再点右上角的「…」分享。':['Scan with WeChat, then tap “…” to share.','WeChat で読み取り、右上の「…」から共有できます。'],
+    '复制链接':['Copy link','リンクをコピー'],
+    '系统分享':['Share via device','端末で共有'],
+    'QQ 空间':['Qzone','Qzone'],
+    '微博':['Weibo','Weibo'],
+    '保存图片':['Save image','画像を保存'],
+    '分享图片':['Share image','画像を共有'],
+    '正在绘制…':['Drawing…','作成中…'],
+    '链接已复制':['Link copied','リンクをコピーしました'],
+    '请手动复制选中的链接。':['Copy the selected link manually.','選択したリンクを手動でコピーしてください。'],
+    '生成失败，请重试。':['Could not create the sketch. Please try again.','作成できませんでした。もう一度お試しください。'],
+    '分享失败，请重试。':['Could not share. Please try again.','共有できませんでした。もう一度お試しください。'],
     '简历':['Résumé','履歴書'],
     '在线查看，或下载 PDF 保存。':['View online or download a PDF.','閲覧、または PDF をダウンロード。'],
     '在新标签页查看':['Open in a new tab','新しいタブで開く'],
@@ -36,7 +52,10 @@
   /** @type {Translations} */
   const attrs = {'文章列表':['Post list','記事一覧'], '简历 PDF 预览':['Résumé PDF preview','履歴書 PDF プレビュー'], '站点导航':['Site navigation','サイトナビゲーション'], '搜索文章':['Search posts','記事を検索'], '展开导航菜单':['Open navigation','ナビゲーションを開く'], '按分类筛选':['Filter by category','カテゴリで絞り込む'], '文章目录':['Table of contents','目次'], '相邻文章':['Adjacent posts','前後の記事'], '站内文章搜索':['Search posts','記事を検索'], '关闭搜索':['Close search','検索を閉じる'], '输入关键词搜索标题、正文、分类或标签…':['Search titles, text, categories or tags…','タイトル、本文、カテゴリ、タグを検索…']};
   /** @returns {Language} */
-  function current() {
+  function current(url = new URL(location.href)) {
+    // Shared posts can specify a language without changing the reader's preference.
+    const requested = url.searchParams.get('lang');
+    if (requested === 'zh' || requested === 'en' || requested === 'ja') return requested;
     try {
       const saved = localStorage.getItem('simpleme-lang');
       if (saved === 'zh' || saved === 'en' || saved === 'ja') return saved;
@@ -96,8 +115,8 @@
       });
     }
   }
-  // Reserve space for translated controls and adjacent navigation. Post lists size to the active language.
-  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .filter-pill, .adjacent-card';
+  // Stabilize the adjacent navigation region without reserving blank lines inside its cards.
+  const stableBlocks = '.brand-row, .search-trigger, .nav-link, .filter-pill, .adjacent-nav';
   function stabilizeLayout() {
     const lang = current();
     const main = document.querySelector('.site-main');
@@ -161,11 +180,18 @@
   document.addEventListener('click', e => {
     if (!(e.target instanceof Element) || !e.target.closest('[data-lang-picker]')) return;
     const lang = languages[(languages.indexOf(current()) + 1) % languages.length];
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', url);
+    }
     try { localStorage.setItem('simpleme-lang', lang); } catch {}
     apply(document, lang);
     document.dispatchEvent(new CustomEvent('simpleme:language-change'));
   });
   document.addEventListener('astro:before-swap', e => {
-    if ('newDocument' in e && e.newDocument instanceof Document) apply(e.newDocument, current());
+    if ('newDocument' in e && e.newDocument instanceof Document) {
+      apply(e.newDocument, current('to' in e && e.to instanceof URL ? e.to : undefined));
+    }
   });
 })();

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="share" viewBox="0 0 24 24">
+    <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/>
+    <path d="m7.65 10.57 7.7-4.14m-7.7 7.14 7.7 4.14"/>
+  </symbol>
+  <symbol id="sketch" viewBox="0 0 24 24">
+    <path d="m4 12 9.7-9.7a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L9 17l-6 1 1-6Zm8-8 5 5M3 21h18"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+  </symbol>
+</svg>

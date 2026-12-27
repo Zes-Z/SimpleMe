@@ -1,0 +1,203 @@
+---
+import { siteConfig } from '../../SiteConfig';
+import { localizedPost, postLocales, type PostEntry } from '../utils/posts';
+import { withBase } from '../utils/url';
+
+interface Props { post: PostEntry }
+const { post } = Astro.props;
+const icons = withBase('/icon/article.svg');
+const email = siteConfig.links.find(link => link.href.startsWith('mailto:'))?.href;
+const url = new URL(Astro.url.pathname, Astro.site);
+const mailto = (lang: SimpleMeLanguage) => {
+  const subject = 'Re: ' + localizedPost(post, lang).data.title;
+  const body = '\r\n\r\n' + url.href + '?lang=' + lang;
+  return email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+};
+---
+
+<div class="article-actions" data-article-actions data-url={url.href} data-author={siteConfig.author} data-avatar={withBase('/avatar.jpg')}>
+  <div class="actions">
+    <button type="button" data-share-post aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href={icons + '#share'} /></svg>分享文章
+    </button>
+    <button type="button" data-sketch-post aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href={icons + '#sketch'} /></svg>生成素描
+    </button>
+    {email && postLocales.map(lang => (
+      <span data-content-lang={lang}>
+        <a href={mailto(lang)}>
+          <svg aria-hidden="true"><use href={withBase('/icon/sidebar.svg#email')} /></svg>写信给我
+        </a>
+      </span>
+    ))}
+  </div>
+
+  <dialog aria-labelledby="article-action-title">
+    <div class="panel">
+      <header>
+        <h2 id="article-action-title">
+          <span data-share-panel>分享文章</span>
+          <span data-sketch-panel>生成素描</span>
+        </h2>
+        <button class="close" type="button" aria-label="关闭" data-label-en="Close" data-label-ja="閉じる" autofocus>
+          <svg aria-hidden="true"><use href={icons + '#close'} /></svg>
+        </button>
+      </header>
+      <div data-share-panel>
+        <p class="share-title" translate="no"></p>
+        <div class="scan">
+          <canvas role="img" aria-label="文章二维码" data-label-en="Article QR code" data-label-ja="記事のQRコード"></canvas>
+          <div>
+            <strong>微信好友与朋友圈</strong>
+            <p>用微信扫码打开文章，再点右上角的「…」分享。</p>
+          </div>
+        </div>
+        <div class="options">
+          <a data-qq target="_blank" rel="noopener noreferrer">QQ</a>
+          <a data-zone target="_blank" rel="noopener noreferrer">QQ 空间</a>
+          <a data-weibo target="_blank" rel="noopener noreferrer">微博</a>
+          <button type="button" data-native hidden>系统分享</button>
+        </div>
+        <div class="link-field">
+          <input readonly aria-label="文章链接" data-label-en="Article URL" data-label-ja="記事のリンク" />
+          <button type="button" data-copy>复制链接</button>
+        </div>
+      </div>
+      <div data-sketch-panel>
+        <div class="sketch-preview">
+          <img class="preview" hidden alt="" />
+          <p class="sketch-feedback" role="status" translate="no"></p>
+        </div>
+        <div class="options sketch-options">
+          <a download data-save aria-disabled="true">
+            <svg aria-hidden="true"><use href={icons + '#download'} /></svg>保存图片
+          </a>
+          <button type="button" data-share-image disabled hidden>
+            <svg aria-hidden="true"><use href={icons + '#share'} /></svg>分享图片
+          </button>
+        </div>
+      </div>
+      <p class="feedback" role="status" translate="no"></p>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .actions {
+    margin-top: 2.5rem;
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--border);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  button, a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    font: 500 13px/1.5 var(--font-sans);
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: color 160ms, background-color 160ms;
+  }
+
+  .actions a { width: 100%; }
+  svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  button:hover, a:hover { color: var(--accent-hover); background: var(--accent-soft); }
+
+  dialog {
+    width: min(410px, calc(100vw - 2rem));
+    max-height: 92dvh;
+    padding: 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-dialog);
+    background: var(--bg-surface);
+    color: var(--text-body);
+    overscroll-behavior: contain;
+  }
+
+  /* Fade together; a full-viewport blur can repaint the underlying page in one frame. */
+  dialog[open] { animation: article-actions-in 160ms ease-out both; }
+  dialog::backdrop { background: rgb(15 16 14 / 32%); }
+  dialog[open]::backdrop { animation: article-actions-in 160ms ease-out both; }
+  @keyframes article-actions-in { from { opacity: 0; } to { opacity: 1; } }
+  [hidden], dialog[data-mode="share"] [data-sketch-panel], dialog[data-mode="sketch"] [data-share-panel] { display: none; }
+  .panel { padding: 1rem 1.25rem 1.25rem; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  h2 { margin: 0; font: 700 18px/1.4 var(--font-serif); color: var(--text-title); }
+  .close { margin-right: -0.4rem; }
+  p { margin: 0; font: 13px/1.6 var(--font-sans); color: var(--text-muted); }
+  .share-title { margin-top: 0.25rem; overflow-wrap: anywhere; }
+  .scan {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: var(--bg-sidebar);
+    border-radius: var(--radius-md);
+  }
+  canvas { width: min(42%, 132px); height: auto; border-radius: 6px; image-rendering: pixelated; }
+  .scan strong { font-size: 14px; }
+  .scan p { margin-top: 0.3rem; }
+  .options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .options > * { flex: auto; border: 1px solid var(--border); color: var(--text-body); }
+  .link-field { display: flex; margin-top: 0.85rem; padding: 0.2rem; background: var(--bg-muted); border-radius: 10px; }
+  input { flex: 1; min-width: 0; padding-inline: 0.5rem; border: 0; background: none; font: 12px var(--font-mono); color: var(--text-muted); }
+  .link-field button { background: var(--text-title); color: var(--bg-surface); padding: 0.5rem 0.75rem; }
+  .link-field button:hover { background: var(--text-body); }
+  .feedback:not(:empty) { margin-top: 0.85rem; text-align: center; }
+
+  /* Share one centered width between the poster and its two actions.
+     Split the previous width difference, with a small viewport-height cap. */
+  div[data-sketch-panel] {
+    width: min(100%, 50dvh, calc(50% + 23.5dvh));
+    margin-inline: auto;
+  }
+  /* Reserve the 3:4 image area as soon as the dialog opens. */
+  .sketch-preview {
+    position: relative;
+    margin: 0.75rem auto 0;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-sidebar);
+    overflow: hidden;
+  }
+  .preview { width: 100%; height: 100%; object-fit: contain; }
+  .preview:not([hidden]) { display: block; }
+  .sketch-feedback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+  }
+  .sketch-feedback:empty { display: none; }
+  .sketch-options { flex-wrap: nowrap; }
+  .sketch-options > * { flex: 1 1 0; min-width: 0; padding: 0.6rem 0.35rem; background: var(--bg-sidebar); }
+  .sketch-options > :not(:disabled):not([aria-disabled="true"]):hover { color: var(--accent-hover); background: var(--accent-soft); }
+  .sketch-options > :is(:disabled, [aria-disabled="true"]) { color: var(--text-faint); cursor: default; pointer-events: none; }
+  @media (max-width: 540px) {
+    .actions button, .actions a { flex-direction: column; gap: 0.35rem; font-size: 12px; padding-inline: 0; }
+  }
+  @media (max-width: 380px) {
+    .scan { flex-direction: column; text-align: center; gap: 0.5rem; }
+    canvas { width: 144px; }
+  }
+</style>
+
+<script>
+  import '../scripts/article-actions';
+</script>

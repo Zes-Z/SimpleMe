@@ -322,6 +322,9 @@
   color: var(--text-title);
   font-weight: 600;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .markdown-body details[open] summary {

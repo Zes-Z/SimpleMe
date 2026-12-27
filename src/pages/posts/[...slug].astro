@@ -3,6 +3,7 @@ import { withBase } from '../../utils/url';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
+import ArticleActions from '../../components/ArticleActions.astro';
 import AdjacentNav from '../../components/AdjacentNav.astro';
 import {
   formatDate,
@@ -78,6 +79,7 @@ const category = post.data.category || '随笔';
       </div>
     ))}
 
+    <ArticleActions post={post} />
     <AdjacentNav prev={prev} next={next} />
   </article>
 </BaseLayout>
@@ -117,6 +119,11 @@ const category = post.data.category || '随笔';
 
   .article-top {
     margin-bottom: 1.5rem;
+  }
+
+  /* The action bar already separates the end of the article from navigation. */
+  .article :global(.markdown-body > hr:last-child) {
+    display: none;
   }
 
   .back-link {

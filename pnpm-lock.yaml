@@ -23,9 +23,12 @@ importers:
       remark-directive:
         specifier: 4.0.0
         version: 4.0.0
+      uqr:
+        specifier: 0.1.2
+        version: 0.1.2
       zsplayer:
-        specifier: file:vendor/zsplayer-0.1.0-ts.tgz
-        version: file:vendor/zsplayer-0.1.0-ts.tgz
+        specifier: file:vendor/zsplayer-0.1.0.tgz
+        version: file:vendor/zsplayer-0.1.0.tgz
 
 packages:
 
@@ -1695,6 +1698,9 @@ packages:
       uploadthing:
         optional: true
 
+  uqr@0.1.2:
+    resolution: {integrity: sha512-MJu7ypHq6QasgF5YRTjqscSzQp/W11zoUk6kvmlH+fmWEs63Y0Eib13hYFwAzagRJcVY8WVnlV+eBDUGMJ5IbA==}
+
   vfile-location@5.0.4:
     resolution: {integrity: sha512-vEvxatYZCIpNvzGk2UD+u4I/sZkSKoOsdRCbkOIsN73QpJbriJ1qvvBAL1PeI0y55Leoqf7pORbaSPpG/smmOg==}
 
@@ -1800,8 +1806,8 @@ packages:
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
-  zsplayer@file:vendor/zsplayer-0.1.0-ts.tgz:
-    resolution: {integrity: sha512-hWHt9xiJ5sDRWhS/tVT7jrNXXOoKOq2GUwOXkDlZTSMile3u5oya8R5FT6ytkzKOb54AtWLvt2nDwwJZ3Rpejg==, tarball: file:vendor/zsplayer-0.1.0-ts.tgz}
+  zsplayer@file:vendor/zsplayer-0.1.0.tgz:
+    resolution: {integrity: sha512-zISctn0c6RWkT3fNfV2dvpbMLhrINLAWZWYSlR71KMp0Q/wLz/cn0xgeVoF1jeIhRCDSBFodsIQ00N36s76QqA==, tarball: file:vendor/zsplayer-0.1.0.tgz}
     version: 0.1.0
     engines: {node: '>=22'}
     hasBin: true
@@ -3620,6 +3626,8 @@ snapshots:
       ofetch: 1.5.1
       ufo: 1.6.4
 
+  uqr@0.1.2: {}
+
   vfile-location@5.0.4:
     dependencies:
       '@types/unist': 3.0.3
@@ -3687,6 +3695,6 @@ snapshots:
 
   zod@3.25.76: {}
 
-  zsplayer@file:vendor/zsplayer-0.1.0-ts.tgz: {}
+  zsplayer@file:vendor/zsplayer-0.1.0.tgz: {}
 
   zwitch@2.0.4: {}

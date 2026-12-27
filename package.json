@@ -15,6 +15,7 @@
     "micromark": "4.0.3",
     "pdfjs-dist": "5.7.284",
     "remark-directive": "4.0.0",
-    "zsplayer": "file:vendor/zsplayer-0.1.0-ts.tgz"
+    "uqr": "0.1.2",
+    "zsplayer": "file:vendor/zsplayer-0.1.0.tgz"
   }
 }
