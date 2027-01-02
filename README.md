@@ -87,10 +87,15 @@ JSON 仅存放友链条目，不设置分组标题与简介；页面题头由 Ma
 
 分区按数组顺序显示：依次为 VibeCoding 项目、编程学习、web（前端资源）、网络资源。各分区内的每个条目都可设 `"pinned": true` 置顶，也可设连续整数 `"order": 1`、`"order": 2`、`"order": 3`… 排序。先显示置顶项；在各自组内，数字越小越靠前，没有 `order` 的排在有编号的后面。排序值相同或都没有编号时，保持 JSON 中的先后顺序。
 
-项目分区设置 `"kind": "projects"`。可将图片放入 `public/resources/projects/`，在对应项目上填写以下可选字段（路径不含 `public` 或部署前缀）：
+项目分区设置 `"kind": "projects"`。在 `href` 中保留仓库地址，有展示网站时另填 `website`。卡片显示的域名和“访问资源”按钮优先使用 `website`，省略或留空时使用 `href`。其他分区始终使用 `href`。
+
+项目图标和封面可放入 `public/resources/projects/`，路径不含 `public` 或部署前缀。
 
 ```json
 {
+  "label": "ZsPlayer",
+  "href": "https://github.com/Zes-Z/zsplayer",
+  "website": "https://zes-z.github.io/zsplayer/",
   "icon": "/resources/projects/zsplayer.svg",
   "cover": "/resources/projects/zsplayer-cover.webp"
 }

@@ -8,7 +8,9 @@ interface Props {
   kind?: ResourceSection['kind'];
 }
 
-const { resource: { label, href, description, icon, fallbackIcon, iconScale, cover }, id, kind = 'links' } = Astro.props;
+const { resource, id, kind = 'links' } = Astro.props;
+const { label, description, icon, fallbackIcon, iconScale, cover, website } = resource;
+const href = kind === 'projects' && website ? website : resource.href;
 const symbolName = icon && RESOURCE_SYMBOLS.has(icon) ? icon : undefined;
 const thumbnail = symbolName ? undefined : (icon ?? cover);
 const external = /^(?:https?:)?\/\//i.test(href);

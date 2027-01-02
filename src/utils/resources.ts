@@ -3,6 +3,10 @@ import entries from '../content/links.json';
 
 const text = z.string().trim().min(1);
 const localizedText = z.union([text, z.object({ zh: text, en: text.optional(), ja: text.optional() })]);
+const resourceAddress = text.refine(href =>
+  /^(?:\/|https?:\/\/)/i.test(href) && URL.canParse(href, 'https://example.org'),
+  '资源地址应为 HTTP/HTTPS 网址或以 / 开头的站内路径',
+);
 
 // Omitted or blank artwork uses the section fallback. Covers stay local; icons may use official HTTPS URLs.
 const isLocalImage = (value: string) =>
@@ -35,10 +39,8 @@ const resourceSchema = z.object({
   fallbackIcon: z.enum(['bookmark', 'book']).optional(),
   iconScale: z.number().min(1).max(2).optional(),
   cover: localImage,
-  href: text.refine(href =>
-    /^(?:\/|https?:\/\/)/i.test(href) && URL.canParse(href, 'https://example.org'),
-    '资源地址应为 HTTP/HTTPS 网址或以 / 开头的站内路径',
-  ),
+  href: resourceAddress,
+  website: z.string().trim().pipe(z.literal('').or(resourceAddress)).optional(),
   description: localizedText.optional(),
 });
 

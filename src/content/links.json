@@ -25,6 +25,7 @@
         "order": 2,
         "pinned": false,
         "href": "https://github.com/Zes-Z/zsplayer",
+        "website": "https://zes-z.github.io/zsplayer/",
         "description": {
           "zh": "基于原生 Web Component 的轻量音乐播放器，无框架与运行时依赖。",
           "en": "A lightweight native Web Component music player with no framework or runtime dependencies.",
