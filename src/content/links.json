@@ -109,8 +109,20 @@
         "icon": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico"
       },
       {
-        "label": "Koofr",
+        "label": "InfiniCLOUD",
         "order": 4,
+        "pinned": false,
+        "href": "https://infini-cloud.net/",
+        "description": {
+          "zh": "日本的云存储服务，可在线备份文件并通过链接共享。",
+          "en": "A Japanese cloud storage service for backing up files and sharing them by link.",
+          "ja": "ファイルのバックアップやリンク共有ができる、日本のクラウドストレージ。"
+        },
+        "icon": "https://infini-cloud.net/favicon.png"
+      },
+      {
+        "label": "Koofr",
+        "order": 5,
         "pinned": false,
         "href": "https://koofr.eu/",
         "description": {
@@ -126,7 +138,7 @@
           "en": "Holography without Lasers: Hand-drawn Holograms",
           "ja": "レーザーを使わないホログラフィ：手描きホログラム"
         },
-        "order": 5,
+        "order": 6,
         "pinned": false,
         "href": "https://amasci.com/amateur/holo1.html",
         "description": {
@@ -138,7 +150,7 @@
       },
       {
         "label": "彼岸图网",
-        "order": 6,
+        "order": 7,
         "pinned": false,
         "href": "https://pic.netbian.com/4k/index_61.html",
         "description": {
@@ -150,7 +162,7 @@
       },
       {
         "label": "Microsoft OfficePLUS",
-        "order": 7,
+        "order": 8,
         "pinned": false,
         "href": "https://www.officeplus.cn/",
         "description": {
@@ -162,7 +174,7 @@
       },
       {
         "label": "Canva 可画",
-        "order": 8,
+        "order": 9,
         "pinned": false,
         "href": "https://www.canva.cn/templates/?query=%E5%AD%A6%E6%9C%AF%E6%B1%87%E6%8A%A5",
         "description": {
@@ -174,7 +186,7 @@
       },
       {
         "label": "Photoskop",
-        "order": 9,
+        "order": 10,
         "pinned": false,
         "href": "https://www.photoskop.com/index.html",
         "description": {
@@ -186,7 +198,7 @@
       },
       {
         "label": "SauceNAO",
-        "order": 10,
+        "order": 11,
         "pinned": false,
         "href": "https://saucenao.com/",
         "description": {
@@ -198,7 +210,7 @@
       },
       {
         "label": "500px",
-        "order": 11,
+        "order": 12,
         "pinned": false,
         "href": "https://500px.com.cn/community/discover",
         "description": {
@@ -210,7 +222,7 @@
       },
       {
         "label": "Pexels",
-        "order": 12,
+        "order": 13,
         "pinned": false,
         "href": "https://www.pexels.com/zh-cn/",
         "description": {
@@ -223,7 +235,7 @@
 
       {
         "label": "Icons8",
-        "order": 13,
+        "order": 14,
         "pinned": false,
         "href": "https://icons8.com/icons/set/whale",
         "description": {
@@ -238,9 +250,9 @@
   },
   {
     "title": {
-      "zh": "数学",
-      "en": "Math",
-      "ja": "数学"
+      "zh": "数理",
+      "en": "Mathematical Sciences",
+      "ja": "数理"
     },
     "items": [
       {
@@ -256,8 +268,24 @@
         "icon": "https://ccjou.wordpress.com/wp-content/uploads/2020/06/ccjou-icon-2.png?w=192"
       },
       {
-        "label": "GeoGebra",
+        "label": {
+          "zh": "铃木美裕 · 数学讲义",
+          "en": "Miyu Suzuki · Mathematics Lectures",
+          "ja": "鈴木美裕 · 数学講義"
+        },
         "order": 2,
+        "pinned": false,
+        "href": "https://pseudoisomorphism.wixsite.com/msuzuki-j/blank-5",
+        "description": {
+          "zh": "京都大学数学研究者铃木美裕公开的日语讲义，涵盖线性代数、微积分、伽罗瓦理论等。",
+          "en": "Japanese lecture materials by Kyoto University mathematician Miyu Suzuki, covering linear algebra, calculus, Galois theory, and more.",
+          "ja": "京都大学の鈴木美裕氏による公開講義資料。線形代数学、微分積分学、ガロア理論などを扱う。"
+        },
+        "icon": "book"
+      },
+      {
+        "label": "GeoGebra",
+        "order": 3,
         "pinned": false,
         "href": "https://www.geogebra.org/calculator",
         "description": {
@@ -269,7 +297,7 @@
       },
       {
         "label": "BetterExplained",
-        "order": 3,
+        "order": 4,
         "pinned": false,
         "href": "https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/",
         "description": {
@@ -281,7 +309,7 @@
       },
       {
         "label": "Immersive Linear Algebra",
-        "order": 4,
+        "order": 5,
         "pinned": false,
         "href": "https://immersivemath.com/ila/index.html",
         "description": {
@@ -293,7 +321,7 @@
       },
       {
         "label": "The Feynman Lectures on Physics",
-        "order": 5,
+        "order": 6,
         "pinned": false,
         "href": "https://www.feynmanlectures.caltech.edu/",
         "description": {
@@ -305,7 +333,7 @@
       },
       {
         "label": "The Simon Initiative",
-        "order": 6,
+        "order": 7,
         "pinned": false,
         "href": "https://www.cmu.edu/simon/open-simon/toolkit/techniques/index.html",
         "description": {
@@ -314,30 +342,14 @@
           "ja": "カーネギーメロン大学の OpenSimon が紹介する教育手法。"
         },
         "icon": "https://www.cmu.edu/favicon-152.png"
-      },
-      {
-        "label": {
-          "zh": "《利用 Python 进行数据分析》第 3 版",
-          "en": "Python for Data Analysis, 3rd Edition",
-          "ja": "『Python によるデータ分析』第3版"
-        },
-        "order": 7,
-        "pinned": false,
-        "href": "https://wesmckinney.com/book/",
-        "description": {
-          "zh": "Wes McKinney 的在线书，通过实例学习用 pandas 和 NumPy 整理、分析数据。",
-          "en": "Wes McKinney’s online book on preparing and analyzing data with pandas and NumPy.",
-          "ja": "Wes McKinney のオンライン書籍。pandas と NumPy を使ったデータ整形と分析を実例で学ぶ。"
-        },
-        "icon": "book"
       }
     ]
   },
   {
     "title": {
-      "zh": "编程学习",
-      "en": "Coding Learning",
-      "ja": "プログラミング学習"
+      "zh": "编程",
+      "en": "Programming",
+      "ja": "プログラミング"
     },
     "items": [
       {
@@ -499,6 +511,22 @@
           "ja": "2026 年の夏季スキル研修で紹介された、計算機科学の学習リソース集。"
         },
         "icon": "https://summer26.net9.org/images/favicon.png"
+      },
+      {
+        "label": {
+          "zh": "算法学习路线图",
+          "en": "Algorithm Learning Roadmap",
+          "ja": "アルゴリズム学習ロードマップ"
+        },
+        "order": 12,
+        "pinned": false,
+        "href": "https://algo.codefather.cn/roadmap",
+        "description": {
+          "zh": "按入门、面试或 LeetCode Hot 100 路线，通过动画和练习学习算法。",
+          "en": "Learn algorithms with animations and exercises for beginners, interview prep, or LeetCode Hot 100. In Chinese.",
+          "ja": "入門・面接対策・LeetCode Hot 100 の3つのコースで、アニメーションと演習を通してアルゴリズムを学ぶ（中国語）。"
+        },
+        "icon": "https://algo.codefather.cn/logo.svg"
       }
     ]
   },
